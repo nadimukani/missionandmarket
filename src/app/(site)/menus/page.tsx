@@ -3,6 +3,7 @@ import { stegaClean } from 'next-sanity'
 import Link from 'next/link'
 
 import { BreadcrumbsJsonLd } from '@/components/breadcrumbs-json-ld'
+import { HoursText } from '@/components/hours-text'
 import { SanityImage } from '@/components/sanity-image'
 import { ServingNow } from '@/components/serving-now'
 import { Arrow, Emphasis, Label } from '@/components/ui'
@@ -58,7 +59,7 @@ export default async function MenusPage() {
             <li key={m._id} className="border-b border-ink/10 lg:border-0">
               <Link
                 href={`/menus/${m.slug}`}
-                className="group grid grid-cols-[3.5rem_1fr_auto] items-center gap-4 py-3 sm:grid-cols-[4.5rem_1fr_auto] sm:gap-5 lg:grid-cols-1 lg:gap-0 lg:py-0"
+                className="group grid grid-cols-[3.5rem_1fr_auto] items-center gap-4 py-3 sm:grid-cols-[4.5rem_1fr_auto] sm:gap-5 lg:h-full lg:grid-cols-1 lg:grid-rows-[auto_1fr] lg:items-stretch lg:gap-0 lg:py-0"
               >
                 <div className={`relative aspect-[4/5] overflow-hidden bg-ink ${menus.length > 3 ? 'lg:aspect-[3/4]' : ''}`}>
                   {m.image ? (
@@ -72,14 +73,15 @@ export default async function MenusPage() {
                     />
                   ) : null}
                 </div>
-                <div className="lg:mt-6 lg:text-center">
-                  <h2 className="font-display text-[1.625rem] leading-tight font-light transition-colors duration-300 group-hover:text-teal lg:text-[2.25rem]">
+                <div className="lg:mt-6 lg:flex lg:flex-col lg:text-center">
+                  <h2 className="font-display text-[1.625rem] leading-tight font-light transition-colors duration-300 group-hover:text-teal lg:text-[1.75rem] xl:text-[2.25rem]">
                     {m.title}
                   </h2>
                   <p className="mt-1 text-[0.8125rem] leading-snug font-light tracking-wide text-stone lg:label lg:mt-3 lg:text-stone">
-                    {servedShort(m, schedule)}
+                    <HoursText text={servedShort(m, schedule)} />
                   </p>
-                  <p className="label mt-1.5 min-h-[1.4em] text-teal">
+                  {/* Pushed to the foot of the tile, so "Serving now" lines up across. */}
+                  <p className="label mt-1.5 min-h-[1.4em] text-teal lg:mt-auto lg:pt-1.5">
                     <ServingNow services={m.services} schedule={schedule} />
                   </p>
                 </div>

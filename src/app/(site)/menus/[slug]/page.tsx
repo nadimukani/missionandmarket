@@ -3,9 +3,10 @@ import { stegaClean } from 'next-sanity'
 import { redirect } from 'next/navigation'
 
 import { BreadcrumbsJsonLd } from '@/components/breadcrumbs-json-ld'
+import { HoursText } from '@/components/hours-text'
 import { MenuJsonLd } from '@/components/menu-json-ld'
 import { MenuNotices } from '@/components/menu-notices'
-import { hasRawDish, MenuView, RAW_NOTE, sectionId } from '@/components/menu-view'
+import { hasRawDish, keepDash, MenuView, RAW_NOTE, sectionId } from '@/components/menu-view'
 import { ReserveButton } from '@/components/reserve'
 import { SanityImage } from '@/components/sanity-image'
 import { ServingNow } from '@/components/serving-now'
@@ -108,18 +109,18 @@ export default async function MenuPage({ params }: Props) {
             {menu.title}
           </h1>
           {served.length ? (
-            <ul className="mt-6 grid gap-1.5">
+            <ul className="mt-6 grid gap-3">
               {served.map((l, i) => (
                 <li key={i} className="label text-stone">
-                  {l.service && served.length > 1 ? `${l.service} · ` : ''}
-                  {l.text}
+                  {l.service && served.length > 1 ? <span className="mb-1 block text-bronze">{l.service}</span> : null}
+                  <HoursText text={l.text} />
                 </li>
               ))}
             </ul>
           ) : null}
           {notes.length ? <p className="mt-2.5 text-sm font-light text-stone">{notes.join(' · ')}</p> : null}
           {menu.intro ? (
-            <p className="mx-auto mt-6 max-w-lg text-lead font-light text-ink-soft lg:mx-0">{menu.intro}</p>
+            <p className="mx-auto mt-6 max-w-lg text-lead font-light text-pretty text-ink-soft lg:mx-0">{keepDash(menu.intro)}</p>
           ) : null}
           <ReserveButton className="btn btn-solid mt-8">Reserve a Table</ReserveButton>
         </div>
@@ -157,7 +158,7 @@ export default async function MenuPage({ params }: Props) {
                     className="absolute inset-0 size-full object-cover"
                   />
                 </div>
-                <p className="mt-3.5 font-display text-[1.1875rem] leading-snug">
+                <p className="mt-3.5 text-center font-display text-[1.1875rem] leading-snug text-balance">
                   {item.name}
                   {item.price ? <span className="ml-2.5 font-sans text-[0.9375rem] text-bronze tabular">{item.price}</span> : null}
                 </p>

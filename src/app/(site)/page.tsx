@@ -4,6 +4,7 @@ import { PortableText, stegaClean } from 'next-sanity'
 
 import { HappeningsList } from '@/components/happenings'
 import { HeroSlideshow, type Slide } from '@/components/hero-slideshow'
+import { HoursText } from '@/components/hours-text'
 import { Lockup } from '@/components/logo'
 import { OrderButton } from '@/components/order-button'
 import { OpenStatus } from '@/components/open-status'
@@ -141,7 +142,9 @@ export default async function HomePage() {
               ) : null}
               <div aria-hidden="true" className="absolute inset-0 bg-linear-to-t from-ink/85 via-ink/25 to-ink/5" />
               <div className="absolute inset-x-0 bottom-0 px-8 pb-14 text-center text-cream">
-                <p className="label text-cream/75">{servedShort(m, schedule)}</p>
+                <p className="label text-cream/75">
+                  <HoursText text={servedShort(m, schedule)} />
+                </p>
                 <h3 className="mt-5 font-display text-display font-light">{m.title}</h3>
                 <span className="label link-line mt-7">View Menu</span>
               </div>
