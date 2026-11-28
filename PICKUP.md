@@ -15,11 +15,9 @@ From the client call of 23 Nov 2026 (client direction), one step at a time,
 each confirmed before it's built and before it's pushed:
 1. **The photographer's slideshow picks** (and larger exports, 2400 px+) —
    drop them into Home Page → Opening slideshow.
-2. **Colour:** done — warm black, the booth teal and brass/gold replace the
-   olive (`src/app/globals.css` tokens; icons recoloured to match).
-3. **Closure:** Saturday 12 Dec, all day (a private buyout) — Hours &
+2. **Closure:** Saturday 12 Dec, all day (a private buyout) — Hours &
    Closures. The December list is still coming.
-4. Then: the phone gallery's first tile (`sizes` asks for half width), the
+3. Then: the phone gallery's first tile (`sizes` asks for half width), the
    restaurant's Studio guide, current menus (the happy-hour drink menu is
    missing; its food is changing), Christmas Eve and New Year's Eve menus.
 
@@ -56,6 +54,15 @@ WordPress site. On `master`:
   directions and role list disappear when emptied. Filled with the wording
   already on the site by `pnpm page-text` (backs up first, fills only empty
   fields).
+- **Colour** (client direction, Nov 2026): warm black, the booth teal and
+  brass/gold replace the olive (`src/app/globals.css` tokens; icons
+  recoloured to match; `node scripts/contrast.mjs`).
+- **Menu layout** (Nov 2026): dishes centred under their section titles in
+  two balanced columns (one on phones); hours wrap by phrase
+  (`src/components/hours-text.tsx`).
+- **Reading sizes** (Nov 2026): body 18px regular, nothing under 14px,
+  capitals 13px, light weight only on large headings, no `antialiased`.
+  Keep it that way: check new text at a laptop's normal window size.
 - **Order Online** (client direction, Nov 2026): a button beside Reserve in
   the header, on the home opening of phones and tablets, in the phone's
   bottom bar and in the menu, linking to Restaurant Info → Online ordering
