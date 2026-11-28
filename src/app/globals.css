@@ -46,9 +46,15 @@
   --text-title--line-height: 1.12;
   --text-subtitle: clamp(1.3125rem, 1.15rem + 0.6vw, 1.75rem);
   --text-subtitle--line-height: 1.3;
-  --text-lead: clamp(1.0625rem, 1rem + 0.25vw, 1.1875rem);
+  --text-lead: clamp(1.1875rem, 1.1rem + 0.3vw, 1.3125rem);
   --text-lead--line-height: 1.8;
-  --text-label: 0.6875rem;
+  /* Reading sizes (Nov 2026): Jost has a small x-height, so text runs a step
+   * larger than usual, and no light weight below heading sizes. */
+  --text-xs: 0.875rem;
+  --text-xs--line-height: 1.5;
+  --text-sm: 1rem;
+  --text-sm--line-height: 1.55;
+  --text-label: 0.8125rem;
   --text-label--line-height: 1.4;
 
   --container-page: 90rem;
@@ -87,10 +93,10 @@
     color: var(--color-ink);
     font-family: var(--font-sans);
     font-weight: 400;
-    font-size: 1rem;
-    line-height: 1.75;
-    -webkit-font-smoothing: antialiased;
-    -moz-osx-font-smoothing: grayscale;
+    font-size: 1.125rem;
+    line-height: 1.7;
+    /* No "antialiased": on Macs it draws text visibly thinner (the default
+     * smoothing lays down 30-45% more ink). */
   }
 
   /* Gold shows on both the paper and the black/teal sections. */
@@ -109,6 +115,11 @@
   h3 {
     text-wrap: balance;
     font-weight: 300;
+  }
+
+  /* Small headings (dish names) need the regular weight to hold up. */
+  h3 {
+    font-weight: 400;
   }
 
   p {
@@ -134,15 +145,15 @@
   font-family: var(--font-sans);
   font-size: var(--text-label);
   line-height: var(--text-label--line-height);
-  letter-spacing: 0.3em;
+  letter-spacing: 0.18em;
   text-transform: uppercase;
   font-weight: 500;
 }
 
 @utility nav-link {
   font-family: var(--font-sans);
-  font-size: 0.71875rem;
-  letter-spacing: 0.24em;
+  font-size: 0.8125rem;
+  letter-spacing: 0.14em;
   text-transform: uppercase;
   font-weight: 500;
 }
@@ -161,9 +172,9 @@
   min-height: 3.25rem;
   padding: 0.9rem 2.25rem;
   font-family: var(--font-sans);
-  font-size: 0.6875rem;
+  font-size: 0.78125rem;
   font-weight: 500;
-  letter-spacing: 0.28em;
+  letter-spacing: 0.18em;
   text-transform: uppercase;
   line-height: 1;
   white-space: nowrap;
@@ -330,9 +341,9 @@
 }
 
 .ts-form #tripleseat_embed_form label {
-  font-size: 0.6875rem;
+  font-size: 0.78125rem;
   font-weight: 500;
-  letter-spacing: 0.24em;
+  letter-spacing: 0.16em;
   text-transform: uppercase;
   margin-bottom: 0.6rem;
 }
@@ -408,9 +419,9 @@
   min-height: 3.25rem;
   padding: 1rem 2.5rem;
   font-family: var(--font-sans);
-  font-size: 0.6875rem;
+  font-size: 0.78125rem;
   font-weight: 500;
-  letter-spacing: 0.28em;
+  letter-spacing: 0.18em;
   text-transform: uppercase;
   color: var(--color-cream);
   background: var(--color-ink);
@@ -426,7 +437,7 @@
 
 .ts-form #tripleseat_embed_form #lead_form_submit a,
 .ts-form #tripleseat_link {
-  font-size: 0.75rem;
+  font-size: 0.8125rem;
   color: var(--color-stone);
 }
 

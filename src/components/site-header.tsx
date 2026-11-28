@@ -187,7 +187,7 @@ export function SiteHeader({ banner, phone, addressLines = [], mapsUrl, instagra
             </div>
           </nav>
 
-          <div className="grid gap-2 border-t border-cream/15 py-8 text-center text-sm font-light text-cream/80">
+          <div className="grid gap-2 border-t border-cream/15 py-8 text-center text-sm text-cream/80">
             {addressLines.map((l) => (
               <p key={l}>{l}</p>
             ))}

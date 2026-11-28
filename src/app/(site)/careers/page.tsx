@@ -31,7 +31,7 @@ export default async function CareersPage() {
         <h1 className="mt-6 font-display text-hero font-light">
           <Emphasis text={page?.heading ?? 'Join the *Team*'} />
         </h1>
-        <p className="mx-auto mt-8 max-w-xl text-lead font-light text-ink-soft">
+        <p className="mx-auto mt-8 max-w-xl text-lead text-ink-soft">
           {page?.intro ??
             'Mission + Market is always looking for qualified restaurant professionals for front-of-house and back-of-house positions.'}
         </p>
@@ -44,7 +44,7 @@ export default async function CareersPage() {
               <Label className="text-bronze">We hire for</Label>
               <ul className="mt-6 border-t border-ink/10">
                 {roles.map((r, i) => (
-                  <li key={`${r}-${i}`} className="border-b border-ink/10 py-5 font-display text-subtitle font-light">
+                  <li key={`${r}-${i}`} className="border-b border-ink/10 py-5 font-display text-subtitle">
                     {r}
                   </li>
                 ))}
@@ -61,7 +61,7 @@ export default async function CareersPage() {
                       <p className="font-display text-title font-light">{j.title}</p>
                       <p className="label mt-2 text-stone">{[j.department, j.employmentType].filter(Boolean).join(' · ')}</p>
                       {j.description ? (
-                        <div className="mt-4 grid gap-4 font-light text-ink-soft">
+                        <div className="mt-4 grid gap-4 text-ink-soft">
                           <PortableText value={j.description} components={PortableBody} />
                         </div>
                       ) : null}
@@ -77,7 +77,7 @@ export default async function CareersPage() {
             ) : page?.howToApply ? (
               <div className="bg-cream px-8 py-14 text-center">
                 <Label className="text-bronze">How to apply</Label>
-                <p className="mt-5 whitespace-pre-line text-lead font-light text-ink-soft">{page.howToApply}</p>
+                <p className="mt-5 whitespace-pre-line text-lead text-ink-soft">{page.howToApply}</p>
               </div>
             ) : (
               <Placeholder

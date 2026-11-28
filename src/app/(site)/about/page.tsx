@@ -37,7 +37,7 @@ export default async function AboutPage() {
       {page?.body ? (
         <section className="page section-y text-center">
           <Ornament className="h-12 text-bronze" />
-          <div className="mx-auto mt-10 grid max-w-3xl gap-8 font-display text-subtitle font-light">
+          <div className="mx-auto mt-10 grid max-w-3xl gap-8 font-display text-subtitle">
             <PortableText value={page.body} components={PortableBody} />
           </div>
         </section>
@@ -93,11 +93,11 @@ export default async function AboutPage() {
               )}
             </h2>
             {chef?.bio ? (
-              <div className="mt-7 grid gap-5 text-lead font-light text-ink-soft">
+              <div className="mt-7 grid gap-5 text-lead text-ink-soft">
                 <PortableText value={chef.bio} components={PortableBody} />
               </div>
             ) : (
-              <p className="mt-7 text-lead font-light text-ink-soft">
+              <p className="mt-7 text-lead text-ink-soft">
                 {page?.kitchenText ??
                   'Modern American cooking with California and Pacific influences, built around locally sourced ingredients.'}
               </p>

@@ -6,7 +6,7 @@ import { BreadcrumbsJsonLd } from '@/components/breadcrumbs-json-ld'
 import { HoursText } from '@/components/hours-text'
 import { MenuJsonLd } from '@/components/menu-json-ld'
 import { MenuNotices } from '@/components/menu-notices'
-import { hasRawDish, keepDash, MenuView, RAW_NOTE, sectionId } from '@/components/menu-view'
+import { hasRawDish, MenuView, RAW_NOTE, sectionId } from '@/components/menu-view'
 import { ReserveButton } from '@/components/reserve'
 import { SanityImage } from '@/components/sanity-image'
 import { ServingNow } from '@/components/serving-now'
@@ -14,6 +14,7 @@ import { Label, Ornament } from '@/components/ui'
 import { servedLines } from '@/lib/menus'
 import { linkPreview } from '@/lib/metadata'
 import { findService } from '@/lib/schedule'
+import { keepDash } from '@/lib/text'
 import { getMenu, getMenuSlugs, getSchedule, getSettings } from '@/sanity/queries'
 import type { MenuItem, SanityImage as SanityImageType } from '@/sanity/types'
 
@@ -118,9 +119,9 @@ export default async function MenuPage({ params }: Props) {
               ))}
             </ul>
           ) : null}
-          {notes.length ? <p className="mt-2.5 text-sm font-light text-stone">{notes.join(' · ')}</p> : null}
+          {notes.length ? <p className="mt-2.5 text-sm text-stone">{notes.join(' · ')}</p> : null}
           {menu.intro ? (
-            <p className="mx-auto mt-6 max-w-lg text-lead font-light text-pretty text-ink-soft lg:mx-0">{keepDash(menu.intro)}</p>
+            <p className="mx-auto mt-6 max-w-lg text-lead text-pretty text-ink-soft lg:mx-0">{keepDash(menu.intro)}</p>
           ) : null}
           <ReserveButton className="btn btn-solid mt-8">Reserve a Table</ReserveButton>
         </div>
@@ -158,9 +159,9 @@ export default async function MenuPage({ params }: Props) {
                     className="absolute inset-0 size-full object-cover"
                   />
                 </div>
-                <p className="mt-3.5 text-center font-display text-[1.1875rem] leading-snug text-balance">
+                <p className="mt-3.5 text-center font-display text-[1.25rem] leading-snug text-balance">
                   {item.name}
-                  {item.price ? <span className="ml-2.5 font-sans text-[0.9375rem] text-bronze tabular">{item.price}</span> : null}
+                  {item.price ? <span className="ml-2.5 font-sans text-[1.125rem] text-bronze tabular">{item.price}</span> : null}
                 </p>
               </li>
             ))}
@@ -175,7 +176,7 @@ export default async function MenuPage({ params }: Props) {
               <a
                 key={s.title}
                 href={`#${sectionId(s.title)}`}
-                className="px-3 py-2 text-[0.9375rem] font-light text-ink-soft transition-colors hover:text-ink"
+                className="px-3 py-2 text-[1.125rem] text-ink-soft transition-colors hover:text-ink"
               >
                 {s.title}
               </a>

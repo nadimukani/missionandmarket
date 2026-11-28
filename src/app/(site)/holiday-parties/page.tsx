@@ -55,7 +55,7 @@ export default async function HolidayPartiesPage() {
             <Label className="mt-8 text-cream/80">{holiday.schedule ?? 'Now booking'}</Label>
             <h1 className="mt-6 font-display text-hero font-light">{holiday.title}</h1>
             {headline ? <p className="mx-auto mt-8 max-w-2xl font-display text-subtitle font-light italic">{headline}</p> : null}
-            {rest.length ? <p className="mx-auto mt-5 max-w-xl text-lead font-light text-cream/85">{rest.join(' ')}</p> : null}
+            {rest.length ? <p className="mx-auto mt-5 max-w-xl text-lead text-cream/85">{rest.join(' ')}</p> : null}
             <div className="mt-12 flex flex-wrap justify-center gap-3">
               <ButtonLink href="#inquire" tone="light">
                 {holiday.ctaLabel ?? 'Plan Your Party'}
@@ -92,7 +92,7 @@ export default async function HolidayPartiesPage() {
             <h2 id="inquire-h" className="mt-6 font-display text-display font-light">
               <Emphasis text={page?.inquiryHeading ?? 'Reserve your *date*'} />
             </h2>
-            <p className="mt-7 text-lead font-light text-ink-soft">
+            <p className="mt-7 text-lead text-ink-soft">
               {page?.inquiryText ?? 'Send the date, the number of guests and the occasion, and we’ll be in touch.'}
             </p>
           </div>

@@ -57,7 +57,7 @@ export default async function PrivateEventsPage() {
         <div className="mx-auto max-w-2xl text-center">
           <Ornament className="h-12 text-bronze" />
           {page?.body ? (
-            <div className="mt-10 grid gap-6 font-display text-subtitle font-light">
+            <div className="mt-10 grid gap-6 font-display text-subtitle">
               <PortableText value={page.body} components={PortableBody} />
             </div>
           ) : null}
@@ -90,11 +90,11 @@ export default async function PrivateEventsPage() {
             <h2 id="inquire-h" className="mt-6 font-display text-display font-light">
               <Emphasis text={page?.inquiryHeading ?? 'Tell us about *your event*'} />
             </h2>
-            <p className="mt-7 text-lead font-light text-ink-soft">
+            <p className="mt-7 text-lead text-ink-soft">
               {page?.inquiryText ?? 'The date, the number of guests and the occasion are all we need to begin.'}
             </p>
             {settings?.phone ? (
-              <p className="mt-8 text-[0.9375rem] font-light">
+              <p className="mt-8 text-[1.125rem]">
                 Or call{' '}
                 <a className="link tabular" href={telHref(settings.phone)}>
                   {settings.phone}

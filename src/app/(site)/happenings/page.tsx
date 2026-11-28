@@ -48,7 +48,7 @@ export default async function HappeningsPage() {
         </div>
       ) : (
         <section className="page section-y text-center">
-          <p className="mx-auto max-w-prose text-lead font-light text-ink-soft">Nothing scheduled right now.</p>
+          <p className="mx-auto max-w-prose text-lead text-ink-soft">Nothing scheduled right now.</p>
           {instagram ? <LineLink href={instagram} className="mt-8">Follow along on Instagram</LineLink> : null}
         </section>
       )}

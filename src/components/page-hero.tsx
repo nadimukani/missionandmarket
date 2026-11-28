@@ -2,6 +2,7 @@ import type { ReactNode } from 'react'
 
 import { SanityImage } from '@/components/sanity-image'
 import { Emphasis, Label, Ornament } from '@/components/ui'
+import { keepDash } from '@/lib/text'
 import type { SanityImage as SanityImageType } from '@/sanity/types'
 
 /**
@@ -50,8 +51,8 @@ export function PageHero({
             <Emphasis text={title} />
           </h1>
           {intro ? (
-            <div className={`mx-auto mt-8 max-w-md text-lead font-light ${dark ? 'text-mist' : 'text-ink-soft'}`}>
-              {intro}
+            <div className={`mx-auto mt-8 max-w-md text-lead ${dark ? 'text-mist' : 'text-ink-soft'}`}>
+              {typeof intro === 'string' ? keepDash(intro) : intro}
             </div>
           ) : null}
           {children ? <div className="mt-10 flex flex-wrap justify-center gap-3">{children}</div> : null}

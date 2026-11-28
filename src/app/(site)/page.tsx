@@ -108,7 +108,7 @@ export default async function HomePage() {
           <Emphasis text={home?.heroHeading} />
         </h2>
         {home?.storyBody ? (
-          <div className="mx-auto mt-10 grid max-w-2xl gap-5 text-lead font-light text-ink-soft">
+          <div className="mx-auto mt-10 grid max-w-2xl gap-5 text-lead text-ink-soft">
             <PortableText value={home.storyBody} components={PortableBody} />
           </div>
         ) : null}
@@ -176,12 +176,12 @@ export default async function HomePage() {
             <h2 id="bar-h" className="mt-6 font-display text-display font-light">
               <Emphasis text={home?.barHeading ?? 'The Bar'} />
             </h2>
-            {home?.barBody ? <p className="mt-7 text-lead font-light text-mist">{home.barBody}</p> : null}
+            {home?.barBody ? <p className="mt-7 text-lead text-mist">{home.barBody}</p> : null}
             {happyHour ? (
               <div className="mt-12 border-t border-cream/15 pt-10">
                 <p className="font-display text-subtitle font-light italic">Happy Hour</p>
                 <p className="label mt-4 text-cream/85">{serviceSummary(happyHour)}</p>
-                {happyHour.note ? <p className="mt-3 text-sm font-light text-mist">{happyHour.note}</p> : null}
+                {happyHour.note ? <p className="mt-3 text-sm text-mist">{happyHour.note}</p> : null}
               </div>
             ) : null}
             <div className="mt-10 flex flex-wrap justify-center gap-3">
@@ -226,7 +226,7 @@ export default async function HomePage() {
             <h2 id="events-h" className="mt-6 font-display text-display font-light">
               <Emphasis text={home?.eventsHeading ?? 'Private Dining & Events'} />
             </h2>
-            {home?.eventsBody ? <p className="mt-7 text-lead font-light text-mist">{home.eventsBody}</p> : null}
+            {home?.eventsBody ? <p className="mt-7 text-lead text-mist">{home.eventsBody}</p> : null}
             <div className="mt-12 text-left">
               <CapacityTable rooms={rooms} tone="cream" linkBase="/private-events" />
             </div>
@@ -265,7 +265,7 @@ export default async function HomePage() {
           <div className="page flex min-h-[80svh] flex-col items-center justify-center py-28 text-center">
             <Label className="text-cream/80">{seasonal.title}</Label>
             <h2 className="mt-7 max-w-3xl font-display text-display font-light">{seasonHeadline}</h2>
-            {seasonText ? <p className="mx-auto mt-7 max-w-xl text-lead font-light text-cream/85">{seasonText}</p> : null}
+            {seasonText ? <p className="mx-auto mt-7 max-w-xl text-lead text-cream/85">{seasonText}</p> : null}
             <ButtonLink href={seasonal.ctaUrl!} tone="light" className="mt-12">
               {seasonal.ctaLabel ?? 'Find out more'}
             </ButtonLink>

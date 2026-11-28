@@ -65,7 +65,7 @@ export default async function VisitPage() {
             {settings?.parkingNote ? (
               <div>
                 <Label className="text-bronze">Parking</Label>
-                <p className="mt-5 text-lead font-light text-ink-soft">{settings.parkingNote}</p>
+                <p className="mt-5 text-lead text-ink-soft">{settings.parkingNote}</p>
               </div>
             ) : null}
             {settings?.phone ? (
@@ -80,7 +80,7 @@ export default async function VisitPage() {
             ) : null}
             <div>
               <Label className="text-bronze">Private events</Label>
-              <p className="mt-5 text-lead font-light text-ink-soft">
+              <p className="mt-5 text-lead text-ink-soft">
                 {page?.eventsText ?? 'Planning a party or a group dinner?'}{' '}
                 <a className="link text-ink" href="/private-events#inquire">
                   Send an inquiry
@@ -109,8 +109,8 @@ export default async function VisitPage() {
             <ul className="mt-10 grid gap-10">
               {directions.map((d, i) => (
                 <li key={`${d.from}-${i}`} className="border-t border-ink/10 pt-8 text-center">
-                  <p className="font-display text-subtitle font-light">{d.from}</p>
-                  <p className="mx-auto mt-3 max-w-xl text-[0.9375rem] font-light text-ink-soft">{d.route}</p>
+                  <p className="font-display text-subtitle">{d.from}</p>
+                  <p className="mx-auto mt-3 max-w-xl text-[1.125rem] text-ink-soft">{d.route}</p>
                 </li>
               ))}
             </ul>

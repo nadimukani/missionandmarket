@@ -9,6 +9,7 @@ import { ServingNow } from '@/components/serving-now'
 import { Arrow, Emphasis, Label } from '@/components/ui'
 import { servedShort } from '@/lib/menus'
 import { linkPreview } from '@/lib/metadata'
+import { keepDash } from '@/lib/text'
 import { getMenuList, getPage, getSchedule } from '@/sanity/queries'
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -48,8 +49,8 @@ export default async function MenusPage() {
         <h1 className="rise rise-1 mt-5 font-display text-display font-light">
           <Emphasis text={page?.heading ?? 'The *Menus*'} />
         </h1>
-        <p className="rise rise-2 mx-auto mt-5 max-w-xl text-[0.9375rem] leading-relaxed font-light text-ink-soft sm:text-lead">
-          {page?.intro ?? 'Modern American cooking with California and Pacific influences — at lunch, at the bar and at dinner.'}
+        <p className="rise rise-2 mx-auto mt-5 max-w-xl text-[1.125rem] leading-relaxed text-ink-soft sm:text-lead">
+          {keepDash(page?.intro ?? 'Modern American cooking with California and Pacific influences — at lunch, at the bar and at dinner.')}
         </p>
       </header>
 
@@ -77,7 +78,7 @@ export default async function MenusPage() {
                   <h2 className="font-display text-[1.625rem] leading-tight font-light transition-colors duration-300 group-hover:text-teal lg:text-[1.75rem] xl:text-[2.25rem]">
                     {m.title}
                   </h2>
-                  <p className="mt-1 text-[0.8125rem] leading-snug font-light tracking-wide text-stone lg:label lg:mt-3 lg:text-stone">
+                  <p className="mt-1 text-[0.9375rem] leading-snug tracking-wide text-stone lg:mt-3 xl:label xl:text-stone">
                     <HoursText text={servedShort(m, schedule)} />
                   </p>
                   {/* Pushed to the foot of the tile, so "Serving now" lines up across. */}

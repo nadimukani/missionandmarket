@@ -35,7 +35,7 @@ export default async function ReservationsPage() {
             <h1 className="mt-6 font-display text-hero font-light">
               <Emphasis text={page?.heading ?? 'Reserve a *Table*'} />
             </h1>
-            <p className="mx-auto mt-7 max-w-md text-lead font-light text-ink-soft">
+            <p className="mx-auto mt-7 max-w-md text-lead text-ink-soft">
               {page?.intro ?? 'Choose your party, date and time — we’ll take you to OpenTable with everything filled in.'}
             </p>
             <div className="mt-12 text-left">
@@ -61,7 +61,7 @@ export default async function ReservationsPage() {
         <div className="page grid gap-14 text-center lg:grid-cols-3 lg:gap-10">
           <div>
             <Label className="text-bronze">Larger groups</Label>
-            <p className="mx-auto mt-5 max-w-xs text-lead font-light text-ink-soft">
+            <p className="mx-auto mt-5 max-w-xs text-lead text-ink-soft">
               {page?.largeGroupsText ?? 'Private rooms, the patio and full buyouts.'}
             </p>
             <LineLink href="/private-events" className="mt-6 text-ink">

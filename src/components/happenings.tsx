@@ -41,14 +41,14 @@ export function HappeningsList({ items, schedule }: { items: Special[]; schedule
       {items.map((item, i) => (
         <li
           key={item._id}
-          className={`border-b border-ink/12 px-2 py-12 text-center md:px-10 ${
+          className={`border-b border-ink/12 px-2 py-12 text-center md:px-5 lg:px-10 ${
             (i + 1) % cols !== 0 ? 'md:border-r' : ''
           }`}
         >
           <Label className="text-bronze">{whenLine(item, schedule)}</Label>
           <h3 className="mt-4 font-display text-title font-light">{item.title}</h3>
           {item.description ? (
-            <p className="mx-auto mt-4 max-w-sm text-[0.9375rem] font-light text-ink-soft">{item.description}</p>
+            <p className="mx-auto mt-4 max-w-sm text-[1.125rem] text-ink-soft">{item.description}</p>
           ) : null}
           <CtaLink item={item} className="mt-6 text-ink" />
         </li>
@@ -71,7 +71,7 @@ export function HappeningRow({
     <div className="max-w-md text-center">
       <Label className="text-bronze">{whenLine(item, schedule)}</Label>
       <h2 className="mt-6 font-display text-display font-light">{item.title}</h2>
-      {item.description ? <p className="mt-6 text-lead font-light text-ink-soft">{item.description}</p> : null}
+      {item.description ? <p className="mt-6 text-lead text-ink-soft">{item.description}</p> : null}
       {item.price ? <p className="mt-4 font-display text-subtitle">{item.price}</p> : null}
       <CtaLink item={item} className="mt-9 text-ink" />
     </div>

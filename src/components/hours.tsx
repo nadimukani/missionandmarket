@@ -48,7 +48,7 @@ export function HoursList({
   return (
     // Compact lists size to their contents, so a caller's mx-auto centres them.
     <div className={`${a.root} ${compact ? 'w-fit' : ''} ${className}`}>
-      <div className={`grid ${a.grid} font-light ${compact ? 'gap-y-5 text-sm' : 'gap-y-7 text-[0.9375rem]'}`}>
+      <div className={`grid ${a.grid} ${compact ? 'gap-y-5 text-sm' : 'gap-y-7 text-[1.125rem]'}`}>
         {services.map((s) => (
           <div key={s.name} className={`${sub} ${compact ? 'gap-y-2' : `gap-y-3 border-t pt-5 ${rule}`}`}>
             <p className="col-span-full">
@@ -69,7 +69,7 @@ export function HoursList({
       {closures.length ? (
         <div className={`mt-7 border-t pt-5 ${rule}`}>
           <p className={`label ${tone === 'cream' ? 'text-cream/70' : 'text-bronze'}`}>Holiday hours + closures</p>
-          <ul className="mt-3 grid gap-1 text-[0.9375rem] font-light">
+          <ul className="mt-3 grid gap-1 text-[1.125rem]">
             {closures.map((c) => (
               <li key={`${c.date}-${c.label}`}>{closureLine(c)}</li>
             ))}

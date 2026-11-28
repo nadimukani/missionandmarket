@@ -138,7 +138,7 @@ export function SectionIntro({
         </Tag>
       ) : null}
       {text ? (
-        <p className={`mx-auto mt-7 max-w-xl text-lead font-light ${tone === 'cream' ? 'text-mist' : 'text-ink-soft'}`}>
+        <p className={`mx-auto mt-7 max-w-xl text-lead ${tone === 'cream' ? 'text-mist' : 'text-ink-soft'}`}>
           {text}
         </p>
       ) : null}
@@ -166,7 +166,7 @@ export function Placeholder({
       <Ornament className="h-12 text-bronze/50" />
       <span className="label text-bronze">Coming soon</span>
       <span className="font-display text-subtitle">{label}</span>
-      {note ? <span className="max-w-[30ch] text-sm font-light text-stone">{note}</span> : null}
+      {note ? <span className="max-w-[30ch] text-sm text-stone">{note}</span> : null}
     </div>
   )
 }

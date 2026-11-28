@@ -45,13 +45,13 @@ export function CapacityTable({
       <tbody>
         {rows.map((r) => (
           <tr key={r._id} className={`border-b ${rule}`}>
-            <th scope="row" className="py-5 pr-4 font-display text-subtitle font-light">
+            <th scope="row" className="py-5 pr-4 font-display text-subtitle">
               <a href={`${linkBase}#${slugify(r.name)}`} className="link-hover">
                 {r.name}
               </a>
             </th>
-            <td className="py-5 pr-4 text-right font-display text-subtitle font-light tabular">{r.seated ?? '—'}</td>
-            <td className="py-5 text-right font-display text-subtitle font-light tabular">{r.reception ?? '—'}</td>
+            <td className="py-5 pr-4 text-right font-display text-subtitle tabular">{r.seated ?? '—'}</td>
+            <td className="py-5 text-right font-display text-subtitle tabular">{r.reception ?? '—'}</td>
           </tr>
         ))}
       </tbody>
@@ -91,16 +91,16 @@ export function RoomRow({ room, flip = false }: { room: Space; flip?: boolean })
         <div className="max-w-md">
           {room.bestFor ? <Label className="text-bronze">{room.bestFor}</Label> : null}
           <h2 className="mt-6 font-display text-display font-light">{room.name}</h2>
-          {room.description ? <p className="mt-6 text-lead font-light text-ink-soft">{room.description}</p> : null}
+          {room.description ? <p className="mt-6 text-lead text-ink-soft">{room.description}</p> : null}
           {room.seated || room.reception ? (
             <div className="mt-12 flex justify-center gap-16">
               <Figure value={room.seated} label="Seated" />
               <Figure value={room.reception} label="Reception" />
             </div>
           ) : null}
-          {room.capacityNote ? <p className="mt-5 text-sm font-light text-stone">{room.capacityNote}</p> : null}
+          {room.capacityNote ? <p className="mt-5 text-sm text-stone">{room.capacityNote}</p> : null}
           {room.features?.length ? (
-            <ul className="mt-12 grid gap-2.5 border-t border-ink/10 pt-8 text-[0.9375rem] font-light">
+            <ul className="mt-12 grid gap-2.5 border-t border-ink/10 pt-8 text-[1.125rem]">
               {room.features.map((f) => (
                 <li key={f}>{f}</li>
               ))}

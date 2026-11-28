@@ -24,9 +24,12 @@ dedicated pages for search rather than one long scroll.
   with a light gold `#D4B77A` on dark, ivory `#EFE9DC`, paper `#F7F5F0`.
   Text pairs are checked by `node scripts/contrast.mjs`. The greenery comes
   through the photographs; the site icons are cream on warm black.
-- **Type:** Noto Serif Display, light — the display face their current site
-  already uses, wide and high-contrast — with Jost, a geometric sans that
-  echoes the logo's wordmark, for labels, navigation and text.
+- **Type:** Noto Serif Display — the display face their current site already
+  uses, wide and high-contrast — light for large headings only, with Jost, a
+  geometric sans that echoes the logo's wordmark, for labels, navigation and
+  text. Reading sizes (Nov 2026): body 18px regular (Jost's x-height is
+  small), nothing below 14px, capitals 13px; no `antialiased`, which draws
+  text thinner on Macs.
 - **Signature details:** the logo's chevron mark as a section ornament;
   centred compositions; tracked capitals; hairlines; square corners; dish
   names in the display serif with the price beside them, descriptions in

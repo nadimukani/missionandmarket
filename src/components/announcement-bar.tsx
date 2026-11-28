@@ -53,7 +53,7 @@ export function AnnouncementBar({
 
   return (
     <div role="region" aria-label="Announcement" className="bg-ink text-cream">
-      <p className="page flex min-h-9 flex-wrap items-center justify-center gap-x-5 gap-y-1 py-2 text-center text-[0.8125rem] font-light tracking-wide">
+      <p className="page flex min-h-9 flex-wrap items-center justify-center gap-x-5 gap-y-1 py-2 text-center text-[0.9375rem] tracking-wide">
         <span>{message}</span>
         {link ? (
           <a

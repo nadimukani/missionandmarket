@@ -37,11 +37,11 @@ export function SiteFooter({ settings, schedule }: { settings: SiteSettings | nu
           <ReserveButton className="btn btn-light mt-10">Reserve a Table</ReserveButton>
         </div>
 
-        <div className="mt-20 grid gap-12 border-t border-cream/15 pt-14 text-center sm:grid-cols-2 sm:text-left lg:grid-cols-4 lg:gap-10">
+        <div className="mt-20 grid gap-12 border-t border-cream/15 pt-14 text-center sm:grid-cols-2 sm:text-left xl:grid-cols-[1.2fr_1fr_1fr_1fr] xl:gap-10">
           <div>
             <h2 className="label text-cream/70">Visit</h2>
             {a ? (
-              <address className="mt-5 text-[0.9375rem] leading-relaxed font-light not-italic">
+              <address className="mt-5 text-[1.125rem] leading-relaxed not-italic">
                 <span className="block">{a.street}</span>
                 {a.street2 ? <span className="block">{a.street2}</span> : null}
                 <span className="block">
@@ -49,7 +49,7 @@ export function SiteFooter({ settings, schedule }: { settings: SiteSettings | nu
                 </span>
               </address>
             ) : null}
-            <div className="mt-5 grid justify-center gap-2 text-[0.9375rem] font-light sm:justify-start">
+            <div className="mt-5 grid justify-center gap-2 text-[1.125rem] sm:justify-start">
               {settings?.mapsUrl ? (
                 <a className="link" href={settings.mapsUrl} target="_blank" rel="noopener noreferrer">
                   Directions
@@ -77,7 +77,7 @@ export function SiteFooter({ settings, schedule }: { settings: SiteSettings | nu
 
           <nav aria-label="Footer">
             <h2 className="label text-cream/70">Explore</h2>
-            <ul className="mt-5 grid grid-cols-2 gap-x-6 gap-y-2 text-[0.9375rem] font-light">
+            <ul className="mt-5 grid grid-cols-2 gap-x-6 gap-y-2 text-[1.125rem]">
               {EXPLORE.map((l) => (
                 <li key={l.href}>
                   <Link className="link" href={l.href}>
@@ -90,7 +90,7 @@ export function SiteFooter({ settings, schedule }: { settings: SiteSettings | nu
 
           <div>
             <h2 className="label text-cream/70">Follow + Order</h2>
-            <ul className="mt-5 grid gap-2 text-[0.9375rem] font-light">
+            <ul className="mt-5 grid gap-2 text-[1.125rem]">
               {social.map((s) => (
                 <li key={s.url}>
                   <a className="link" href={s.url} target="_blank" rel="noopener noreferrer">
@@ -116,7 +116,7 @@ export function SiteFooter({ settings, schedule }: { settings: SiteSettings | nu
           </div>
         </div>
 
-        <div className="mt-16 flex flex-col items-center gap-4 border-t border-cream/15 pt-8 text-xs font-light text-cream/70 lg:flex-row lg:justify-between">
+        <div className="mt-16 flex flex-col items-center gap-4 border-t border-cream/15 pt-8 text-xs text-cream/70 lg:flex-row lg:justify-between">
           <p>
             © {year} {settings?.name ?? 'Mission + Market'} · Buckhead, Atlanta
           </p>

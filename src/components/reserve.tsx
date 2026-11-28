@@ -108,7 +108,7 @@ export function ReserveForm({
     window.open(url, '_blank', 'noopener,noreferrer')
   }
 
-  const select = `h-12 w-full appearance-none border-0 border-b px-0 pr-8 font-display text-[1.1875rem] font-light focus:outline-none focus-visible:border-current ${field}`
+  const select = `h-12 w-full appearance-none border-0 border-b px-0 pr-8 font-display text-[1.25rem] font-light focus:outline-none focus-visible:border-current ${field}`
   const chevron = (
     <svg
       viewBox="0 0 10 6"
@@ -186,13 +186,13 @@ export function ReserveForm({
 
       <div className="flex flex-col justify-end">
         {large ? (
-          <a href="/private-events#inquire" className="btn btn-solid h-12 w-full">
+          <a href="/private-events#inquire" className="btn btn-solid h-12 w-full px-1 tracking-[0.12em]">
             Plan a group
           </a>
         ) : (
           <button
             type="submit"
-            className={`btn h-12 w-full cursor-pointer ${tone === 'dark' ? 'btn-light' : 'btn-solid'}`}
+            className={`btn h-12 w-full cursor-pointer px-1 tracking-[0.12em] ${tone === 'dark' ? 'btn-light' : 'btn-solid'}`}
             disabled={!rid || !time}
           >
             Find a table
@@ -200,7 +200,7 @@ export function ReserveForm({
         )}
       </div>
 
-      <p className={`col-span-2 text-sm font-light sm:col-span-4 ${label}`}>
+      <p className={`col-span-2 text-sm sm:col-span-4 ${label}`}>
         {large ? (
           <>
             For a larger group, send a private dining inquiry
@@ -275,7 +275,7 @@ export function ReserveDialog({
         <div className="mt-10">
           <ReserveForm rid={rid} phone={phone} schedule={schedule} idPrefix="dlg" />
         </div>
-        <div className="mt-8 flex flex-wrap justify-center gap-x-8 gap-y-3 border-t border-ink/10 pt-6 text-sm font-light text-stone">
+        <div className="mt-8 flex flex-wrap justify-center gap-x-8 gap-y-3 border-t border-ink/10 pt-6 text-sm text-stone">
           <a className="link" href="/private-events">
             Planning an event? See private dining
           </a>

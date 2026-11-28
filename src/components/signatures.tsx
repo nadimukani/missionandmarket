@@ -39,9 +39,9 @@ export function Signatures({ dishes }: { dishes: FeaturedDish[] }) {
                 />
               </div>
               <div className="mt-6 text-center">
-                <p className="text-[0.8125rem] font-medium tracking-[0.16em] uppercase">{d.name}</p>
+                <p className="text-[0.875rem] font-medium tracking-[0.16em] uppercase">{d.name}</p>
                 {d.description ? (
-                  <p className="mx-auto mt-2 max-w-xs font-display text-[1.0625rem] text-ink-soft italic">{d.description}</p>
+                  <p className="mx-auto mt-2 max-w-xs font-display text-[1.125rem] text-ink-soft italic">{d.description}</p>
                 ) : null}
               </div>
             </Link>

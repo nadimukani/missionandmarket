@@ -1,3 +1,4 @@
+import { keepDash } from '@/lib/text'
 import type { Menu, MenuItem, MenuSection } from '@/sanity/types'
 
 /** Shown beside a dish. "Raw" isn't among them: a raw or undercooked dish
@@ -19,9 +20,6 @@ export const RAW_NOTE = 'Served raw or undercooked, or contains raw or undercook
 const isRaw = (item: MenuItem) => Boolean(item.tags?.includes('raw'))
 
 export const hasRawDish = (menu: Menu) => Boolean(menu.sections?.some((s) => s.items?.some(isRaw)))
-
-/** Holds a dash or plus to the word before it, so no line starts with "—". */
-export const keepDash = (text: string) => text.replace(/ (?=[—–+] )/g, '\u00a0')
 
 /** A name in the display face: as keepDash, and a hyphenated word ("Bone-In")
  *  never splits across two lines. */
@@ -65,22 +63,22 @@ function Item({ item }: { item: MenuItem }) {
   const tags = (item.tags ?? []).map((t) => TAG_LABEL[t]).filter(Boolean)
   return (
     <li className="text-center">
-      <h3 className={`font-display text-[1.1875rem] leading-snug text-balance sm:text-[1.25rem] ${item.soldOut ? 'text-stone' : ''}`}>
+      <h3 className={`font-display text-[1.25rem] leading-snug text-balance sm:text-[1.375rem] ${item.soldOut ? 'text-stone' : ''}`}>
         <Title text={item.name} />
         <Asterisk item={item} />
         {item.price ? (
-          <span className="ml-2.5 font-sans text-[0.9375rem] font-normal whitespace-nowrap text-bronze tabular">
+          <span className="ml-2.5 font-sans text-[1.125rem] font-normal whitespace-nowrap text-bronze tabular">
             {item.price}
           </span>
         ) : null}
       </h3>
       {item.description ? (
-        <p className="mx-auto mt-1.5 max-w-[46ch] text-[0.9375rem] leading-relaxed font-light text-pretty text-ink-soft">
+        <p className="mx-auto mt-1.5 max-w-[46ch] text-[1.125rem] leading-relaxed text-pretty text-ink-soft">
           {item.description}
         </p>
       ) : null}
       {item.addOns?.length ? (
-        <p className="mt-1.5 text-sm font-light text-stone">
+        <p className="mt-1.5 text-sm text-stone">
           {item.addOns.map((a) => `${a.label ?? ''} ${a.price ?? ''}`.trim()).join(' · ')}
         </p>
       ) : null}
@@ -108,7 +106,7 @@ function Feature({ section }: { section: MenuSection }) {
                 <Asterisk item={item} />
               </h3>
               {item.description ? (
-                <p className="mx-auto mt-3 max-w-md text-[0.9375rem] leading-relaxed font-light text-ink-soft">
+                <p className="mx-auto mt-3 max-w-md text-[1.125rem] leading-relaxed text-ink-soft">
                   {item.description}
                 </p>
               ) : null}
@@ -117,7 +115,7 @@ function Feature({ section }: { section: MenuSection }) {
             </li>
           ))}
         </ul>
-        {section.note ? <p className="mt-6 text-sm font-light text-stone">{section.note}</p> : null}
+        {section.note ? <p className="mt-6 text-sm text-stone">{section.note}</p> : null}
       </div>
     </section>
   )
@@ -150,7 +148,7 @@ export function MenuView({ menu, columns = 2 }: { menu: Menu; columns?: 1 | 2 })
               </h2>
               <span className="h-px w-8 shrink-0 bg-ink/15 sm:w-auto sm:flex-1" aria-hidden="true" />
             </div>
-            {s.note ? <p className="mt-5 text-center text-sm font-light tracking-wide text-stone">{s.note}</p> : null}
+            {s.note ? <p className="mt-5 text-center text-sm tracking-wide text-stone">{s.note}</p> : null}
             {/* Two balanced columns; a last dish on its own sits on the centre
                 line, under the heading. */}
             <ul
