@@ -185,6 +185,10 @@ Where each answer goes — in the Studio unless marked **code**:
   submit it), the Toast order and gift-card links.
 
 ## Caveats
+- On Vercel the prerendered home page reads a different `usePathname()` on
+  the server than in the browser (the header stayed opaque above the
+  opening until scrolled; fixed with `useSelectedLayoutSegment()`, Nov
+  2026). Local builds don't show it: check such things on production.
 - The API CDN can serve a query up to a minute old after a write: wait, and
   clear `.next/cache/fetch-cache`, before building to check new content.
 - The content scripts **overwrite** the docs they manage — don't re-run once

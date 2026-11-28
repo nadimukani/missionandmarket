@@ -1,7 +1,7 @@
 'use client'
 
 import Link from 'next/link'
-import { usePathname } from 'next/navigation'
+import { usePathname, useSelectedLayoutSegment } from 'next/navigation'
 import { useEffect, useRef, useState, type ReactNode } from 'react'
 
 import { Lockup, Monogram } from '@/components/logo'
@@ -31,7 +31,10 @@ type Props = {
 
 export function SiteHeader({ banner, phone, addressLines = [], mapsUrl, instagramUrl, orderUrl }: Props) {
   const pathname = usePathname()
-  const overlay = pathname === '/'
+  // The home page, from the router tree rather than the address: on Vercel the
+  // prerendered home page read a different pathname on the server, so the
+  // header stayed opaque above the opening until something re-rendered it.
+  const overlay = useSelectedLayoutSegment() === null
   const [scrolled, setScrolled] = useState(false)
   const [open, setOpen] = useState(false)
   const sheetRef = useRef<HTMLDivElement>(null)
