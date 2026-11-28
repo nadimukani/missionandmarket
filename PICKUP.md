@@ -1,6 +1,6 @@
 # PICKUP — Mission + Market
 
-_Updated: 2026-10-28_
+_Updated: 2026-11-28_
 
 ## Start here
 1. Read this file, then `docs/LAUNCH-CHECKLIST.md` (the domain move) and,
@@ -11,41 +11,50 @@ _Updated: 2026-10-28_
    including the checks run against production (`local/tools/`).
 
 ## Next up
-1. **Menus as text again** (client direction, Nov 2026), decided one step
-   at a time with the developer. Built on the branch `menus-text`: each menu
-   page is the designed text menu, with the designer's PDF as a download.
-   Drinks and Dessert are pages of their own again (a menu shows once it
-   has dishes or a PDF). The dishes match the PDFs in the Studio (checked 28 Nov: every name and
-   price; the text keeps its corrected spellings — Gigantes, Parmigiano,
-   Anchovies, Mayonnaise, Sauce), but the Happy Hour PDF dates from July:
-   the restaurant's current menus are asked for, and arrive as new PDFs plus
-   dish edits. Still to settle before it ships: what the restaurant edits in the Studio; per-menu JSON-LD; a
-   preview deployment for review; the Studio guide for the restaurant.
-2. **The account owner's steps** below: the read-only token in Vercel, and
-   the Pro plan before launch.
-3. **The client's answers** as they arrive — see "Waiting on the client".
+From the client call of 23 Nov 2026 (client direction), one step at a time,
+each confirmed before it's built and before it's pushed:
+1. **Home opening as a slideshow** of 3–4 photographs (the room, the food,
+   cocktails), gentle motion, with controls and a pause — in place of the
+   single photograph; the photographer is picking the shots.
+2. **The rest of the page text editable** (About, Private Dining, Visit and
+   the others): headings, Visit's driving directions and photograph, the
+   careers role list, the award line and the inquiry/holiday/happenings copy
+   are still written in the code.
+3. **Colour options** applied to the site, shown as screenshots: the current
+   green isn't liked; lighter green and teal, a mossier green, black and
+   white with one accent, black and gold were mentioned.
+4. **Closure:** Saturday 12 Dec, all day (a private buyout) — Hours &
+   Closures. The December list is still coming.
+5. Then: the phone gallery's first tile (`sizes` asks for half width), the
+   restaurant's Studio guide, current menus (the happy-hour drink menu is
+   missing; its food is changing), Christmas Eve and New Year's Eve menus.
 
 ## Where we left off
 The fall 2026 redesign is **live** on production
 (`https://missionandmarket.vercel.app`, Vercel project `missionandmarket`,
 auto-deploys `master`); missionandmarketatl.com still serves the old
 WordPress site. On `master`:
-- **Menus:** live, each menu page draws the uploaded PDF. On the branch
-  `menus-text` (not live): the designed text menu again, edited dish by dish
-  in the Studio, the PDF a download from `/menus/<slug>/menu.pdf` (`noindex`)
-  — `docs/REDESIGN-FALL-2026.md` → "Menus as text again — Nov 2026".
+- **Menus are text again** (client direction, Nov 2026): each menu page is
+  the designed menu, edited dish by dish in the Studio, then the designer's
+  PDF as a download from `/menus/<slug>/menu.pdf` (`noindex`); Drinks and
+  Dessert are pages of their own (a menu shows once it has dishes or a PDF)
+  — `docs/REDESIGN-FALL-2026.md` → "Menus as text again — Nov 2026". The
+  dishes matched the PDFs on 28 Nov (the text keeps corrected spellings);
+  the Happy Hour PDF dates from July.
 - **Security updates** (Next 16.4.5 since Nov 2026, Sanity 6.20; the audit
   is down to 2 moderate, uuid and minimatch, both transitive), fonts served
   from the site, the
   Studio rendered in the browser only.
-- **The Studio:** live, the restaurant sees only Menus (the PDF), Happenings
-  and Closures. On `menus-text` (client direction, Nov 2026) the restaurant
-  edits nearly everything itself, with Live preview; the developers listed by
-  Sanity user ID in `src/sanity/access.ts` (the developer signs in with
-  GitHub) also get web addresses, search and sharing settings, the booking
-  and inquiry form connections, the query console, and creating menus or
-  pages. Sanity stays on the free plan, where people can only be
-  Administrators or Viewers, so the list, not the role, tells them apart.
+- **The Studio:** the restaurant edits nearly everything itself, with Live
+  preview; the developers listed by Sanity user ID in `src/sanity/access.ts`
+  (the developer signs in with GitHub) also get web addresses, search and
+  sharing settings, the booking and inquiry form connections, the query
+  console, and creating menus or pages. Sanity stays on the free plan, where
+  people can only be Administrators or Viewers, so the list, not the role,
+  tells them apart.
+- **Order Online** (client direction, Nov 2026): a button beside Reserve,
+  in the phone's bottom bar and in the menu, linking to Restaurant Info →
+  Online ordering (Toast); hidden if that field is empty.
 - **Every live WordPress URL redirects** (`next.config.ts`; an audit of 538
   old paths from the sitemaps and the Wayback Machine).
 - **Web Analytics** (cookieless) and **Speed Insights**; the banner on the
@@ -69,8 +78,8 @@ All three Word documents have been sent (on the Desktop; sources in
 dish: allergens, raw/undercooked, spellings), the **Studio quick-start
 guide** (Menus, Happenings, Closures) and the **content request** (13
 items). The restaurant's logins are invited (Administrator, the free plan's
-only editing role); none of the three invitations had been accepted on
-2026-10-28 (sanity.io/manage → Members).
+only editing role); by Nov 2026 three restaurant-side people were members,
+having signed in with Google (the email invitations are unused).
 
 Where each answer goes — in the Studio unless marked **code**:
 
@@ -158,10 +167,9 @@ Where each answer goes — in the Studio unless marked **code**:
   screen, no console errors)
 
 ## Not verified
-- The restaurant's view signed in (any login but the developer's; no
-  invitation accepted yet), and Live preview with the read-only token once
-  Vercel has it. The access rules are checked against the real schemas for
-  the developer and for a restaurant Administrator.
+- The restaurant's own people using the Studio (their view was checked with
+  a stand-in, non-developer login on 28 Nov, including Live preview), and
+  Live preview with the read-only token once Vercel has it.
 - Safari / Firefox / real devices. On an iPhone: the home photograph, each menu
   (zoom, download), Reserve a Table, the private-events form loading (don't
   submit it), the Toast order and gift-card links.
@@ -198,4 +206,4 @@ Where each answer goes — in the Studio unless marked **code**:
 - Keep private-conversation details out of the repo — it is public.
 
 ## Resume keyword
-`mm-launch-prep-2026-10-28`
+`mm-call-followups-2026-11-28`

@@ -42,6 +42,7 @@ export default async function SiteLayout({ children }: { children: React.ReactNo
         addressLines={addressLines}
         mapsUrl={settings?.mapsUrl}
         instagramUrl={instagram}
+        orderUrl={settings?.orderUrl}
       />
 
       <main id="main" tabIndex={-1} className="flex-1 outline-none">
@@ -49,7 +50,7 @@ export default async function SiteLayout({ children }: { children: React.ReactNo
       </main>
 
       <SiteFooter settings={settings} schedule={schedule} />
-      <MobileActionBar phone={settings?.phone} mapsUrl={settings?.mapsUrl} />
+      <MobileActionBar phone={settings?.phone} mapsUrl={settings?.mapsUrl} orderUrl={settings?.orderUrl} />
       <ReserveDialog rid={settings?.openTableRid} phone={settings?.phone} schedule={schedule} />
       <RestaurantJsonLd settings={settings} schedule={schedule} menus={menus} />
       {/* Visits (cookieless) and real visitors' page speed, in the Vercel dashboard. */}

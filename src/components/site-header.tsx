@@ -5,6 +5,7 @@ import { usePathname } from 'next/navigation'
 import { useEffect, useRef, useState, type ReactNode } from 'react'
 
 import { Lockup, Monogram } from '@/components/logo'
+import { OrderButton } from '@/components/order-button'
 import { ReserveButton } from '@/components/reserve'
 import { telHref } from '@/lib/site'
 
@@ -25,9 +26,10 @@ type Props = {
   addressLines?: string[]
   mapsUrl?: string
   instagramUrl?: string
+  orderUrl?: string
 }
 
-export function SiteHeader({ banner, phone, addressLines = [], mapsUrl, instagramUrl }: Props) {
+export function SiteHeader({ banner, phone, addressLines = [], mapsUrl, instagramUrl, orderUrl }: Props) {
   const pathname = usePathname()
   const overlay = pathname === '/'
   const [scrolled, setScrolled] = useState(false)
@@ -106,7 +108,7 @@ export function SiteHeader({ banner, phone, addressLines = [], mapsUrl, instagra
                 <span className="h-px w-4 bg-current" />
               </span>
             </button>
-            <nav aria-label="Main" className="hidden items-center gap-10 lg:flex">
+            <nav aria-label="Main" className="hidden items-center gap-6 lg:flex xl:gap-10">
               {LEFT.map(navItem)}
             </nav>
           </div>
@@ -116,16 +118,22 @@ export function SiteHeader({ banner, phone, addressLines = [], mapsUrl, instagra
             <Monogram className="h-[1.05rem] lg:h-[1.2rem]" />
           </Link>
 
-          {/* Right: desktop nav + reserve · mobile reserve */}
-          <div className="flex items-center justify-end gap-10">
-            <nav aria-label="More" className="hidden items-center gap-10 lg:flex">
+          {/* Right: desktop nav, order + reserve · mobile reserve */}
+          <div className="flex items-center justify-end gap-6 xl:gap-10">
+            <nav aria-label="More" className="hidden items-center gap-6 lg:flex xl:gap-10">
               {RIGHT.map(navItem)}
             </nav>
-            <ReserveButton
-              className={`btn btn-outline hidden min-h-10 px-6 py-2.5 lg:inline-flex ${clear ? '' : 'text-ink'}`}
-            >
-              Reserve
-            </ReserveButton>
+            <div className="hidden items-center gap-2 lg:flex">
+              {orderUrl ? (
+                <OrderButton
+                  href={orderUrl}
+                  className={`btn btn-outline min-h-10 px-3 py-2.5 xl:px-5 ${clear ? '' : 'text-ink'}`}
+                />
+              ) : null}
+              <ReserveButton className={`btn btn-outline min-h-10 px-3 py-2.5 xl:px-5 ${clear ? '' : 'text-ink'}`}>
+                Reserve
+              </ReserveButton>
+            </div>
             <ReserveButton className="nav-link -mr-1 py-3 lg:hidden">Reserve</ReserveButton>
           </div>
         </div>
@@ -170,7 +178,10 @@ export function SiteHeader({ banner, phone, addressLines = [], mapsUrl, instagra
                 {l.label}
               </Link>
             ))}
-            <ReserveButton className="btn btn-light mt-6">Reserve a Table</ReserveButton>
+            <div className="mt-6 flex flex-col items-stretch gap-3">
+              <ReserveButton className="btn btn-light">Reserve a Table</ReserveButton>
+              {orderUrl ? <OrderButton href={orderUrl} className="btn btn-outline" /> : null}
+            </div>
           </nav>
 
           <div className="grid gap-2 border-t border-cream/15 py-8 text-center text-sm font-light text-cream/80">

@@ -2,14 +2,15 @@
 
 import { useEffect, useState } from 'react'
 
+import { OrderButton } from '@/components/order-button'
 import { ReserveButton } from '@/components/reserve'
 import { telHref } from '@/lib/site'
 
 /**
- * Phones get the three things people actually came for — book, call, get
+ * Phones get the things people actually came for — book, order, call, get
  * directions — pinned to the thumb once they have scrolled past the opening.
  */
-export function MobileActionBar({ phone, mapsUrl }: { phone?: string; mapsUrl?: string }) {
+export function MobileActionBar({ phone, mapsUrl, orderUrl }: { phone?: string; mapsUrl?: string; orderUrl?: string }) {
   const [shown, setShown] = useState(false)
 
   useEffect(() => {
@@ -27,15 +28,31 @@ export function MobileActionBar({ phone, mapsUrl }: { phone?: string; mapsUrl?: 
       aria-hidden={!shown}
       inert={!shown}
     >
-      <div className="grid grid-cols-[1fr_auto_auto] items-center gap-1 px-3 py-2.5">
-        <ReserveButton className="btn btn-solid min-h-11 w-full">Reserve a Table</ReserveButton>
+      <div
+        className={`grid items-center gap-1 py-2.5 ${orderUrl ? 'grid-cols-[1fr_1fr_auto_auto] px-2' : 'grid-cols-[1fr_auto_auto] px-3'}`}
+      >
+        <ReserveButton className={`btn btn-solid min-h-11 w-full ${orderUrl ? 'px-1 tracking-[0.16em]' : ''}`}>
+          {orderUrl ? 'Reserve' : 'Reserve a Table'}
+        </ReserveButton>
+        {orderUrl ? (
+          <OrderButton href={orderUrl} className="btn btn-outline min-h-11 w-full px-1 tracking-[0.16em]" />
+        ) : null}
         {phone ? (
-          <a href={telHref(phone)} className="nav-link grid min-h-11 place-items-center px-4" aria-label={`Call ${phone}`}>
+          <a
+            href={telHref(phone)}
+            className={`nav-link grid min-h-11 place-items-center ${orderUrl ? 'px-2' : 'px-4'}`}
+            aria-label={`Call ${phone}`}
+          >
             Call
           </a>
         ) : null}
         {mapsUrl ? (
-          <a href={mapsUrl} target="_blank" rel="noopener noreferrer" className="nav-link grid min-h-11 place-items-center px-4">
+          <a
+            href={mapsUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className={`nav-link grid min-h-11 place-items-center ${orderUrl ? 'px-2' : 'px-4'}`}
+          >
             Map
           </a>
         ) : null}
