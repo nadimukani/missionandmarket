@@ -163,7 +163,7 @@ export function HeroSlideshow({
         <div aria-hidden="true" className="pointer-events-none absolute inset-0 z-0 bg-ink/45" />
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-0 z-0 bg-[radial-gradient(ellipse_at_center,rgb(35_31_31/0.6),transparent_65%)]"
+          className="pointer-events-none absolute inset-0 z-0 bg-[radial-gradient(ellipse_at_center,rgb(29_26_23/0.6),transparent_65%)]"
         />
         <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 top-0 z-0 h-56 bg-linear-to-b from-ink/70 to-transparent" />
 

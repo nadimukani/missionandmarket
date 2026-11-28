@@ -150,7 +150,7 @@ export function SiteHeader({ banner, phone, addressLines = [], mapsUrl, instagra
         aria-modal="true"
         aria-label="Menu"
         hidden={!open}
-        className="fixed inset-0 z-[60] overflow-y-auto bg-moss text-cream lg:hidden"
+        className="fixed inset-0 z-[60] overflow-y-auto bg-ink text-cream lg:hidden"
       >
         <div className="page flex min-h-full flex-col">
           <div className="grid h-(--header-h) grid-cols-[1fr_auto_1fr] items-center">

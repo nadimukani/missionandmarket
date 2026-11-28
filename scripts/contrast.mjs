@@ -37,35 +37,39 @@ const over = (fg, alpha, bg) => {
   )
 }
 
-const INK = '#231F1F'
-const MOSS = '#464B20'
-const CREAM = '#F0E9D7'
-// The bronze token: a shade under the old site's #8A6445 so labels pass on cream.
-const BRASS = '#866143'
-const PAPER = '#FAF8F4'
-const PAPER_WARM = '#F4EFE4'
+// The tokens in src/app/globals.css — keep these in step with them.
+const INK = '#1D1A17'
+const TEAL = '#1F4A4F'
+const CREAM = '#EFE9DC'
+const PAPER = '#F7F5F0'
+const BRONZE = '#7A5F2F' // brass: small labels on light grounds
+const GOLD = '#D4B77A' // accents on ink and teal
+const STONE = '#6B635C'
+const INK_SOFT = '#4D4743'
+const MIST = '#D4CCB8'
 
 // [label, foreground, background, size] — 'large' is >=24px or >=19px bold.
 const PAIRS = [
   ['ink on paper', INK, PAPER, 'normal'],
-  ['ink on paper-warm', INK, PAPER_WARM, 'normal'],
-  ['ink-muted 65% on paper', over(INK, 0.65, PAPER), PAPER, 'normal'],
-  ['ink-faint 62% on paper', over(INK, 0.62, PAPER), PAPER, 'normal'],
-  ['brass on paper', BRASS, PAPER, 'normal'],
-  ['brass on paper-warm', BRASS, PAPER_WARM, 'normal'],
-  ['brass on cream', BRASS, CREAM, 'normal'],
-  ['moss on paper', MOSS, PAPER, 'normal'],
+  ['ink on cream', INK, CREAM, 'normal'],
+  ['ink-soft on paper', INK_SOFT, PAPER, 'normal'],
+  ['stone on paper', STONE, PAPER, 'normal'],
+  ['stone on cream', STONE, CREAM, 'normal'],
+  ['bronze on paper', BRONZE, PAPER, 'normal'],
+  ['bronze on cream', BRONZE, CREAM, 'normal'],
+  ['teal on paper', TEAL, PAPER, 'normal'],
   ['cream on ink', CREAM, INK, 'normal'],
-  ['cream-muted 70% on ink', over(CREAM, 0.7, INK), INK, 'normal'],
-  ['cream on moss', CREAM, MOSS, 'normal'],
-  ['brass-ondark on ink', '#A08165', INK, 'normal'],
-  // Brass on moss tops out at 2.55:1 — the two brand colours are too close in
-  // luminance. Moss bands therefore use cream for accents, never brass.
-  ['cream-muted 70% on moss', over(CREAM, 0.7, MOSS), MOSS, 'normal'],
-  ['cream on brass-button', CREAM, '#866143', 'normal'],
-  ['cream on brass-button hover', CREAM, '#725239', 'normal'],
-  ['paper on moss button', PAPER, MOSS, 'normal'],
-  ['paper on ink button', PAPER, INK, 'normal'],
+  ['cream 70% on ink', over(CREAM, 0.7, INK), INK, 'normal'],
+  ['cream 55% on ink', over(CREAM, 0.55, INK), INK, 'normal'],
+  ['mist on ink', MIST, INK, 'normal'],
+  ['gold on ink', GOLD, INK, 'normal'],
+  ['cream on teal', CREAM, TEAL, 'normal'],
+  ['cream 70% on teal', over(CREAM, 0.7, TEAL), TEAL, 'normal'],
+  ['mist on teal', MIST, TEAL, 'normal'],
+  ['gold on teal', GOLD, TEAL, 'normal'],
+  ['cream on ink button', CREAM, INK, 'normal'],
+  ['cream on teal button hover', CREAM, TEAL, 'normal'],
+  ['ink on cream button', INK, CREAM, 'normal'],
 ]
 
 const threshold = (size) => (size === 'large' ? 3.0 : 4.5)

@@ -168,8 +168,8 @@ export default async function HomePage() {
         </div>
         <div className="flex items-center justify-center bg-teal px-(--gutter) py-24 text-center text-cream sm:py-32">
           <div className="max-w-md">
-            <Ornament className="h-10 text-cream/45" />
-            <Label className="mt-8 text-cream/70">Cocktails + Wine</Label>
+            <Ornament className="h-10 text-gold" />
+            <Label className="mt-8 text-gold">Cocktails + Wine</Label>
             <h2 id="bar-h" className="mt-6 font-display text-display font-light">
               <Emphasis text={home?.barHeading ?? 'The Bar'} />
             </h2>
@@ -216,10 +216,10 @@ export default async function HomePage() {
 
       {/* ──────────────────────────── Private dining ─────────────────────────── */}
       <section className="grid lg:min-h-[92svh] lg:grid-cols-2" aria-labelledby="events-h">
-        <div className="order-2 flex items-center justify-center bg-moss px-(--gutter) py-24 text-center text-cream sm:py-32 lg:order-1">
+        <div className="order-2 flex items-center justify-center bg-ink px-(--gutter) py-24 text-center text-cream sm:py-32 lg:order-1">
           <div className="w-full max-w-md">
-            <Ornament className="h-10 text-cream/45" />
-            <Label className="mt-8 text-cream/70">Private Dining</Label>
+            <Ornament className="h-10 text-gold" />
+            <Label className="mt-8 text-gold">Private Dining</Label>
             <h2 id="events-h" className="mt-6 font-display text-display font-light">
               <Emphasis text={home?.eventsHeading ?? 'Private Dining & Events'} />
             </h2>

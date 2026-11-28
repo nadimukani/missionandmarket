@@ -23,18 +23,18 @@ export function PageHero({
   intro?: ReactNode
   image?: SanityImageType | null
   children?: ReactNode
-  tone?: 'paper' | 'moss' | 'teal' | 'cream'
+  tone?: 'paper' | 'ink' | 'teal' | 'cream'
   flip?: boolean
 }) {
   const panel =
-    tone === 'moss'
-      ? 'bg-moss text-cream'
+    tone === 'ink'
+      ? 'bg-ink text-cream'
       : tone === 'teal'
         ? 'bg-teal text-cream'
         : tone === 'cream'
           ? 'bg-cream text-ink'
           : 'bg-paper text-ink'
-  const dark = tone === 'moss' || tone === 'teal'
+  const dark = tone === 'ink' || tone === 'teal'
 
   return (
     <section className={`grid lg:min-h-[calc(88svh-var(--header-h))] ${image ? 'lg:grid-cols-2' : ''}`}>
@@ -44,8 +44,8 @@ export function PageHero({
         }`}
       >
         <div className="rise max-w-xl">
-          <Ornament className={`h-10 ${dark ? 'text-cream/55' : 'text-bronze'}`} />
-          {label ? <Label className={`mt-8 ${dark ? 'text-cream/70' : 'text-bronze'}`}>{label}</Label> : null}
+          <Ornament className={`h-10 ${dark ? 'text-gold' : 'text-bronze'}`} />
+          {label ? <Label className={`mt-8 ${dark ? 'text-gold' : 'text-bronze'}`}>{label}</Label> : null}
           <h1 className="mt-6 font-display text-hero font-light">
             <Emphasis text={title} />
           </h1>

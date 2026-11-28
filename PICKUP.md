@@ -15,9 +15,8 @@ From the client call of 23 Nov 2026 (client direction), one step at a time,
 each confirmed before it's built and before it's pushed:
 1. **The photographer's slideshow picks** (and larger exports, 2400 px+) —
    drop them into Home Page → Opening slideshow.
-2. **Colour options** applied to the site, shown as screenshots: the current
-   green isn't liked; lighter green and teal, a mossier green, black and
-   white with one accent, black and gold were mentioned.
+2. **Colour:** done — warm black, the booth teal and brass/gold replace the
+   olive (`src/app/globals.css` tokens; icons recoloured to match).
 3. **Closure:** Saturday 12 Dec, all day (a private buyout) — Hours &
    Closures. The December list is still coming.
 4. Then: the phone gallery's first tile (`sizes` asks for half width), the

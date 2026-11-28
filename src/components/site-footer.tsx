@@ -25,7 +25,7 @@ export function SiteFooter({ settings, schedule }: { settings: SiteSettings | nu
   const year = new Date().getFullYear()
 
   return (
-    <footer className="bg-moss text-cream">
+    <footer className="bg-ink text-cream">
       <div className="page pt-24 pb-28 lg:pt-32 lg:pb-14">
         <div className="text-center">
           <Link href="/" aria-label="Mission + Market — home" className="inline-block">

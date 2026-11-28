@@ -258,7 +258,7 @@ export function ReserveDialog({
         <button
           type="button"
           onClick={() => ref.current?.close()}
-          className="absolute top-3 right-3 grid size-11 place-items-center text-ink hover:text-moss"
+          className="absolute top-3 right-3 grid size-11 place-items-center text-ink hover:text-teal"
           aria-label="Close"
         >
           <svg viewBox="0 0 14 14" className="size-3.5" aria-hidden="true">

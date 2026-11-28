@@ -35,7 +35,7 @@ export function OpenStatus({ schedule, className = '' }: { schedule: Schedule | 
     <p className={`label flex items-center justify-center gap-3 ${className}`} aria-live="polite">
       <span
         aria-hidden="true"
-        className={`inline-block size-1.5 rounded-full ${info.live ? 'bg-[#8fae5a]' : 'bg-current opacity-50'}`}
+        className={`inline-block size-1.5 rounded-full ${info.live ? 'bg-live-dark' : 'bg-current opacity-50'}`}
       />
       {info.text}
     </p>

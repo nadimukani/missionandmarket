@@ -61,13 +61,13 @@ export function MenuSwitcher({ menus, schedule }: { menus: MenuLink[]; schedule:
                 {m.title}
                 {live === m.slug ? (
                   <>
-                    <span aria-hidden="true" className="size-1.5 rounded-full bg-[#7d9a4a]" />
+                    <span aria-hidden="true" className="size-1.5 rounded-full bg-live" />
                     <span className="sr-only">(serving now)</span>
                   </>
                 ) : null}
                 <span
                   aria-hidden="true"
-                  className={`absolute inset-x-2 bottom-0 h-0.5 bg-moss transition-transform duration-500 ease-(--ease-lux) sm:inset-x-5 ${
+                  className={`absolute inset-x-2 bottom-0 h-0.5 bg-bronze transition-transform duration-500 ease-(--ease-lux) sm:inset-x-5 ${
                     current ? 'scale-x-100' : 'scale-x-0'
                   }`}
                 />

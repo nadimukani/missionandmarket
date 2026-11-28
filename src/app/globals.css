@@ -3,8 +3,10 @@
 /* ==========================================================================
  * Mission + Market — design system
  *
- * Palette: the restaurant's own (client requirement: keep the current site's
- * colours) — moss, cream, paper, ink, bronze, and their deep teal.
+ * Palette (Nov 2026, from the client's notes): warm black, the booth teal and
+ * brass, on paper and ivory — the colours of the room (walnut, black leather,
+ * the gold-lit wine wall, teal velvet). The olive green the old site used is
+ * gone; the restaurant's greenery comes through the photographs.
  *
  * Type: Noto Serif Display — the display face their current site already
  * uses — set light and wide for headings; Jost, a geometric sans that echoes
@@ -15,14 +17,19 @@
  * ======================================================================== */
 
 @theme {
-  --color-moss: #464b20;
-  --color-cream: #f0e9d7;
+  --color-cream: #efe9dc;
   --color-paper: #f7f5f0;
-  --color-ink: #231f1f;
-  /* A shade under the old site's #8a6445, so small labels reach 4.5:1 on
-   * cream as well as paper. */
-  --color-bronze: #866143;
-  --color-teal: #0b2f31;
+  /* Warm black: text, dark panels and solid buttons. */
+  --color-ink: #1d1a17;
+  /* Brass for small labels on light grounds (4.9:1 on ivory) and its light
+   * gold for accents on black and teal. */
+  --color-bronze: #7a5f2f;
+  --color-gold: #d4b77a;
+  /* The booths' teal. */
+  --color-teal: #1f4a4f;
+  /* "Open now" and "serving now" dots, on light and on dark. */
+  --color-live: #3f8a5a;
+  --color-live-dark: #82c08c;
   /* Text tints. ink-soft 8:1 on paper; stone 5.3:1; mist 7.9:1 on teal. */
   --color-ink-soft: #4d4743;
   --color-stone: #6b635c;
@@ -86,9 +93,10 @@
     -moz-osx-font-smoothing: grayscale;
   }
 
+  /* Gold shows on both the paper and the black/teal sections. */
   ::selection {
-    background: var(--color-moss);
-    color: var(--color-cream);
+    background: var(--color-gold);
+    color: var(--color-ink);
   }
 
   :focus-visible {
@@ -167,10 +175,10 @@
 }
 
 @utility btn-solid {
-  background: var(--color-moss);
+  background: var(--color-ink);
   color: var(--color-cream);
   &:hover {
-    background: var(--color-ink);
+    background: var(--color-teal);
   }
 }
 
@@ -374,7 +382,7 @@
 .ts-form #tripleseat_embed_form select:focus,
 .ts-form #tripleseat_embed_form textarea:focus {
   outline: none;
-  border-color: var(--color-moss);
+  border-color: var(--color-teal);
 }
 
 .ts-form #tripleseat_embed_form input.error,
@@ -405,7 +413,7 @@
   letter-spacing: 0.28em;
   text-transform: uppercase;
   color: var(--color-cream);
-  background: var(--color-moss);
+  background: var(--color-ink);
   border: 0;
   border-radius: 0;
   cursor: pointer;

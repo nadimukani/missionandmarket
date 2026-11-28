@@ -40,7 +40,7 @@ export function ServingNow({
   if (!now || !servedNow({ services }, schedule, now)) return <>{fallback}</>
   return (
     <span className={`inline-flex items-center gap-2 ${className}`}>
-      <span aria-hidden="true" className="size-1.5 rounded-full bg-[#7d9a4a]" />
+      <span aria-hidden="true" className="size-1.5 rounded-full bg-live" />
       Serving now
     </span>
   )

@@ -73,13 +73,13 @@ export default async function MenusPage() {
                   ) : null}
                 </div>
                 <div className="lg:mt-6 lg:text-center">
-                  <h2 className="font-display text-[1.625rem] leading-tight font-light transition-colors duration-300 group-hover:text-moss lg:text-[2.25rem]">
+                  <h2 className="font-display text-[1.625rem] leading-tight font-light transition-colors duration-300 group-hover:text-teal lg:text-[2.25rem]">
                     {m.title}
                   </h2>
                   <p className="mt-1 text-[0.8125rem] leading-snug font-light tracking-wide text-stone lg:label lg:mt-3 lg:text-stone">
                     {servedShort(m, schedule)}
                   </p>
-                  <p className="label mt-1.5 min-h-[1.4em] text-moss">
+                  <p className="label mt-1.5 min-h-[1.4em] text-teal">
                     <ServingNow services={m.services} schedule={schedule} />
                   </p>
                 </div>

@@ -130,8 +130,8 @@ export function SectionIntro({
 }) {
   return (
     <div className={`mx-auto max-w-3xl text-center ${className}`}>
-      {ornament ? <Ornament className={`mb-8 h-10 ${tone === 'cream' ? 'text-cream/60' : 'text-bronze'}`} /> : null}
-      {label ? <Label className={tone === 'cream' ? 'text-cream/70' : 'text-bronze'}>{label}</Label> : null}
+      {ornament ? <Ornament className={`mb-8 h-10 ${tone === 'cream' ? 'text-gold' : 'text-bronze'}`} /> : null}
+      {label ? <Label className={tone === 'cream' ? 'text-gold' : 'text-bronze'}>{label}</Label> : null}
       {title ? (
         <Tag className={`font-display text-display ${label ? 'mt-6' : ''}`}>
           <Emphasis text={title} />

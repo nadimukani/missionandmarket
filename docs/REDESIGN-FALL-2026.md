@@ -19,12 +19,11 @@ The first pass read too editorial ("like a blog") and its condensed display
 face was too narrow; this pass is immersive and image-led, organised as
 dedicated pages for search rather than one long scroll.
 
-- **Palette is the restaurant's own** (client requirement: keep the current
-  site's colours): moss `#464B20`, cream `#F0E9D7`, paper `#F7F5F0`, ink
-  `#231F1F`, bronze `#8A6445` (on the site a shade darker, `#866143`, so
-  small labels pass 4.5:1 on cream), deep teal `#0B2F31`. The competitive
-  scan found it unoccupied in the Atlanta set (everyone else is dark-and-gold
-  or white).
+- **Palette from the room** (client direction, Nov 2026, replacing the old
+  site's olive): warm black `#1D1A17`, booth teal `#1F4A4F`, brass `#7A5F2F`
+  with a light gold `#D4B77A` on dark, ivory `#EFE9DC`, paper `#F7F5F0`.
+  Text pairs are checked by `node scripts/contrast.mjs`. The greenery comes
+  through the photographs; the site icons are cream on warm black.
 - **Type:** Noto Serif Display, light — the display face their current site
   already uses, wide and high-contrast — with Jost, a geometric sans that
   echoes the logo's wordmark, for labels, navigation and text.

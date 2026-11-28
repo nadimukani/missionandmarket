@@ -41,7 +41,7 @@ export default async function PrivateEventsPage() {
         title={page?.heading ?? page?.title ?? 'Private Dining'}
         intro={page?.intro}
         image={page?.heroImage}
-        tone="moss"
+        tone="ink"
       >
         <ButtonLink href="#inquire" tone="light">
           Plan Your Event
@@ -63,7 +63,7 @@ export default async function PrivateEventsPage() {
           ) : null}
           {seasonal ? (
             <p className="mt-10">
-              <LineLink href={seasonal.ctaUrl!} className="text-moss">
+              <LineLink href={seasonal.ctaUrl!} className="text-teal">
                 {seasonal.title} — {seasonal.schedule ?? 'now booking'}
               </LineLink>
             </p>
