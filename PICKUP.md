@@ -60,8 +60,9 @@ WordPress site. On `master`:
 - **Menu layout** (Nov 2026): dishes centred under their section titles in
   two balanced columns (one on phones); hours wrap by phrase
   (`src/components/hours-text.tsx`).
-- **Reading sizes** (Nov 2026): body 18px regular, nothing under 14px,
-  capitals 13px, light weight only on large headings, no `antialiased`.
+- **Reading sizes** (Nov 2026): body 18px regular, other sentence-case text
+  14px or more, capitals 13px (button labels 12.5px), light weight mostly
+  on large headings, no `antialiased`.
   Keep it that way: check new text at a laptop's normal window size.
 - **Order Online** (client direction, Nov 2026): a button beside Reserve in
   the header, on the home opening of phones and tablets, in the phone's
