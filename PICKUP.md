@@ -15,8 +15,11 @@ _Updated: 2026-10-28_
    at a time with the developer. Built on the branch `menus-text`: each menu
    page is the designed text menu, with the designer's PDF as a download.
    Drinks and Dessert are pages of their own again (a menu shows once it
-   has dishes or a PDF). Still to settle before it ships: the dish data
-   (last updated 26 Oct) checked against the current PDFs and spellings; what the restaurant edits in the Studio; per-menu JSON-LD; a
+   has dishes or a PDF). The dishes match the PDFs in the Studio (checked 28 Nov: every name and
+   price; the text keeps its corrected spellings — Gigantes, Parmigiano,
+   Anchovies, Mayonnaise, Sauce), but the Happy Hour PDF dates from July:
+   the restaurant's current menus are asked for, and arrive as new PDFs plus
+   dish edits. Still to settle before it ships: what the restaurant edits in the Studio; per-menu JSON-LD; a
    preview deployment for review; the Studio guide for the restaurant.
 2. **The account owner's steps** below: the read-only token in Vercel, and
    the Pro plan before launch.
