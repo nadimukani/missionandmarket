@@ -32,14 +32,16 @@ dedicated pages for search rather than one long scroll.
   centred compositions; tracked capitals; hairlines; square corners; dish
   names in the display serif with the price beside them, descriptions in
   plain text.
-- **Motion:** the reels, slow photographic hover zoom, a once-only entrance
-  fade on page openings. No scroll-triggered reveals.
+- **Motion:** slow photographic hover zoom and a once-only entrance fade on
+  page openings. No scroll-triggered reveals. (The home opening was three
+  video reels until Nov 2026; at the client's request it is now one
+  photograph.)
 
 ## Site map (SEO)
 
 | Route | Purpose |
 | --- | --- |
-| `/` | Full-screen opening: three vertical reels edge to edge (one on phones), logo, "Modern American Restaurant · Buckhead, Atlanta" as the H1 · welcome · menu gateway (Lunch, Dinner, Happy Hour) · the bar (teal) · signature dishes · private dining with capacities · seasonal band · happenings · gallery mosaic (the footer carries address, hours and phone) |
+| `/` | Full-screen opening: one photograph edge to edge (a tall one on phones), logo, "Modern American Restaurant · Buckhead, Atlanta" as the H1 · welcome · menu gateway (Lunch, Dinner, Happy Hour) · the bar (teal) · signature dishes · private dining with capacities · seasonal band · happenings · gallery mosaic (the footer carries address, hours and phone) |
 | `/menus` | Chooser: every menu with when it's served and a live "Serving now" — all on the first screen |
 | `/menus/{dinner,lunch,happy-hour}` | Each menu is its own page (title, description) under a pinned switcher: the uploaded PDF drawn in the page, tap to zoom, the notices |
 | `/menus/[slug]/print` | Retired (redirects to the menu): the PDF is the printable menu |
@@ -179,12 +181,16 @@ Stills #9, #10, #12, #17, #18 dropped; the reels were re-cut around it.
 | Dish loop (kitchen, menus) | "Dishes and Atmosphere" overhead sequence minus the duck (0.58–1.13s removed), reordered to open on dessert |
 | Not used | "10 Seconds at Mission" (duck in 4 shots); "New Dish Features" (split-screen opening crops badly at 4:5) |
 | 20 stills + 6 reel frames | Uploaded to Sanity with alt text and credit line; gallery order set by `scripts/fall-2026.ts` |
+| Home opening (Nov 2026) | The November shoot, two frames of the same view of the long table and wine wall (Nos. 4 and 6): wide for screens, tall for phones. Adobe RGB → sRGB, uploaded with alt text and credit line, set in Home Page → Opening |
 
 Reels are encoded H.264 720×1280, silent, faststart, full-range → limited
 range converted (the source is 10-bit full-range HEVC, which most browsers
 outside Safari cannot play). 0.3–1.7 MB each. Off-screen loops don't
 download until scrolled to; reduced-motion visitors get the poster frame; each
 loop has a pause control (WCAG 2.2.2).
+
+The reels and the dish loop left the site in Nov 2026, when the home
+opening became one photograph; the encoded files are in git history.
 
 ## Content sources
 

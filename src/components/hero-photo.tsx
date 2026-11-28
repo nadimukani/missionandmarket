@@ -1,0 +1,77 @@
+import type { CSSProperties } from 'react'
+
+import { urlForImage } from '@/sanity/image'
+import type { SanityImage } from '@/sanity/types'
+
+/** Widths offered to the browser; each photograph stops at its own size. */
+const WIDTHS = [640, 960, 1280, 1600, 2048, 2560, 3200]
+
+/** Pixel size from the asset id (`image-<hash>-2048x1367-jpg`), as in sanity-image.tsx. */
+function pixelWidth(image: SanityImage): number | null {
+  const ref = (image as { asset?: { _ref?: string } }).asset?._ref
+  const match = ref?.match(/-(\d+)x(\d+)-[a-z]+$/)
+  return match ? Number(match[1]) : null
+}
+
+const share = (image: SanityImage) => 1 - (image.crop?.left ?? 0) - (image.crop?.right ?? 0)
+
+/** Every width up to the photograph's own (after any crop in the Studio):
+ *  Sanity never enlarges, so a bigger request would repeat the same file. */
+function srcSet(image: SanityImage) {
+  const native = pixelWidth(image)
+  const max = native ? Math.round(native * share(image)) : 2048
+  return [...WIDTHS.filter((w) => w < max), max]
+    .map((w) => `${urlForImage(image).width(w).url()} ${w}w`)
+    .join(', ')
+}
+
+/** The hotspot as an object-position, measured inside the crop. */
+function focus(image: SanityImage) {
+  const h = image.hotspot
+  if (!h) return '50% 50%'
+  const c = image.crop
+  const x = (h.x - (c?.left ?? 0)) / share(image)
+  const y = (h.y - (c?.top ?? 0)) / (1 - (c?.top ?? 0) - (c?.bottom ?? 0))
+  const pct = (v: number) => `${Math.round(Math.min(1, Math.max(0, v)) * 1000) / 10}%`
+  return `${pct(x)} ${pct(y)}`
+}
+
+/**
+ * The opening photograph, edge to edge behind the logo. Screens wider than
+ * tall get the wide photograph; phones and upright tablets get the tall one
+ * when there is one (each downloads only its own), otherwise the wide one
+ * cropped around its hotspot.
+ *
+ * It is the page's largest paint, so it is fetched first (fetchpriority) and
+ * never lazily. Until it arrives, its blurred thumbnail — a few hundred bytes
+ * inside the HTML — shows in its place, so the first paint is the room rather
+ * than a blank.
+ */
+export function HeroPhoto({ wide, tall }: { wide?: SanityImage | null; tall?: SanityImage | null }) {
+  const main = wide?.asset ? wide : tall?.asset ? tall : null
+  if (!main) return null
+  const phone = main === wide && tall?.asset ? tall : main
+
+  const vars = {
+    '--focus': focus(main),
+    '--focus-tall': focus(phone),
+    '--lqip': main.lqip ? `url("${main.lqip}")` : 'none',
+    '--lqip-tall': phone.lqip ? `url("${phone.lqip}")` : 'none',
+  } as CSSProperties
+
+  return (
+    <picture>
+      {phone !== main ? <source media="(orientation: portrait)" srcSet={srcSet(phone)} sizes="100vw" /> : null}
+      {/* A plain <img>: art direction needs <picture>, and Sanity's CDN already sizes and encodes each candidate. */}
+      <img
+        src={urlForImage(main).width(1600).url()}
+        srcSet={srcSet(main)}
+        sizes="100vw"
+        alt={main.alt ?? ''}
+        fetchPriority="high"
+        style={vars}
+        className="absolute inset-0 size-full bg-[image:var(--lqip)] bg-cover bg-[position:var(--focus)] object-cover object-(--focus) portrait:bg-[image:var(--lqip-tall)] portrait:bg-[position:var(--focus-tall)] portrait:object-(--focus-tall)"
+      />
+    </picture>
+  )
+}

@@ -3,7 +3,7 @@ import Link from 'next/link'
 import { PortableText, stegaClean } from 'next-sanity'
 
 import { HappeningsList } from '@/components/happenings'
-import { HeroReels } from '@/components/hero-reels'
+import { HeroPhoto } from '@/components/hero-photo'
 import { Lockup } from '@/components/logo'
 import { OpenStatus } from '@/components/open-status'
 import { PortableBody } from '@/components/portable-body'
@@ -37,12 +37,6 @@ export async function generateMetadata(): Promise<Metadata> {
   })
 }
 
-const REELS = [
-  { src: '/media/atmosphere.mp4', poster: '/media/atmosphere.jpg' },
-  { src: '/media/fall-cocktails.mp4', poster: '/media/fall-cocktails.jpg' },
-  { src: '/media/new-dishes.mp4', poster: '/media/new-dishes.jpg' },
-]
-
 function splitFirstSentence(text = '') {
   const m = /^(.+?[.!?])\s+(.+)$/.exec(text)
   return m ? [m[1], m[2]] : [text, '']
@@ -73,7 +67,7 @@ export default async function HomePage() {
     <>
       {/* ─────────────────────────────── Opening ─────────────────────────────── */}
       <section className="relative h-svh min-h-[640px] overflow-hidden bg-ink text-cream">
-        <HeroReels reels={REELS} label="the dining room, cocktails and dishes at Mission + Market" />
+        <HeroPhoto wide={home?.heroImage} tall={home?.heroImageTall} />
         <div aria-hidden="true" className="absolute inset-0 bg-ink/45" />
         <div
           aria-hidden="true"

@@ -101,7 +101,8 @@ export type HomePage = {
   heroHeading?: string
   heroSubheading?: string
   ticker?: string[]
-  heroImages?: SanityImage[]
+  heroImage?: SanityImage
+  heroImageTall?: SanityImage
   storyHeading?: string
   storyBody?: PortableTextBlock[]
   storyImage?: SanityImage

@@ -420,9 +420,9 @@ const photo = (name: string, title: string, description?: string, group?: string
  * sensible default for anything left blank, so a half-filled document never
  * produces a broken layout.
  *
- * The motion in the hero comes from the shoot's reels, which are encoded for
- * the web and shipped with the site rather than uploaded here: a raw phone or
- * camera file dropped into a CMS field would not play in most browsers.
+ * The opening is one photograph set here — a wide one for screens, and
+ * optionally a tall one for phones — with its hotspot deciding what stays in
+ * view as the screen changes shape.
  */
 export const homePage = defineType({
   name: 'homePage',
@@ -462,13 +462,25 @@ export const homePage = defineType({
       group: 'seo',
     }),
     defineField({ name: 'ticker', type: 'array', hidden: true, of: [defineArrayMember({ type: 'string' })] }),
+    photo(
+      'heroImage',
+      'Opening photograph',
+      'Fills the screen behind the logo on computers and on tablets held sideways. Use a wide photograph, ideally 2400 pixels across or more, and drag the hotspot onto what must stay in view.',
+      'hero',
+    ),
+    photo(
+      'heroImageTall',
+      'Opening photograph for phones (optional)',
+      'A tall photograph for phones and for tablets held upright. Leave it empty to show the wide one there too, cropped around its hotspot.',
+      'hero',
+    ),
+    // Retired with the video opening (these were its still frames); kept, hidden.
     defineField({
       name: 'heroImages',
-      title: 'Opening photographs',
+      title: 'Opening photographs (retired)',
       type: 'array',
       group: 'hero',
-      description:
-        'Shown in place of the video for visitors who have reduced motion switched on, and while the video loads.',
+      hidden: true,
       of: [
         defineArrayMember({
           type: 'image',

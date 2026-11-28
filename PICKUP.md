@@ -46,8 +46,13 @@ WordPress site. On `master`:
 - **Polish:** each page previews as itself when shared (its own address,
   title and description); photos come at the size the screen needs; a
   publish expires the cached pages at once (through the webhook — its first
-  real publish is Next up 1); WCAG AA contrast on every page; the home
-  reel's still frame loads first.
+  real publish is Next up 1); WCAG AA contrast on every page.
+- **The home opening is one photograph** (client direction, Nov 2026,
+  replacing the three video reels): Home Page → "Opening photograph" (wide,
+  for screens) and "Opening photograph for phones" (tall), each with its
+  hotspot; each device downloads only its own, fetched first
+  (`src/components/hero-photo.tsx`). The reels, their posters and the unused
+  video loop are gone from `public/media/` (in git history).
 - **`docs/LAUNCH-CHECKLIST.md`** — moving the domain over, step by step.
 
 ## Waiting on the client
@@ -101,12 +106,11 @@ sees only Menus, Happenings and Closures) unless marked **code**:
   test, ship on its own.
 - **`priority` on images** is deprecated in Next 16 for `preload` (still
   works): `page-hero.tsx`, `menus/page.tsx`, `reservations/page.tsx`,
-  `holiday-parties/page.tsx`. (`video-loop.tsx` has its own `priority`
-  prop.)
-- **Home reel weight:** `public/media/atmosphere.mp4` is 1.7 MB of the home
-  page's ~2.4 MB. x264 `-preset veryslow -crf 26` (high profile, yuv420p,
-  faststart, no audio) makes it 1.23 MB at VMAF 95.9; CRF 28, 0.97 MB at
-  VMAF 93. Not shipped — compare on a phone first.
+  `holiday-parties/page.tsx`.
+- **Opening photograph at full size:** the two set in Nov 2026 are the
+  photographer's 2048 px exports — a little soft on large high-density
+  screens. Larger exports (2400–3200 px, sRGB) can replace them in the
+  Studio; the page offers every width up to the file's own.
 
 ## State
 - **`master` = live production.** Pushes go out as exact SHAs, built and
@@ -153,7 +157,7 @@ sees only Menus, Happenings and Closures) unless marked **code**:
   invitation accepted yet), and Live preview with the read-only token once
   Vercel has it. The access rules are checked against the real schemas for
   the developer and for a restaurant Administrator.
-- Safari / Firefox / real devices. On an iPhone: the home reel, each menu
+- Safari / Firefox / real devices. On an iPhone: the home photograph, each menu
   (zoom, download), Reserve a Table, the private-events form loading (don't
   submit it), the Toast order and gift-card links.
 
