@@ -3,7 +3,7 @@ import Link from 'next/link'
 import { PortableText, stegaClean } from 'next-sanity'
 
 import { HappeningsList } from '@/components/happenings'
-import { HeroPhoto } from '@/components/hero-photo'
+import { HeroSlideshow, type Slide } from '@/components/hero-slideshow'
 import { Lockup } from '@/components/logo'
 import { OrderButton } from '@/components/order-button'
 import { OpenStatus } from '@/components/open-status'
@@ -63,22 +63,20 @@ export default async function HomePage() {
   const mosaic = gallery.slice(0, 5)
   const instagram = settings?.social?.find((s) => s.platform === 'Instagram')?.url
   const [seasonHeadline, seasonText] = splitFirstSentence(seasonal?.description)
+  // The opening's photographs (Home Page → Opening slideshow); the single
+  // opening photograph it replaced stands in if the list is empty.
+  const slides: Slide[] = (home?.heroSlides ?? []).flatMap((s) =>
+    s.photo?.asset ? [{ key: s._key, wide: s.photo, tall: s.tall }] : [],
+  )
+  if (!slides.length && home?.heroImage?.asset) slides.push({ key: 'hero', wide: home.heroImage, tall: home.heroImageTall })
 
   return (
     <>
       {/* ─────────────────────────────── Opening ─────────────────────────────── */}
-      <section className="relative h-svh min-h-[640px] overflow-hidden bg-ink text-cream">
-        <HeroPhoto wide={home?.heroImage} tall={home?.heroImageTall} />
-        <div aria-hidden="true" className="absolute inset-0 bg-ink/45" />
-        <div
-          aria-hidden="true"
-          className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgb(35_31_31/0.5),transparent_65%)]"
-        />
-        <div aria-hidden="true" className="absolute inset-x-0 top-0 h-56 bg-linear-to-b from-ink/70 to-transparent" />
-
+      <HeroSlideshow slides={slides} status={<OpenStatus schedule={schedule} className="text-cream/85" />}>
         <div className="relative z-10 flex h-full flex-col items-center justify-center px-(--gutter) text-center">
           <Lockup className="rise w-[200px] sm:w-[240px] lg:w-[252px]" title="Mission + Market" />
-          <h1 className="rise rise-1 label mt-10 text-cream/90">
+          <h1 className="rise rise-1 label mt-10 text-cream">
             {/* Break at the "·" on phones rather than mid-phrase. */}
             {(home?.heroEyebrow ?? 'Modern American Restaurant · Buckhead, Atlanta').split(' · ').map((part, i) => (
               <span key={i} className="block sm:inline">
@@ -100,12 +98,7 @@ export default async function HomePage() {
             ) : null}
           </div>
         </div>
-
-        <div className="absolute inset-x-0 bottom-8 z-10 flex flex-col items-center gap-5 px-16">
-          <OpenStatus schedule={schedule} className="text-cream/85" />
-          <span aria-hidden="true" className="scroll-cue block h-10 w-px bg-cream/60" />
-        </div>
-      </section>
+      </HeroSlideshow>
 
       {/* ─────────────────────────────── Welcome ─────────────────────────────── */}
       <section className="page section-y text-center">

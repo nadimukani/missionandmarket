@@ -42,12 +42,13 @@ function focus(image: SanityImage) {
  * when there is one (each downloads only its own), otherwise the wide one
  * cropped around its hotspot.
  *
- * It is the page's largest paint, so it is fetched first (fetchpriority) and
- * never lazily. Until it arrives, its blurred thumbnail — a few hundred bytes
+ * The first one is the page's largest paint, so it is fetched first
+ * (fetchpriority) and never lazily; later slides are only asked for once the
+ * page has loaded. Until it arrives, its blurred thumbnail — a few hundred bytes
  * inside the HTML — shows in its place, so the first paint is the room rather
  * than a blank.
  */
-export function HeroPhoto({ wide, tall }: { wide?: SanityImage | null; tall?: SanityImage | null }) {
+export function HeroPhoto({ wide, tall, first = true }: { wide?: SanityImage | null; tall?: SanityImage | null; first?: boolean }) {
   const main = wide?.asset ? wide : tall?.asset ? tall : null
   if (!main) return null
   const phone = main === wide && tall?.asset ? tall : main
@@ -68,7 +69,8 @@ export function HeroPhoto({ wide, tall }: { wide?: SanityImage | null; tall?: Sa
         srcSet={srcSet(main)}
         sizes="100vw"
         alt={main.alt ?? ''}
-        fetchPriority="high"
+        fetchPriority={first ? 'high' : 'auto'}
+        decoding={first ? undefined : 'async'}
         style={vars}
         className="absolute inset-0 size-full bg-[image:var(--lqip)] bg-cover bg-[position:var(--focus)] object-cover object-(--focus) portrait:bg-[image:var(--lqip-tall)] portrait:bg-[position:var(--focus-tall)] portrait:object-(--focus-tall)"
       />

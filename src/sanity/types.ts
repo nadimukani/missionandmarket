@@ -121,6 +121,7 @@ export type HomePage = {
   heroSubheading?: string
   happeningsHeading?: string
   ticker?: string[]
+  heroSlides?: { _key: string; photo?: SanityImage; tall?: SanityImage }[]
   heroImage?: SanityImage
   heroImageTall?: SanityImage
   storyHeading?: string

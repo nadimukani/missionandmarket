@@ -522,9 +522,9 @@ const photo = (name: string, title: string, description?: string, group?: string
  * sensible default for anything left blank, so a half-filled document never
  * produces a broken layout.
  *
- * The opening is one photograph set here — a wide one for screens, and
- * optionally a tall one for phones — with its hotspot deciding what stays in
- * view as the screen changes shape.
+ * The opening is a short slideshow set here — each photograph wide for
+ * screens, optionally tall for phones — with each hotspot deciding what stays
+ * in view as the screen changes shape.
  */
 export const homePage = defineType({
   name: 'homePage',
@@ -564,18 +564,48 @@ export const homePage = defineType({
       group: 'seo',
     }),
     defineField({ name: 'ticker', type: 'array', hidden: true, of: [defineArrayMember({ type: 'string' })] }),
-    photo(
-      'heroImage',
-      'Opening photograph',
-      'Fills the screen behind the logo on computers and on tablets held sideways. Use a wide photograph, ideally 2400 pixels across or more, and drag the hotspot onto what must stay in view.',
-      'hero',
-    ),
-    photo(
-      'heroImageTall',
-      'Opening photograph for phones (optional)',
-      'A tall photograph for phones and for tablets held upright. Leave it empty to show the wide one there too, cropped around its hotspot.',
-      'hero',
-    ),
+    defineField({
+      name: 'heroSlides',
+      title: 'Opening slideshow',
+      type: 'array',
+      group: 'hero',
+      description:
+        'Three or four photographs behind the logo. The first is the one most visitors see. Computers move through them slowly; on phones guests swipe or tap the arrows. Drag to reorder.',
+      validation: (r) => r.max(6),
+      of: [
+        defineArrayMember({
+          type: 'object',
+          name: 'heroSlide',
+          title: 'Photograph',
+          fields: [
+            defineField({
+              name: 'photo',
+              title: 'Wide photograph',
+              type: 'image',
+              description: 'For computers and tablets held sideways, ideally 2400 pixels across or more. Drag the hotspot onto what must stay in view.',
+              options: { hotspot: true },
+              fields: [altField],
+              validation: (r) => r.required(),
+            }),
+            defineField({
+              name: 'tall',
+              title: 'Tall version for phones (optional)',
+              type: 'image',
+              description: 'Without it, phones show the wide one, cropped around its hotspot.',
+              options: { hotspot: true },
+              fields: [altField],
+            }),
+          ],
+          preview: {
+            select: { title: 'photo.alt', described: 'photo.asset.description', fallback: 'photo.asset.originalFilename', media: 'photo' },
+            prepare: ({ title, described, fallback, media }) => ({ title: title || described || fallback || 'Photograph', media }),
+          },
+        }),
+      ],
+    }),
+    // Replaced by the slideshow (its first slide); kept, hidden.
+    defineField({ name: 'heroImage', title: 'Opening photograph (retired)', type: 'image', group: 'hero', hidden: true, options: { hotspot: true }, fields: [altField] }),
+    defineField({ name: 'heroImageTall', title: 'Opening photograph for phones (retired)', type: 'image', group: 'hero', hidden: true, options: { hotspot: true }, fields: [altField] }),
     // Retired with the video opening (these were its still frames); kept, hidden.
     defineField({
       name: 'heroImages',

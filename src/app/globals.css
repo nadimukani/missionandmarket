@@ -277,25 +277,6 @@
   }
 }
 
-@keyframes scroll-cue {
-  0% {
-    transform: scaleY(0);
-    transform-origin: top;
-  }
-  45% {
-    transform: scaleY(1);
-    transform-origin: top;
-  }
-  55% {
-    transform: scaleY(1);
-    transform-origin: bottom;
-  }
-  100% {
-    transform: scaleY(0);
-    transform-origin: bottom;
-  }
-}
-
 @media (prefers-reduced-motion: no-preference) {
   .rise {
     animation: rise 1100ms var(--ease-lux) both;
@@ -308,9 +289,6 @@
   }
   .rise-3 {
     animation-delay: 450ms;
-  }
-  .scroll-cue {
-    animation: scroll-cue 2.4s var(--ease-lux) infinite;
   }
 }
 

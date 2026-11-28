@@ -13,9 +13,8 @@ _Updated: 2026-11-28_
 ## Next up
 From the client call of 23 Nov 2026 (client direction), one step at a time,
 each confirmed before it's built and before it's pushed:
-1. **Home opening as a slideshow** of 3–4 photographs (the room, the food,
-   cocktails), gentle motion, with controls and a pause — in place of the
-   single photograph; the photographer is picking the shots.
+1. **The photographer's slideshow picks** (and larger exports, 2400 px+) —
+   drop them into Home Page → Opening slideshow.
 2. **Colour options** applied to the site, shown as screenshots: the current
    green isn't liked; lighter green and teal, a mossier green, black and
    white with one accent, black and gold were mentioned.
@@ -71,12 +70,16 @@ WordPress site. On `master`:
   publish expires the cached pages at once (through the webhook — its first
   real deliveries, Nov 2026, both 200); WCAG AA contrast on every
   page.
-- **The home opening is one photograph** (client direction, Nov 2026,
-  replacing the three video reels): Home Page → "Opening photograph" (wide,
-  for screens) and "Opening photograph for phones" (tall), each with its
-  hotspot; each device downloads only its own, fetched first
-  (`src/components/hero-photo.tsx`). The reels, their posters and the unused
-  video loop are gone from `public/media/` (in git history).
+- **The home opening is a slideshow** (client direction, Nov 2026): Home
+  Page → Opening slideshow (3–4 photographs, each wide and optionally tall),
+  now the room, the food and cocktails (`pnpm hero-slides`). Computers
+  crossfade every 7 s with a pause button (stopping once the visitor uses
+  the controls, while a button is hovered, off screen, or with reduced
+  motion); phones never advance by themselves — swipe or arrows; only the
+  first photograph loads with the page (`src/components/hero-slideshow.tsx`).
+  Research: NN/g, Baymard, WCAG 2.2.2, the WAI-ARIA carousel pattern. (It
+  replaced the video reels and, briefly, a single photograph; each slide is
+  drawn by `src/components/hero-photo.tsx`.)
 - **`docs/LAUNCH-CHECKLIST.md`** — moving the domain over, step by step.
 
 ## Waiting on the client

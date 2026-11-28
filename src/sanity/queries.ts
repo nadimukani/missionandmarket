@@ -151,7 +151,7 @@ export async function getFeaturedDishes(): Promise<FeaturedDish[]> {
 
 const HOME_QUERY = groq`*[_type == "homePage"][0]{
   heroEyebrow, heroHeading, heroSubheading, ticker, happeningsHeading,
-  heroImage${IMAGE}, heroImageTall${IMAGE},
+  heroSlides[]{ _key, photo${IMAGE}, tall${IMAGE} }, heroImage${IMAGE}, heroImageTall${IMAGE},
   storyHeading, storyBody, storyImage${IMAGE},
   kitchenHeading,
   barHeading, barBody, barImage${IMAGE},
