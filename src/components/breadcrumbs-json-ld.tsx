@@ -1,3 +1,4 @@
+import { jsonLd } from '@/lib/json-ld'
 import { SITE_URL } from '@/lib/site'
 
 /** BreadcrumbList for interior pages — helps Google show the page's place
@@ -13,5 +14,5 @@ export function BreadcrumbsJsonLd({ trail }: { trail: { name: string; path: stri
       item: `${SITE_URL}${t.path}`,
     })),
   }
-  return <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(data) }} />
+  return <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(data) }} />
 }

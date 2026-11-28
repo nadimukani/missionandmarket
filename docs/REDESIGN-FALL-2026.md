@@ -206,6 +206,13 @@ download. The October decision above is superseded. Research for the change
   up (the printed Lunch and Dinner menus carry them on page 2). A menu shows
   once it has dishes or a PDF; one without a PDF has no download link. The
   old `/dessert-menu` URLs land on `/menus/dessert` again.
+- **Structured data.** Each menu page carries schema.org `Menu` →
+  `MenuSection` → `MenuItem` (with a USD `Offer` where the price is a single
+  number), generated from the same dishes so it cannot drift; the
+  Restaurant node's `hasMenu` points at each by `@id`. Google documents no
+  use for dish-level markup, so this is for other readers (Bing, assistants).
+  All JSON-LD on the site escapes `<` (`src/lib/json-ld.ts`), since the
+  restaurant now types text that ends up inside it.
 
 ## Media
 

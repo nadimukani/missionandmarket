@@ -3,6 +3,7 @@ import { stegaClean } from 'next-sanity'
 import { redirect } from 'next/navigation'
 
 import { BreadcrumbsJsonLd } from '@/components/breadcrumbs-json-ld'
+import { MenuJsonLd } from '@/components/menu-json-ld'
 import { MenuNotices } from '@/components/menu-notices'
 import { hasRawDish, MenuView, RAW_NOTE, sectionId } from '@/components/menu-view'
 import { ReserveButton } from '@/components/reserve'
@@ -199,6 +200,7 @@ export default async function MenuPage({ params }: Props) {
         </div>
       </div>
 
+      <MenuJsonLd menu={menu} />
       <BreadcrumbsJsonLd
         trail={[
           { name: 'Menus', path: '/menus' },

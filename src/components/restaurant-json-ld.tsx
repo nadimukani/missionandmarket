@@ -1,5 +1,6 @@
 import { stegaClean } from 'next-sanity'
 
+import { jsonLd } from '@/lib/json-ld'
 import { openingHoursSpecification, specialOpeningHours, type Schedule } from '@/lib/schedule'
 import { SITE_URL } from '@/lib/site'
 import { urlForImage } from '@/sanity/image'
@@ -103,7 +104,7 @@ export function RestaurantJsonLd({
     <script
       type="application/ld+json"
       // Server-rendered from trusted CMS content only.
-      dangerouslySetInnerHTML={{ __html: JSON.stringify(compact(stegaClean(data))) }}
+      dangerouslySetInnerHTML={{ __html: jsonLd(compact(stegaClean(data))) }}
     />
   )
 }
