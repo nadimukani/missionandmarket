@@ -99,13 +99,25 @@ export async function getMenuList() {
 
 const MENU_QUERY = groq`*[_type == "menu" && slug.current == $slug && hidden != true && defined(pdf.asset)][0]{
   _id, title, "slug": slug.current, availability, services, intro, image${IMAGE},
+  sections[defined(title)]{
+    title, note, layout,
+    items[defined(name)]{ name, description, price, tags, soldOut, addOns[]{ label, price }, image${IMAGE} }
+  },
   "pdf": pdf.asset->{ url, originalFilename, size }
 }`
 
 export async function getMenu(slug: string) {
   const menu = await sanityFetch<Menu | null>({ query: MENU_QUERY, params: { slug }, tags: ['menu', `menu:${slug}`] })
   if (!menu) return menu
-  return { ...cleanKeys(menu, ['slug', 'services']), pdf: stegaClean(menu.pdf) }
+  return {
+    ...cleanKeys(menu, ['slug', 'services']),
+    // Layouts and tags are compared, not printed: no click-to-edit markers.
+    sections: menu.sections?.map((s) => ({
+      ...cleanKeys(s, ['layout']),
+      items: s.items?.map((i) => cleanKeys(i, ['tags'])),
+    })),
+    pdf: stegaClean(menu.pdf),
+  }
 }
 
 /** Hours & Closures — the one schedule everything derives from. Cleaned of

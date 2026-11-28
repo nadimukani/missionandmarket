@@ -84,7 +84,8 @@ const menuItem = defineType({
       description:
         'Shows this dish, with its photograph, in "Signatures" on the home page. Edit or remove the dish here and the home page follows.',
       initialValue: false,
-      hidden: ({ parent }) => !parent?.image,
+      // Retired: the home page's own "Signature dishes" list replaced it.
+      hidden: true,
     }),
   ],
   preview: {
@@ -213,16 +214,16 @@ const menu = defineType({
       type: 'string',
       description: 'Leave blank to show the hours automatically.',
     }),
-    // The menu itself: the restaurant updates a menu by uploading the new PDF
-    // from its designer — nothing to retype, line by line or anywhere else.
+    // The designer's PDF: the printable copy, offered as a download under the
+    // menu. The menu on the page is the dishes below.
     defineField({
       name: 'pdf',
-      title: 'Menu PDF',
+      title: 'Menu PDF (download)',
       type: 'file',
       description:
-        'To update this menu, upload the new PDF here and press Publish. The website shows it within a minute.',
+        'The printable copy guests can download. When the menu changes, upload the new PDF here as well as updating the dishes, then press Publish — the website follows within a minute.',
       options: { accept: '.pdf,application/pdf' },
-      validation: (r) => r.warning('Upload the menu PDF so guests can read this menu.').required(),
+      validation: (r) => r.warning('Upload the menu PDF so guests can download this menu.').required(),
     }),
     defineField({
       name: 'intro',
@@ -231,11 +232,15 @@ const menu = defineType({
       rows: 2,
       description: 'Optional line under the title — e.g. "With cocktails, wine, beer and desserts."',
     }),
-    // Retired when the PDF became the menu (the data is kept, just hidden).
+    // The menu on the page, dish by dish. (Hidden Oct–Nov 2026, when the PDF
+    // alone was the menu; the data was kept.)
     defineField({
       name: 'sections',
+      title: 'Dishes, by section',
       type: 'array',
-      hidden: true,
+      hidden: developerOnly,
+      description:
+        'What guests read on the menu page. Drag sections and dishes to reorder them; the first and last dishes in a section are the ones read most.',
       of: [defineArrayMember({ type: 'menuSection' })],
     }),
     defineField({
@@ -253,12 +258,15 @@ const menu = defineType({
     },
   ],
   preview: {
-    select: { title: 'title', file: 'pdf.asset.originalFilename', hidden: 'hidden', media: 'image' },
-    prepare: ({ title, file, hidden, media }) => ({
-      title: hidden ? `${title} (hidden)` : title,
-      subtitle: file ? `PDF: ${file}` : 'No PDF yet',
-      media,
-    }),
+    select: { title: 'title', file: 'pdf.asset.originalFilename', hidden: 'hidden', media: 'image', sections: 'sections' },
+    prepare: ({ title, file, hidden, media, sections }) => {
+      const dishes = ((sections ?? []) as { items?: unknown[] }[]).reduce((n, s) => n + (s.items?.length ?? 0), 0)
+      return {
+        title: hidden ? `${title} (hidden)` : title,
+        subtitle: [`${dishes} ${dishes === 1 ? 'dish' : 'dishes'}`, file ? `PDF: ${file}` : 'no PDF yet'].join(' · '),
+        media,
+      }
+    },
   },
 })
 

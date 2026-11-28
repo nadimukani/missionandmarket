@@ -84,9 +84,28 @@ export type MenuSummary = {
   image?: SanityImage
 }
 
+export type MenuItem = {
+  name: string
+  description?: string
+  price?: string
+  tags?: string[]
+  soldOut?: boolean
+  addOns?: { label?: string; price?: string }[]
+  image?: SanityImage
+}
+
+export type MenuSection = {
+  title: string
+  note?: string
+  layout?: 'list' | 'feature'
+  items?: MenuItem[]
+}
+
 export type Menu = MenuSummary & {
   intro?: string
-  /** The uploaded menu PDF — the menu itself (a menu without one isn't shown). */
+  /** The menu on the page, dish by dish. */
+  sections?: MenuSection[]
+  /** The designer's PDF of the same menu, offered as a download (a menu without one isn't shown). */
   pdf: { url: string; originalFilename?: string; size?: number }
 }
 

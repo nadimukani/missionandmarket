@@ -33,7 +33,7 @@ const nextConfig: NextConfig = {
       { source: '/menus/brunch', destination: '/menus', permanent: false },
       // Desserts are on page 2 of the Lunch and Dinner menus (the PDFs).
       { source: '/dessert-menu', destination: '/menus', permanent: false },
-      // The generated print sheet is retired: the uploaded PDF is the menu.
+      // The generated print sheet is retired: the designer's PDF is the printable copy.
       { source: '/menus/:slug/print', destination: '/menus/:slug', permanent: false },
       { source: '/menu', destination: '/menus', permanent: true },
       { source: '/menu-tabs', destination: '/menus', permanent: true },

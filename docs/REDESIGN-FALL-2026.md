@@ -43,7 +43,7 @@ dedicated pages for search rather than one long scroll.
 | --- | --- |
 | `/` | Full-screen opening: one photograph edge to edge (a tall one on phones), logo, "Modern American Restaurant · Buckhead, Atlanta" as the H1 · welcome · menu gateway (Lunch, Dinner, Happy Hour) · the bar (teal) · signature dishes · private dining with capacities · seasonal band · happenings · gallery mosaic (the footer carries address, hours and phone) |
 | `/menus` | Chooser: every menu with when it's served and a live "Serving now" — all on the first screen |
-| `/menus/{dinner,lunch,happy-hour}` | Each menu is its own page (title, description) under a pinned switcher: the uploaded PDF drawn in the page, tap to zoom, the notices |
+| `/menus/{dinner,lunch,happy-hour}` | Each menu is its own page (title, description) under a pinned switcher: the menu as text (a strip of the photographed dishes, a bar to jump between sections, each section's dishes and prices), the notices, then the designer's PDF as a download from `/menus/<slug>/menu.pdf` |
 | `/menus/[slug]/print` | Retired (redirects to the menu): the PDF is the printable menu |
 | `/private-events` | Private dining: rooms, capacities, Tripleseat inquiry |
 | `/holiday-parties` | Seasonal landing page; exists only while the seasonal happening is live, then redirects to private dining |
@@ -164,6 +164,38 @@ Food Code; checked 26 Oct 2026):
 Also for the client: the PDFs carry their own spellings (Gigandes,
 Parmagiano, Anchioves…); after the domain moves, point the Google Business
 Profile menu link at `/menus`.
+
+## Menus as text again — Nov 2026
+
+At the client's request (Nov 2026) each menu page is the designed text menu
+again, edited dish by dish in the Studio, and the designer's PDF stays as a
+download. The October decision above is superseded. Research for the change
+(each claim checked by three independent reviewers):
+
+- **The text menu is the page; the PDF is a small download at the end.**
+  NN/g's "HTML gateway" page ([PDF: Unfit for Human
+  Consumption](https://www.nngroup.com/articles/pdf-unfit-for-human-consumption/));
+  Google's Search Relations team on restaurant menus (Search Off the Record,
+  ep. 115, Oct 2026): a normal page zooms, reflows on phones and loads
+  faster than a PDF. The PDF is no longer drawn in the page.
+- **Search.** Google re-reads PDFs rarely, so a revised PDF can stay stale in
+  search and compete with the page: the PDF is served from
+  `/menus/<slug>/menu.pdf` with `X-Robots-Tag: noindex`, and linked
+  `nofollow`. Google documents one menu hook in structured data, the `menu`
+  URL (already `/menus`), and no dish-level Menu/MenuItem markup
+  ([LocalBusiness](https://developers.google.com/search/docs/appearance/structured-data/local-business)).
+  After the domain move, point the Business Profile's Menu link at `/menus`.
+- **Raw or undercooked.** Georgia's rule names menus, not websites; the
+  cautious course is the printed form online too. A dish tagged Raw gets an
+  asterisk tied to "Served raw or undercooked, or contains raw or
+  undercooked ingredients." ahead of the reminder notice. No dish is tagged
+  until the kitchen confirms which.
+- **Prices** carry no dollar sign, as on the printed menus: the one field
+  study favouring that is weak (p ≈ 0.05, never repeated), so it is a style
+  choice. Dishes listed first or last in a section are ordered about 20% more
+  often (two 2011 studies); the Studio's help text says so.
+- **Unavailable today** is said in words at full contrast (the October
+  version faded the dish to 45%, below AA).
 
 ## Media
 

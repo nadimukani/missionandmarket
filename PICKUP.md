@@ -11,11 +11,13 @@ _Updated: 2026-10-28_
    including the checks run against production (`local/tools/`).
 
 ## Next up
-1. **Test the publish webhook.** It exists (see State), but no publish has
-   gone through it yet — none delivered on 2026-10-28. In the Studio, change
-   one word in a happening, publish, reload `/happenings` after ~5 s, change
-   it back; then `python3 -I local/tools/webhook-deliveries.py` should list
-   the deliveries with status 200.
+1. **Menus as text again** (client direction, Nov 2026), decided one step
+   at a time with the developer. Built on the branch `menus-text`: each menu
+   page is the designed text menu, with the designer's PDF as a download.
+   Still to settle before it ships: Drinks and Dessert as pages of their own;
+   the dish data (last updated 26 Oct) checked against the current PDFs and
+   spellings; what the restaurant edits in the Studio; per-menu JSON-LD; a
+   preview deployment for review; the Studio guide for the restaurant.
 2. **The account owner's steps** below: the read-only token in Vercel, and
    the Pro plan before launch.
 3. **The client's answers** as they arrive — see "Waiting on the client".
@@ -25,12 +27,13 @@ The fall 2026 redesign is **live** on production
 (`https://missionandmarket.vercel.app`, Vercel project `missionandmarket`,
 auto-deploys `master`); missionandmarketatl.com still serves the old
 WordPress site. On `master`:
-- **Menus are the uploaded PDFs** (client decision: the manager won't retype
-  menus, and the owners want the PDF alone — no text version, nothing to
-  keep in step) — rationale and the Georgia food-code findings in
-  `docs/REDESIGN-FALL-2026.md` → "Menus on the site — research and decision".
-- **Security update** (Next 16.4.3, Sanity 6.20; Dependabot down to 2
-  moderate, uuid, which needs a major bump), fonts served from the site, the
+- **Menus:** live, each menu page draws the uploaded PDF. On the branch
+  `menus-text` (not live): the designed text menu again, edited dish by dish
+  in the Studio, the PDF a download from `/menus/<slug>/menu.pdf` (`noindex`)
+  — `docs/REDESIGN-FALL-2026.md` → "Menus as text again — Nov 2026".
+- **Security updates** (Next 16.4.5 since Nov 2026, Sanity 6.20; the audit
+  is down to 2 moderate, uuid and minimatch, both transitive), fonts served
+  from the site, the
   Studio rendered in the browser only.
 - **The Studio is cut down for the restaurant** to what they asked to change
   — menu updates, events, closure notices: every login sees only Menus (the
@@ -46,7 +49,8 @@ WordPress site. On `master`:
 - **Polish:** each page previews as itself when shared (its own address,
   title and description); photos come at the size the screen needs; a
   publish expires the cached pages at once (through the webhook — its first
-  real publish is Next up 1); WCAG AA contrast on every page.
+  real deliveries, Nov 2026, both 200); WCAG AA contrast on every
+  page.
 - **The home opening is one photograph** (client direction, Nov 2026,
   replacing the three video reels): Home Page → "Opening photograph" (wide,
   for screens) and "Opening photograph for phones" (tall), each with its
@@ -152,7 +156,6 @@ sees only Menus, Happenings and Closures) unless marked **code**:
   screen, no console errors)
 
 ## Not verified
-- A real publish through the webhook (Next up 1).
 - The restaurant's view signed in (any login but the developer's; no
   invitation accepted yet), and Live preview with the read-only token once
   Vercel has it. The access rules are checked against the real schemas for
@@ -169,10 +172,10 @@ sees only Menus, Happenings and Closures) unless marked **code**:
 - `draftMode()` can't run in `generateStaticParams` — use `getMenuSlugs()`.
 - Anything time-of-day (open now, serving now) is computed in the browser —
   pages are cached, so never decide it on the server.
-- pdf.js runs in two places: the browser viewer (worker copied to
-  `public/pdf.worker.min.mjs` by `scripts/copy-pdf-worker.mjs`, run by
-  `dev`/`build`; ESLint skips it) and the server, which reads only the page
-  sizes (`src/lib/pdf-pages.ts`, bundled, its worker imported in-process).
+- On `menus-text`, a menu's PDF is passed through
+  `menus/[slug]/menu.pdf/route.ts` (download, `noindex`, 60 s edge cache):
+  keep menu PDFs well under Vercel's 4.5 MB response limit (they are ~0.6 MB).
+  pdf.js and PhotoSwipe are gone with the drawn viewer.
 - Vercel + Turbopack: never mark packages external (`serverExternalPackages`)
   — with pnpm it symlinks them into `.next` and Vercel rejects the bundle.
   The same is why the Studio renders in the browser only
