@@ -77,8 +77,11 @@ export function getAnnouncement() {
   })
 }
 
-/** A menu is on the site once it has a PDF (and isn't hidden). */
-const MENU_LIST_QUERY = groq`*[_type == "menu" && hidden != true && defined(pdf.asset)] | order(order asc, title asc){
+/** A menu is on the site once it has dishes or a PDF (and isn't hidden):
+ *  Drinks and Dessert have dishes but no PDF of their own. */
+const ON_SITE = groq`hidden != true && (defined(pdf.asset) || count(sections[].items[]) > 0)`
+
+const MENU_LIST_QUERY = groq`*[_type == "menu" && ${ON_SITE}] | order(order asc, title asc){
   _id, title, "slug": slug.current, availability, services, order, image${IMAGE}
 }`
 
@@ -86,7 +89,7 @@ const MENU_LIST_QUERY = groq`*[_type == "menu" && hidden != true && defined(pdf.
  *  with no request (so no draft mode to check). */
 export function getMenuSlugs() {
   return client.fetch<string[]>(
-    groq`*[_type == "menu" && hidden != true && defined(pdf.asset) && defined(slug.current)].slug.current`,
+    groq`*[_type == "menu" && ${ON_SITE} && defined(slug.current)].slug.current`,
     {},
     { perspective: 'published', stega: false, next: { revalidate: 60, tags: ['menu'] } },
   )
@@ -97,7 +100,7 @@ export async function getMenuList() {
   return menus.map((m) => cleanKeys(m, ['slug', 'services']))
 }
 
-const MENU_QUERY = groq`*[_type == "menu" && slug.current == $slug && hidden != true && defined(pdf.asset)][0]{
+const MENU_QUERY = groq`*[_type == "menu" && slug.current == $slug && ${ON_SITE}][0]{
   _id, title, "slug": slug.current, availability, services, intro, image${IMAGE},
   sections[defined(title)]{
     title, note, layout,
@@ -137,8 +140,8 @@ export async function getSchedule(): Promise<Schedule> {
  *  photograph and the menu it's on (no link if that menu is hidden). */
 const FEATURED_QUERY = groq`*[_type == "homePage"][0].signatureDishes[defined(image.asset) && defined(name)]{
   name, description, image${IMAGE},
-  "menuTitle": select(menu->hidden != true && defined(menu->pdf.asset) => menu->title),
-  "menuSlug": select(menu->hidden != true && defined(menu->pdf.asset) => menu->slug.current)
+  "menuTitle": select(menu->hidden != true && (defined(menu->pdf.asset) || count(menu->sections[].items[]) > 0) => menu->title),
+  "menuSlug": select(menu->hidden != true && (defined(menu->pdf.asset) || count(menu->sections[].items[]) > 0) => menu->slug.current)
 }`
 
 export async function getFeaturedDishes(): Promise<FeaturedDish[]> {

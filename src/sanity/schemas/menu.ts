@@ -221,9 +221,16 @@ const menu = defineType({
       title: 'Menu PDF (download)',
       type: 'file',
       description:
-        'The printable copy guests can download. When the menu changes, upload the new PDF here as well as updating the dishes, then press Publish — the website follows within a minute.',
+        'The printable copy guests can download, if there is one. When the menu changes, upload the new PDF here as well as updating the dishes, then press Publish — the website follows within a minute.',
       options: { accept: '.pdf,application/pdf' },
-      validation: (r) => r.warning('Upload the menu PDF so guests can download this menu.').required(),
+      validation: (r) =>
+        r
+          .custom((file, ctx) => {
+            const doc = ctx.document as { sections?: { items?: unknown[] }[] } | undefined
+            const dishes = doc?.sections?.some((s) => s.items?.length)
+            return file || dishes ? true : 'Add dishes or upload a PDF: a menu with neither is not shown on the website.'
+          })
+          .warning(),
     }),
     defineField({
       name: 'intro',

@@ -43,7 +43,7 @@ const restaurant = (S: StructureBuilder) =>
             .title('Menus')
             .schemaType('menu')
             .apiVersion(apiVersion)
-            .filter('_type == "menu" && defined(pdf.asset) && hidden != true')
+            .filter('_type == "menu" && hidden != true && (defined(pdf.asset) || count(sections[].items[]) > 0)')
             .defaultOrdering([{ field: 'order', direction: 'asc' }])
             .initialValueTemplates([]),
         ),

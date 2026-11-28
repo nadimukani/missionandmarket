@@ -105,8 +105,8 @@ export type Menu = MenuSummary & {
   intro?: string
   /** The menu on the page, dish by dish. */
   sections?: MenuSection[]
-  /** The designer's PDF of the same menu, offered as a download (a menu without one isn't shown). */
-  pdf: { url: string; originalFilename?: string; size?: number }
+  /** The designer's PDF of the same menu, offered as a download — if there is one. */
+  pdf?: { url: string; originalFilename?: string; size?: number } | null
 }
 
 export type Seo = {

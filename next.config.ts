@@ -31,8 +31,8 @@ const nextConfig: NextConfig = {
       // rather than a 404. Temporary, in case brunch returns.
       { source: '/brunch-menu', destination: '/menus', permanent: false },
       { source: '/menus/brunch', destination: '/menus', permanent: false },
-      // Desserts are on page 2 of the Lunch and Dinner menus (the PDFs).
-      { source: '/dessert-menu', destination: '/menus', permanent: false },
+      // Dessert is a page of its own again (Nov 2026).
+      { source: '/dessert-menu', destination: '/menus/dessert', permanent: false },
       // The generated print sheet is retired: the designer's PDF is the printable copy.
       { source: '/menus/:slug/print', destination: '/menus/:slug', permanent: false },
       { source: '/menu', destination: '/menus', permanent: true },
@@ -70,6 +70,7 @@ const nextConfig: NextConfig = {
       { source: '/menu-slider/1-dinner-menu', destination: '/menus/dinner', permanent: true },
       { source: '/menu-slider/3-lunch-menu', destination: '/menus/lunch', permanent: true },
       { source: '/menu-slider/5-happy-hour-menu', destination: '/menus/happy-hour', permanent: true },
+      { source: '/menu-slider/2-dessert-menu', destination: '/menus/dessert', permanent: false },
       { source: '/menu-slider/:path*', destination: '/menus', permanent: true },
       { source: '/menu-special/soup-and-lunch-specials-2', destination: '/menus/happy-hour', permanent: true },
       { source: '/menu-special/soup-and-lunch-specials-3', destination: '/menus/lunch', permanent: true },

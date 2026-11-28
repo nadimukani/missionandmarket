@@ -43,7 +43,7 @@ dedicated pages for search rather than one long scroll.
 | --- | --- |
 | `/` | Full-screen opening: one photograph edge to edge (a tall one on phones), logo, "Modern American Restaurant · Buckhead, Atlanta" as the H1 · welcome · menu gateway (Lunch, Dinner, Happy Hour) · the bar (teal) · signature dishes · private dining with capacities · seasonal band · happenings · gallery mosaic (the footer carries address, hours and phone) |
 | `/menus` | Chooser: every menu with when it's served and a live "Serving now" — all on the first screen |
-| `/menus/{dinner,lunch,happy-hour}` | Each menu is its own page (title, description) under a pinned switcher: the menu as text (a strip of the photographed dishes, a bar to jump between sections, each section's dishes and prices), the notices, then the designer's PDF as a download from `/menus/<slug>/menu.pdf` |
+| `/menus/{dinner,lunch,happy-hour,drinks,dessert}` | Each menu is its own page (title, description) under a pinned switcher: the menu as text (a strip of the photographed dishes, a bar to jump between sections, each section's dishes and prices), the notices, then the designer's PDF as a download from `/menus/<slug>/menu.pdf` |
 | `/menus/[slug]/print` | Retired (redirects to the menu): the PDF is the printable menu |
 | `/private-events` | Private dining: rooms, capacities, Tripleseat inquiry |
 | `/holiday-parties` | Seasonal landing page; exists only while the seasonal happening is live, then redirects to private dining |
@@ -196,6 +196,10 @@ download. The October decision above is superseded. Research for the change
   often (two 2011 studies); the Studio's help text says so.
 - **Unavailable today** is said in words at full contrast (the October
   version faded the dish to 45%, below AA).
+- **Drinks and Dessert** are pages of their own again, one list each to keep
+  up (the printed Lunch and Dinner menus carry them on page 2). A menu shows
+  once it has dishes or a PDF; one without a PDF has no download link. The
+  old `/dessert-menu` URLs land on `/menus/dessert` again.
 
 ## Media
 

@@ -32,6 +32,15 @@ const SEO: Record<string, { title: string; description: string }> = {
     title: 'Happy Hour — Buckhead Bar + Patio',
     description: 'Weekday happy hour at Mission + Market in Buckhead, at the bar and on the patio: snacks and sliders.',
   },
+  drinks: {
+    title: 'Cocktails, Wine + Beer',
+    description:
+      'House cocktails, M+M spritzes, zero-proof drinks, wine by the glass and beer at Mission + Market in Buckhead, Atlanta.',
+  },
+  dessert: {
+    title: 'Dessert + After Dinner Drinks',
+    description: 'Desserts and after-dinner drinks at Mission + Market in Buckhead, Atlanta.',
+  },
 }
 
 export async function generateStaticParams() {
@@ -78,11 +87,11 @@ export default async function MenuPage({ params }: Props) {
   const rawNotice = hasRawDish(menu) ? `* ${RAW_NOTE} ${raw ?? ''}`.trim() : raw
   // The designer's PDF, from this site's own address (menu.pdf/route.ts):
   // a download, kept out of search so the page above is what Google shows.
-  const download = (
+  const download = menu.pdf?.url ? (
     <a href={`/menus/${slug}/menu.pdf`} rel="nofollow" className="label link-line text-stone">
       Download the menu (PDF{kb(menu.pdf.size)})
     </a>
-  )
+  ) : null
 
   return (
     <article aria-labelledby="menu-title">
@@ -186,7 +195,7 @@ export default async function MenuPage({ params }: Props) {
         <div className="mt-20 text-center">
           <Ornament className="h-10 text-bronze" />
           <ReserveButton className="btn btn-solid mt-8">Reserve a Table</ReserveButton>
-          {sections.length ? <p className="mt-8">{download}</p> : null}
+          {sections.length && download ? <p className="mt-8">{download}</p> : null}
         </div>
       </div>
 
