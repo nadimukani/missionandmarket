@@ -14,45 +14,15 @@ import { StarIcon } from '@sanity/icons/Star'
 import { UsersIcon } from '@sanity/icons/Users'
 import type { StructureBuilder, StructureResolver } from 'sanity/structure'
 
-import { isDeveloper } from './access'
-import { apiVersion } from './env'
 
 /** Documents that must only ever have one instance. */
 const SINGLETONS = ['siteSettings', 'homePage', 'announcement', 'hours'] as const
 
 export const singletonTypes = new Set<string>(SINGLETONS)
 
-/** The restaurant sees only what it asked to change; developers see everything (access.ts). */
-export const structure: StructureResolver = (S, { currentUser }) =>
-  isDeveloper(currentUser) ? everything(S) : restaurant(S)
-
-/**
- * Menu updates, events and closure notices — the three things the restaurant
- * asked to change itself. Menus lists the ones on the site; a menu's form
- * shows only its PDF.
- */
-const restaurant = (S: StructureBuilder) =>
-  S.list()
-    .title('Mission + Market')
-    .items([
-      S.listItem()
-        .title('Menus')
-        .icon(MenuIcon)
-        .child(
-          S.documentList()
-            .title('Menus')
-            .schemaType('menu')
-            .apiVersion(apiVersion)
-            .filter('_type == "menu" && hidden != true && (defined(pdf.asset) || count(sections[].items[]) > 0)')
-            .defaultOrdering([{ field: 'order', direction: 'asc' }])
-            .initialValueTemplates([]),
-        ),
-      S.documentTypeListItem('special').title('Happenings').icon(CalendarIcon),
-      S.listItem()
-        .title('Closures')
-        .icon(ClockIcon)
-        .child(S.document().schemaType('hours').documentId('hours').title('Closures')),
-    ])
+/** One list for everyone; what each person can change in it is set in access.ts
+ *  and on the fields themselves. */
+export const structure: StructureResolver = (S) => everything(S)
 
 /**
  * Ordered by how often a manager reaches for each thing. The edits the

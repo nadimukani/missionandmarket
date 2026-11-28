@@ -29,12 +29,14 @@ dataset `production`.
 
 ## Content
 
-Everything is edited in the Studio; no deploy is needed for any of it. The
-restaurant's login sees only what they asked to change: Menus (upload the PDF),
-Happenings and Closures. The developers listed by Sanity user ID in
-`src/sanity/access.ts` see the rest — hours, restaurant info and links, the
-banner, the home page, rooms, team, gallery. (On Sanity's free plan everyone
-who edits is an Administrator, so the list decides, not the role.)
+Everything is edited in the Studio; no deploy is needed for any of it. the restaurant edits nearly everything itself — menus dish by dish and their
+PDFs, hours and closures, the banner, happenings, the home page and other pages'
+words and photos, gallery, team, rooms, jobs, press and its own details — with
+Live preview. The developers listed by Sanity user ID in `src/sanity/access.ts`
+also get web addresses, search and sharing settings, the booking and inquiry
+form connections, the query console, and creating menus or pages.
+(On Sanity's free plan everyone who edits is an Administrator, so the list
+decides, not the role.)
 
 `pnpm seed` re-imports the content migrated from the old WordPress site. It is
 idempotent (fixed `_id`s, `createOrReplace`), so re-running overwrites rather

@@ -38,13 +38,14 @@ WordPress site. On `master`:
   is down to 2 moderate, uuid and minimatch, both transitive), fonts served
   from the site, the
   Studio rendered in the browser only.
-- **The Studio is cut down for the restaurant** to what they asked to change
-  — menu updates, events, closure notices: every login sees only Menus (the
-  PDF), Happenings and Closures, with the rest read-only, except the
-  developers listed by Sanity user ID in `src/sanity/access.ts` (the
-  developer signs in with GitHub). Sanity stays on the free plan (decided
-  2026-10-26), where people can only be Administrators or Viewers, so the
-  list, not the role, tells them apart.
+- **The Studio:** live, the restaurant sees only Menus (the PDF), Happenings
+  and Closures. On `menus-text` (client direction, Nov 2026) the restaurant
+  edits nearly everything itself, with Live preview; the developers listed by
+  Sanity user ID in `src/sanity/access.ts` (the developer signs in with
+  GitHub) also get web addresses, search and sharing settings, the booking
+  and inquiry form connections, the query console, and creating menus or
+  pages. Sanity stays on the free plan, where people can only be
+  Administrators or Viewers, so the list, not the role, tells them apart.
 - **Every live WordPress URL redirects** (`next.config.ts`; an audit of 538
   old paths from the sitemaps and the Wayback Machine).
 - **Web Analytics** (cookieless) and **Speed Insights**; the banner on the
@@ -71,8 +72,7 @@ items). The restaurant's logins are invited (Administrator, the free plan's
 only editing role); none of the three invitations had been accepted on
 2026-10-28 (sanity.io/manage → Members).
 
-Where each answer goes — in the Studio (as the developer: the restaurant
-sees only Menus, Happenings and Closures) unless marked **code**:
+Where each answer goes — in the Studio unless marked **code**:
 
 | Answer | Where |
 | --- | --- |

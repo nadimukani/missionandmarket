@@ -60,14 +60,20 @@ with opening hours **and holiday hours** from the schedule.
 The brief: when the restaurant changes something, it must change everywhere,
 and the site must never show a stale copy.
 
-- **What the restaurant sees.** They asked to change three things
-  themselves: menu updates, events and closure notices. So every login gets
-  just **Menus** (the PDF only), **Happenings** and **Closures**, in one
-  tool, with everything else read-only — except the developers listed by
-  Sanity user ID in `src/sanity/access.ts`, who get the whole Studio, Live
-  preview and the query console. The project stays on Sanity's free plan,
-  where people can only be Administrators or Viewers, so the restaurant's
-  login is an Administrator too: the list, not the role, tells them apart.
+- **What the restaurant sees** (widened Nov 2026 at the client's request;
+  until then it was Menus as a PDF, Happenings and Closures). The restaurant
+  edits nearly everything itself: menus dish by dish and their PDFs, hours
+  and closures, the banner, happenings, the home page and other pages' words
+  and photographs, gallery, team, rooms, jobs, press and its own details,
+  with Live preview beside the form. It creates and removes only the lists
+  that come and go (happenings, gallery photos, team, jobs, press), and never
+  deletes a menu, a page or a one-of-a-kind document. Kept for the developers
+  listed by Sanity user ID in `src/sanity/access.ts`: web addresses, search
+  and sharing settings, the booking and inquiry form connections, the query
+  console, and creating new menus or pages. The project stays on Sanity's
+  free plan, where people can only be Administrators or Viewers, so the
+  restaurant's login is an Administrator too: the list, not the role, tells
+  them apart.
 - **Hours & Closures** (new singleton). Services with days + times picked from
   dropdowns; closures with a date, "closed" or special hours, and an optional
   banner. Everything derives from it: footer and Visit hours, each menu's
@@ -286,8 +292,8 @@ the documents it manages, so don't re-run it after the client starts editing.
 1. **Sanity CORS.** Done for `https://missionandmarket.vercel.app` (with
    credentials). The domain is added at launch — `LAUNCH-CHECKLIST.md`.
 2. **Invite the restaurant's login** at sanity.io/manage → Members, as
-   Administrator (the free plan's only editing role). The Studio still shows
-   them only Menus, Happenings and Closures.
+   Administrator (the free plan's only editing role). What the Studio lets
+   them change is set in `src/sanity/access.ts` (above).
 3. **Revalidation webhook** — done 2026-10-26: "Website refresh on publish"
    at sanity.io/manage → API → Webhooks, with the settings in
    `src/app/api/revalidate/route.ts` and the secret Vercel Production has

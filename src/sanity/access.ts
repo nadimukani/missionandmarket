@@ -1,11 +1,17 @@
 import type { ConfigContext, NewDocumentOptionsContext, TemplateItem, Tool } from 'sanity'
 
 /**
- * Who sees what in the Studio. The restaurant asked to change three things
- * themselves — menu updates, events and closure notices — so everyone gets
- * just those: Menus (the PDF only), Happenings and Closures, in the Studio's
- * main tool, with everything else read-only. The site's developers, listed
- * here by Sanity user ID, get the whole Studio.
+ * Who sees what in the Studio.
+ *
+ * The restaurant edits nearly everything it might want to change itself:
+ * the menus dish by dish (and their PDFs), hours and closures, the banner,
+ * happenings, the home page and the other pages' words and photographs,
+ * the gallery, the team, the private dining rooms, job openings, press and
+ * its own details — with Live preview beside the form. What stays with the
+ * site's developers, listed here by Sanity user ID: web addresses (slugs),
+ * search and sharing settings, the booking and inquiry form connections,
+ * the query console, and creating new menus or pages (each needs an address
+ * the rest of the site links to).
  *
  * The project is on Sanity's free plan, where people can only be
  * Administrators or Viewers, so the restaurant's login is an Administrator
@@ -24,23 +30,24 @@ export const isDeveloper = (user: User) => Boolean(user?.id && DEVELOPERS.has(us
 /** For a field's `hidden` or a type's `readOnly`: on for everyone but developers. */
 export const developerOnly = ({ currentUser }: { currentUser: User }) => !isDeveloper(currentUser)
 
-/** The main tool only: no Live preview, no query console. */
+/** The main tool and Live preview; the query console is for developers. */
 export const studioTools = (tools: Tool[], { currentUser }: ConfigContext) =>
-  isDeveloper(currentUser) ? tools : tools.filter((tool) => tool.name === 'structure')
+  isDeveloper(currentUser) ? tools : tools.filter((tool) => tool.name !== 'vision')
 
-/** The one thing the restaurant creates is a happening. */
+/** What the restaurant adds and removes itself: lists that come and go. */
+const LISTS = new Set(['special', 'galleryImage', 'person', 'jobPosting', 'pressItem'])
+
 export const newDocumentOptions = (items: TemplateItem[], { currentUser }: NewDocumentOptionsContext) =>
-  isDeveloper(currentUser) ? items : items.filter((item) => item.templateId === 'special')
+  isDeveloper(currentUser) ? items : items.filter((item) => LISTS.has(item.templateId))
 
 /**
  * The document actions the restaurant gets, by type (null for developers: no
- * limit here). A menu's PDF is replaced, never the menu removed; happenings
- * come and go; closures are published; anything else is read-only to them, so
- * it has none.
+ * limit here). Lists can be duplicated, unpublished and deleted; menus,
+ * rooms, pages and the one-of-a-kind documents (hours, banner, home page,
+ * restaurant details) are edited and published, never deleted.
  */
 export function clientActions(schemaType: string, user: User): string[] | null {
   if (isDeveloper(user)) return null
-  if (schemaType === 'menu' || schemaType === 'hours') return ['publish', 'discardChanges', 'restore']
-  if (schemaType === 'special') return ['publish', 'discardChanges', 'restore', 'delete']
-  return []
+  if (LISTS.has(schemaType)) return ['publish', 'discardChanges', 'restore', 'unpublish', 'duplicate', 'delete']
+  return ['publish', 'discardChanges', 'restore']
 }

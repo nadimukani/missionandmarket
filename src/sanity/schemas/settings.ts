@@ -21,7 +21,6 @@ export const siteSettings = defineType({
   name: 'siteSettings',
   title: 'Restaurant Info',
   type: 'document',
-  readOnly: developerOnly,
   groups: [
     { name: 'identity', title: 'Identity', default: true },
     { name: 'contact', title: 'Contact & Location' },
@@ -35,6 +34,7 @@ export const siteSettings = defineType({
   fields: [
     defineField({
       name: 'name',
+      hidden: developerOnly,
       title: 'Restaurant name',
       type: 'string',
       group: 'identity',
@@ -48,6 +48,7 @@ export const siteSettings = defineType({
     }),
     defineField({
       name: 'shortDescription',
+      hidden: developerOnly,
       title: 'Short description',
       type: 'text',
       rows: 3,
@@ -186,6 +187,7 @@ export const siteSettings = defineType({
 
     defineField({
       name: 'openTableRid',
+      hidden: developerOnly,
       title: 'OpenTable restaurant ID',
       type: 'string',
       group: 'booking',
@@ -194,6 +196,7 @@ export const siteSettings = defineType({
     }),
     defineField({
       name: 'openTableUrl',
+      hidden: developerOnly,
       title: 'OpenTable profile URL',
       type: 'url',
       group: 'booking',
@@ -277,6 +280,7 @@ export const siteSettings = defineType({
 
     defineField({
       name: 'ogImage',
+      hidden: developerOnly,
       title: 'Social share image',
       type: 'image',
       group: 'seo',
@@ -303,6 +307,7 @@ export const siteSettings = defineType({
     }),
     defineField({
       name: 'tripleseatLeadFormId',
+      hidden: developerOnly,
       title: 'Tripleseat lead form ID',
       type: 'string',
       group: 'integrations',
@@ -311,6 +316,7 @@ export const siteSettings = defineType({
     }),
     defineField({
       name: 'tripleseatPublicKey',
+      hidden: developerOnly,
       title: 'Tripleseat public key',
       type: 'string',
       group: 'integrations',

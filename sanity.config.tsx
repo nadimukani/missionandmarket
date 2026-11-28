@@ -33,8 +33,9 @@ export default defineConfig({
     templates: (templates) =>
       templates.filter(({ schemaType }) => !singletonTypes.has(schemaType)),
   },
-  // The restaurant's editors get the main tool only, can create happenings
-  // only, and get only the actions their three jobs need (access.ts).
+  // The restaurant's editors get the main tool and Live preview, create and
+  // remove only the lists that come and go, and never delete a menu, a page
+  // or a one-of-a-kind document (access.ts).
   tools: studioTools,
   document: {
     newDocumentOptions,
