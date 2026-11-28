@@ -1,23 +1,27 @@
 import type { Metadata } from 'next'
+import { stegaClean } from 'next-sanity'
 
 import { BreadcrumbsJsonLd } from '@/components/breadcrumbs-json-ld'
 import { SanityImage } from '@/components/sanity-image'
-import { Label, LineLink, Ornament } from '@/components/ui'
+import { Emphasis, Label, LineLink, Ornament } from '@/components/ui'
 import { linkPreview } from '@/lib/metadata'
-import { getGallery, getSettings } from '@/sanity/queries'
+import { getGallery, getPage, getSettings } from '@/sanity/queries'
 
 export async function generateMetadata(): Promise<Metadata> {
-  return {
-    title: 'Gallery',
-    description: 'The food, the cocktails, the patio and the dining room at Mission + Market in Buckhead, Atlanta.',
+  const page = await getPage('gallery')
+  return stegaClean({
+    title: page?.seo?.title ?? 'Gallery',
+    description: page?.seo?.description ?? 'The food, the cocktails, the patio and the dining room at Mission + Market in Buckhead, Atlanta.',
     alternates: { canonical: '/gallery' },
     openGraph: await linkPreview('/gallery'),
-  }
+  })
 }
 
 export default async function GalleryPage() {
-  const [images, settings] = await Promise.all([getGallery(), getSettings()])
+  const [page, images, settings] = await Promise.all([getPage('gallery'), getGallery(), getSettings()])
   const instagram = settings?.social?.find((s) => s.platform === 'Instagram')?.url
+  // "@handle" from the account's own address, so it follows if that changes.
+  const handle = instagram && stegaClean(instagram).replace(/\/+$/, '').split('/').pop()
 
   return (
     <>
@@ -25,7 +29,7 @@ export default async function GalleryPage() {
         <Ornament className="h-10 text-bronze" />
         <Label className="mt-8 text-bronze">Gallery</Label>
         <h1 className="mt-6 font-display text-hero font-light">
-          The food, the bar + <em>the room</em>
+          <Emphasis text={page?.heading ?? 'The food, the bar + *the room*'} />
         </h1>
       </section>
       <section aria-label="Photographs" className="px-1 pb-(--section)">
@@ -45,7 +49,7 @@ export default async function GalleryPage() {
         </div>
         {instagram ? (
           <p className="mt-16 text-center">
-            <LineLink href={instagram}>More on Instagram · @missionandmkt</LineLink>
+            <LineLink href={instagram}>More on Instagram{handle ? ` · @${handle}` : ''}</LineLink>
           </p>
         ) : null}
       </section>

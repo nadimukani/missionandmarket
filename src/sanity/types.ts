@@ -119,6 +119,7 @@ export type HomePage = {
   heroEyebrow?: string
   heroHeading?: string
   heroSubheading?: string
+  happeningsHeading?: string
   ticker?: string[]
   heroImage?: SanityImage
   heroImageTall?: SanityImage
@@ -157,9 +158,21 @@ export type Special = {
 export type Page = {
   title: string
   slug: string
+  heading?: string
   intro?: string
   body?: PortableTextBlock[]
   heroImage?: SanityImage
+  roomHeading?: string
+  kitchenText?: string
+  awardLine?: string
+  eventsText?: string
+  directions?: { from: string; route: string }[]
+  roomsHeading?: string
+  inquiryHeading?: string
+  inquiryText?: string
+  roles?: string[]
+  howToApply?: string
+  largeGroupsText?: string
   seo?: Seo
 }
 

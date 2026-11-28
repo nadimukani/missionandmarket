@@ -20,6 +20,19 @@ const SINGLETONS = ['siteSettings', 'homePage', 'announcement', 'hours'] as cons
 
 export const singletonTypes = new Set<string>(SINGLETONS)
 
+/** The site's pages with editable words (the Home Page has its own document). */
+const PAGES: [slug: string, title: string][] = [
+  ['menus', 'Menus'],
+  ['private-events', 'Private Dining'],
+  ['holiday-parties', 'Holiday Parties'],
+  ['happenings', 'Happenings'],
+  ['about', 'About'],
+  ['visit', 'Visit'],
+  ['reservations', 'Reservations'],
+  ['gallery', 'Gallery'],
+  ['careers', 'Careers'],
+]
+
 /** One list for everyone; what each person can change in it is set in access.ts
  *  and on the fields themselves. */
 export const structure: StructureResolver = (S) => everything(S)
@@ -64,7 +77,23 @@ const everything = (S: StructureBuilder) =>
         .child(S.document().schemaType('homePage').documentId('homePage').title('Home Page')),
       S.documentTypeListItem('galleryImage').title('Photo Gallery').icon(ImagesIcon),
       S.documentTypeListItem('person').title('Team').icon(UsersIcon),
-      S.documentTypeListItem('page').title('Pages').icon(DocumentsIcon),
+      // One document per page of the site, in the order of the site's menu.
+      S.listItem()
+        .title('Pages')
+        .icon(DocumentsIcon)
+        .child(
+          S.list()
+            .title('Pages')
+            .items(
+              PAGES.map(([slug, title]) =>
+                S.listItem()
+                  .id(`page-${slug}`)
+                  .title(title)
+                  .icon(DocumentsIcon)
+                  .child(S.document().schemaType('page').documentId(`page-${slug}`).title(title)),
+              ),
+            ),
+        ),
       S.documentTypeListItem('jobPosting').title('Job Openings').icon(CaseIcon),
       S.documentTypeListItem('pressItem').title('Press').icon(StarIcon),
     ])

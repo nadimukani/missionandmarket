@@ -1,4 +1,5 @@
 import type { Metadata } from 'next'
+import { stegaClean } from 'next-sanity'
 
 import { BreadcrumbsJsonLd } from '@/components/breadcrumbs-json-ld'
 import { HoursList } from '@/components/hours'
@@ -8,39 +9,23 @@ import { ReserveButton } from '@/components/reserve'
 import { ButtonLink, Label } from '@/components/ui'
 import { linkPreview } from '@/lib/metadata'
 import { formatAddress, telHref } from '@/lib/site'
-import { getGallery, getSchedule, getSettings } from '@/sanity/queries'
+import { getGallery, getPage, getSchedule, getSettings } from '@/sanity/queries'
 
 export async function generateMetadata(): Promise<Metadata> {
-  return {
-    title: 'Visit — Hours, Directions + Parking',
+  const page = await getPage('visit')
+  return stegaClean({
+    title: page?.seo?.title ?? 'Visit — Hours, Directions + Parking',
     description:
+      page?.seo?.description ??
       'Hours, directions and parking for Mission + Market at Three Alliance Center, 3550 Lenox Road NE, Buckhead, Atlanta.',
     alternates: { canonical: '/visit' },
     openGraph: await linkPreview('/visit'),
-  }
+  })
 }
 
-/** Driving directions as the restaurant publishes them on its current site. */
-const DIRECTIONS = [
-  {
-    from: 'From Hartsfield-Jackson International Airport',
-    route:
-      'Take I-85 N to GA-400 N, Exit 2, 141 Connector (Lenox Road). Merge onto 141 Connector NE (Lenox Road). Turn into Alliance Center — the restaurant is on your right.',
-  },
-  {
-    from: 'From Cumberland / Vinings',
-    route:
-      'Take I-285 E to GA-400 S, Exit 2, 141 Connector (Lenox Road). Merge onto 141 Connector NE (Lenox Road). Turn into Alliance Center — the restaurant is on your right.',
-  },
-  {
-    from: 'From Sandy Springs, Roswell + Alpharetta',
-    route:
-      'Take GA-400 S, Exit 2, 141 Connector (Lenox Road). Merge onto 141 Connector NE (Lenox Road). Turn into Alliance Center — the restaurant is on your right.',
-  },
-]
-
 export default async function VisitPage() {
-  const [settings, schedule, gallery] = await Promise.all([getSettings(), getSchedule(), getGallery()])
+  const [page, settings, schedule, gallery] = await Promise.all([getPage('visit'), getSettings(), getSchedule(), getGallery()])
+  const directions = page?.directions?.filter((d) => d.from && d.route) ?? []
   const address = formatAddress(settings?.address)
   const mapQuery = encodeURIComponent(`Mission + Market, ${address.replace(/ · /g, ', ')}`)
   const hero = gallery.find((g) => g._id === 'gallery-mm-reel-guests')?.image
@@ -49,8 +34,8 @@ export default async function VisitPage() {
     <>
       <PageHero
         label="Visit"
-        title="Find us in *Buckhead*"
-        image={hero}
+        title={page?.heading ?? 'Find us in *Buckhead*'}
+        image={page?.heroImage?.asset ? page.heroImage : hero}
         intro={
           <>
             <span className="block">{settings?.address?.street}</span>
@@ -96,7 +81,7 @@ export default async function VisitPage() {
             <div>
               <Label className="text-bronze">Private events</Label>
               <p className="mt-5 text-lead font-light text-ink-soft">
-                Planning a party or a group dinner?{' '}
+                {page?.eventsText ?? 'Planning a party or a group dinner?'}{' '}
                 <a className="link text-ink" href="/private-events#inquire">
                   Send an inquiry
                 </a>
@@ -117,19 +102,21 @@ export default async function VisitPage() {
         />
       </section>
 
-      <section className="page section-y">
-        <div className="mx-auto max-w-3xl">
-          <Label className="text-center text-bronze">Driving Directions</Label>
-          <ul className="mt-10 grid gap-10">
-            {DIRECTIONS.map((d) => (
-              <li key={d.from} className="border-t border-ink/10 pt-8 text-center">
-                <p className="font-display text-subtitle font-light">{d.from}</p>
-                <p className="mx-auto mt-3 max-w-xl text-[0.9375rem] font-light text-ink-soft">{d.route}</p>
-              </li>
-            ))}
-          </ul>
-        </div>
-      </section>
+      {directions.length ? (
+        <section className="page section-y">
+          <div className="mx-auto max-w-3xl">
+            <Label className="text-center text-bronze">Driving Directions</Label>
+            <ul className="mt-10 grid gap-10">
+              {directions.map((d, i) => (
+                <li key={`${d.from}-${i}`} className="border-t border-ink/10 pt-8 text-center">
+                  <p className="font-display text-subtitle font-light">{d.from}</p>
+                  <p className="mx-auto mt-3 max-w-xl text-[0.9375rem] font-light text-ink-soft">{d.route}</p>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </section>
+      ) : null}
       <BreadcrumbsJsonLd trail={[{ name: 'Visit', path: '/visit' }]} />
     </>
   )

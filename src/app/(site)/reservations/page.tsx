@@ -1,26 +1,29 @@
 import type { Metadata } from 'next'
+import { stegaClean } from 'next-sanity'
 
 import { BreadcrumbsJsonLd } from '@/components/breadcrumbs-json-ld'
 import { HoursList } from '@/components/hours'
 import { ReserveForm } from '@/components/reserve'
 import { SanityImage } from '@/components/sanity-image'
-import { Label, LineLink, Ornament } from '@/components/ui'
+import { Emphasis, Label, LineLink, Ornament } from '@/components/ui'
 import { linkPreview } from '@/lib/metadata'
 import { telHref } from '@/lib/site'
-import { getGallery, getSchedule, getSettings } from '@/sanity/queries'
+import { getGallery, getPage, getSchedule, getSettings } from '@/sanity/queries'
 
 export async function generateMetadata(): Promise<Metadata> {
-  return {
-    title: 'Reservations',
-    description: 'Reserve a table at Mission + Market in Buckhead, Atlanta — lunch, happy hour and dinner.',
+  const page = await getPage('reservations')
+  return stegaClean({
+    title: page?.seo?.title ?? 'Reservations',
+    description: page?.seo?.description ?? 'Reserve a table at Mission + Market in Buckhead, Atlanta — lunch, happy hour and dinner.',
     alternates: { canonical: '/reservations' },
     openGraph: await linkPreview('/reservations'),
-  }
+  })
 }
 
 export default async function ReservationsPage() {
-  const [settings, schedule, gallery] = await Promise.all([getSettings(), getSchedule(), getGallery()])
-  const photo = gallery.find((g) => g._id === 'gallery-mm-reel-booths')
+  const [page, settings, schedule, gallery] = await Promise.all([getPage('reservations'), getSettings(), getSchedule(), getGallery()])
+  const booths = gallery.find((g) => g._id === 'gallery-mm-reel-booths')
+  const photo = page?.heroImage?.asset ? { image: page.heroImage, alt: page.heroImage.alt ?? '' } : booths
 
   return (
     <>
@@ -30,10 +33,10 @@ export default async function ReservationsPage() {
             <Ornament className="h-10 text-bronze" />
             <Label className="mt-8 text-bronze">Reservations</Label>
             <h1 className="mt-6 font-display text-hero font-light">
-              Reserve a <em>Table</em>
+              <Emphasis text={page?.heading ?? 'Reserve a *Table*'} />
             </h1>
             <p className="mx-auto mt-7 max-w-md text-lead font-light text-ink-soft">
-              Choose your party, date and time — we’ll take you to OpenTable with everything filled in.
+              {page?.intro ?? 'Choose your party, date and time — we’ll take you to OpenTable with everything filled in.'}
             </p>
             <div className="mt-12 text-left">
               <ReserveForm rid={settings?.openTableRid} phone={settings?.phone} schedule={schedule} idPrefix="page" />
@@ -59,7 +62,7 @@ export default async function ReservationsPage() {
           <div>
             <Label className="text-bronze">Larger groups</Label>
             <p className="mx-auto mt-5 max-w-xs text-lead font-light text-ink-soft">
-              Private rooms, the patio and full buyouts.
+              {page?.largeGroupsText ?? 'Private rooms, the patio and full buyouts.'}
             </p>
             <LineLink href="/private-events" className="mt-6 text-ink">
               Private Dining

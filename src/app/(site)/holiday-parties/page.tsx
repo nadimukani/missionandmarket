@@ -1,23 +1,26 @@
 import type { Metadata } from 'next'
+import { stegaClean } from 'next-sanity'
 import { redirect } from 'next/navigation'
 
 import { BreadcrumbsJsonLd } from '@/components/breadcrumbs-json-ld'
 import { CapacityTable } from '@/components/rooms'
 import { SanityImage } from '@/components/sanity-image'
 import { TripleseatForm } from '@/components/tripleseat-form'
-import { ButtonLink, Label, LineLink, Ornament } from '@/components/ui'
+import { ButtonLink, Emphasis, Label, LineLink, Ornament } from '@/components/ui'
 import { linkPreview } from '@/lib/metadata'
 import { telHref } from '@/lib/site'
-import { getHomePage, getSettings, getSpaces, getSpecials } from '@/sanity/queries'
+import { getHomePage, getPage, getSettings, getSpaces, getSpecials } from '@/sanity/queries'
 
 export async function generateMetadata(): Promise<Metadata> {
-  return {
-    title: 'Holiday Parties in Buckhead, Atlanta',
+  const page = await getPage('holiday-parties')
+  return stegaClean({
+    title: page?.seo?.title ?? 'Holiday Parties in Buckhead, Atlanta',
     description:
+      page?.seo?.description ??
       'Corporate and social holiday parties at Mission + Market in Buckhead — private rooms, the patio or the whole restaurant.',
     alternates: { canonical: '/holiday-parties' },
     openGraph: await linkPreview('/holiday-parties'),
-  }
+  })
 }
 
 /**
@@ -26,7 +29,8 @@ export async function generateMetadata(): Promise<Metadata> {
  * date), this address sends guests to Private Dining instead of a dead page.
  */
 export default async function HolidayPartiesPage() {
-  const [specials, rooms, settings, home] = await Promise.all([
+  const [page, specials, rooms, settings, home] = await Promise.all([
+    getPage('holiday-parties'),
     getSpecials(),
     getSpaces(),
     getSettings(),
@@ -70,7 +74,7 @@ export default async function HolidayPartiesPage() {
         <div className="mx-auto max-w-3xl text-center">
           <Label className="text-bronze">Rooms for every party</Label>
           <h2 className="mt-6 font-display text-display font-light">
-            A private room, the patio or <em>the whole restaurant</em>
+            <Emphasis text={page?.roomsHeading ?? 'A private room, the patio or *the whole restaurant*'} />
           </h2>
         </div>
         <div className="mx-auto mt-16 max-w-3xl">
@@ -86,10 +90,10 @@ export default async function HolidayPartiesPage() {
           <div className="text-center lg:col-span-4 lg:text-left">
             <Label className="text-bronze">Inquire</Label>
             <h2 id="inquire-h" className="mt-6 font-display text-display font-light">
-              Reserve your <em>date</em>
+              <Emphasis text={page?.inquiryHeading ?? 'Reserve your *date*'} />
             </h2>
             <p className="mt-7 text-lead font-light text-ink-soft">
-              Send the date, the number of guests and the occasion, and we’ll be in touch.
+              {page?.inquiryText ?? 'Send the date, the number of guests and the occasion, and we’ll be in touch.'}
             </p>
           </div>
           <div className="bg-paper px-6 py-10 sm:px-12 lg:col-span-7 lg:col-start-6">

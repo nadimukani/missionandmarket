@@ -11,6 +11,10 @@ export const resolve: PresentationPluginOptions['resolve'] = {
     { route: '/menus/:slug', filter: `_type == "menu" && slug.current == $slug` },
     { route: '/private-events', filter: `_type == "page" && slug.current == "private-events"` },
     { route: '/about', filter: `_type == "page" && slug.current == "about"` },
+    ...['menus', 'holiday-parties', 'happenings', 'visit', 'reservations', 'gallery', 'careers'].map((slug) => ({
+      route: `/${slug}`,
+      filter: `_type == "page" && slug.current == "${slug}"`,
+    })),
   ]),
   locations: {
     homePage: defineLocations({

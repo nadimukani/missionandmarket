@@ -70,12 +70,31 @@ const seo = defineField({
   ],
 })
 
+/** Show a field only on the pages that use it (pages are told apart by their
+ *  web address, which only developers change). */
+type PageDoc = { slug?: { current?: string } } | undefined
+const only =
+  (...slugs: string[]) =>
+  ({ document }: { document?: unknown }) =>
+    !slugs.includes((document as PageDoc)?.slug?.current ?? '')
+const except =
+  (...slugs: string[]) =>
+  ({ document }: { document?: unknown }) =>
+    slugs.includes((document as PageDoc)?.slug?.current ?? '')
+
+const ITALICS = 'Wrap a word in *asterisks* to set it in italics. Leave empty for the standard wording.'
+
+/**
+ * The words and top photograph of one page of the site (Studio → Pages). The
+ * code keeps today's wording as the standard for a heading or line left
+ * empty; lists and the award line disappear when emptied.
+ */
 export const page = defineType({
   name: 'page',
   title: 'Page',
   type: 'document',
   fields: [
-    defineField({ name: 'title', type: 'string', validation: (r) => r.required() }),
+    defineField({ name: 'title', title: 'Page name', type: 'string', hidden: developerOnly, validation: (r) => r.required() }),
     defineField({
       name: 'slug',
       type: 'slug',
@@ -83,14 +102,103 @@ export const page = defineType({
       options: { source: 'title', maxLength: 96 },
       validation: (r) => r.required(),
     }),
+    defineField({ name: 'heading', title: 'Heading', type: 'string', description: ITALICS, hidden: except('holiday-parties') }),
+    defineField({
+      name: 'intro',
+      title: 'Line under the heading',
+      type: 'text',
+      rows: 3,
+      hidden: only('about', 'private-events', 'happenings', 'careers', 'menus', 'reservations'),
+    }),
     defineField({
       name: 'heroImage',
+      title: 'Photograph at the top',
       type: 'image',
       options: { hotspot: true },
       fields: [defineField({ name: 'alt', type: 'string', title: 'Alt text' })],
+      hidden: only('about', 'private-events', 'visit', 'happenings', 'reservations'),
     }),
-    defineField({ name: 'intro', type: 'text', rows: 3 }),
-    defineField({ name: 'body', type: 'richText' }),
+    defineField({ name: 'body', title: 'Introduction', type: 'richText', hidden: only('about', 'private-events') }),
+
+    // About
+    defineField({ name: 'roomHeading', title: 'Heading above the room photographs', type: 'string', description: ITALICS, hidden: only('about') }),
+    defineField({
+      name: 'kitchenText',
+      title: 'Kitchen text',
+      type: 'text',
+      rows: 3,
+      description: 'Shown until a chef is featured (Team → Feature on the About page).',
+      hidden: only('about'),
+    }),
+    defineField({
+      name: 'awardLine',
+      title: 'Award line',
+      type: 'string',
+      description: 'e.g. OpenTable *Diners’ Choice* 2026. Leave empty to remove the section.',
+      hidden: only('about'),
+    }),
+
+    // Visit
+    defineField({
+      name: 'eventsText',
+      title: 'Private events line',
+      type: 'string',
+      description: 'Followed by the “Send an inquiry” link.',
+      hidden: only('visit'),
+    }),
+    defineField({
+      name: 'directions',
+      title: 'Driving directions',
+      type: 'array',
+      description: 'Remove them all to leave the section out.',
+      hidden: only('visit'),
+      of: [
+        defineArrayMember({
+          type: 'object',
+          name: 'direction',
+          fields: [
+            defineField({ name: 'from', type: 'string', title: 'Coming from', validation: (r) => r.required() }),
+            defineField({ name: 'route', type: 'text', rows: 3, title: 'The way', validation: (r) => r.required() }),
+          ],
+          preview: { select: { title: 'from', subtitle: 'route' } },
+        }),
+      ],
+    }),
+
+    // Holiday parties
+    defineField({
+      name: 'roomsHeading',
+      title: 'Heading above the rooms',
+      type: 'string',
+      description: `${ITALICS} The headline at the top comes from the seasonal happening.`,
+      hidden: only('holiday-parties'),
+    }),
+
+    // Private dining + holiday parties
+    defineField({ name: 'inquiryHeading', title: 'Inquiry form heading', type: 'string', description: ITALICS, hidden: only('private-events', 'holiday-parties') }),
+    defineField({ name: 'inquiryText', title: 'Line beside the inquiry form', type: 'text', rows: 2, hidden: only('private-events', 'holiday-parties') }),
+
+    // Careers
+    defineField({
+      name: 'roles',
+      title: 'Positions you hire for',
+      type: 'array',
+      of: [defineArrayMember({ type: 'string' })],
+      description: 'Remove them all to leave the list out. Current openings are under Job Openings.',
+      hidden: only('careers'),
+    }),
+    defineField({
+      name: 'howToApply',
+      title: 'How to apply',
+      type: 'text',
+      rows: 3,
+      description: 'Shown while there are no job openings. Leave empty to show “coming soon”.',
+      hidden: only('careers'),
+    }),
+
+    // Reservations
+    defineField({ name: 'largeGroupsText', title: 'Larger groups line', type: 'string', hidden: only('reservations') }),
+
     seo,
   ],
   preview: { select: { title: 'title', subtitle: 'slug.current' } },
@@ -494,6 +602,13 @@ export const homePage = defineType({
     defineField({ name: 'storyBody', title: 'Introduction body', type: 'richText', group: 'intro' }),
     photo('storyImage', 'Introduction photograph', undefined, 'intro'),
 
+    defineField({
+      name: 'happeningsHeading',
+      title: 'Happenings heading',
+      type: 'string',
+      group: 'intro',
+      description: 'Above the weekly happenings. Leave empty for “Every week at Mission + Market”.',
+    }),
     defineField({
       name: 'kitchenHeading',
       title: 'Signatures heading',

@@ -16,16 +16,12 @@ each confirmed before it's built and before it's pushed:
 1. **Home opening as a slideshow** of 3–4 photographs (the room, the food,
    cocktails), gentle motion, with controls and a pause — in place of the
    single photograph; the photographer is picking the shots.
-2. **The rest of the page text editable** (About, Private Dining, Visit and
-   the others): headings, Visit's driving directions and photograph, the
-   careers role list, the award line and the inquiry/holiday/happenings copy
-   are still written in the code.
-3. **Colour options** applied to the site, shown as screenshots: the current
+2. **Colour options** applied to the site, shown as screenshots: the current
    green isn't liked; lighter green and teal, a mossier green, black and
    white with one accent, black and gold were mentioned.
-4. **Closure:** Saturday 12 Dec, all day (a private buyout) — Hours &
+3. **Closure:** Saturday 12 Dec, all day (a private buyout) — Hours &
    Closures. The December list is still coming.
-5. Then: the phone gallery's first tile (`sizes` asks for half width), the
+4. Then: the phone gallery's first tile (`sizes` asks for half width), the
    restaurant's Studio guide, current menus (the happy-hour drink menu is
    missing; its food is changing), Christmas Eve and New Year's Eve menus.
 
@@ -52,6 +48,16 @@ WordPress site. On `master`:
   console, and creating menus or pages. Sanity stays on the free plan, where
   people can only be Administrators or Viewers, so the list, not the role,
   tells them apart.
+- **Every page's words are editable** (client direction, Nov 2026): Studio →
+  Pages has one document per page (Menus, Private Dining, Holiday Parties,
+  Happenings, About, Visit, Reservations, Gallery, Careers), each showing
+  only its own fields — headings, intro lines, top photograph, Visit's
+  driving directions, careers roles and "how to apply", the award line, the
+  inquiry copy; the home page gained a Happenings heading. Empty headings
+  and lines fall back to the standard wording in the code; the award line,
+  directions and role list disappear when emptied. Filled with the wording
+  already on the site by `pnpm page-text` (backs up first, fills only empty
+  fields).
 - **Order Online** (client direction, Nov 2026): a button beside Reserve in
   the header, on the home opening of phones and tablets, in the phone's
   bottom bar and in the menu, linking to Restaurant Info → Online ordering
@@ -176,6 +182,8 @@ Where each answer goes — in the Studio unless marked **code**:
   submit it), the Toast order and gift-card links.
 
 ## Caveats
+- The API CDN can serve a query up to a minute old after a write: wait, and
+  clear `.next/cache/fetch-cache`, before building to check new content.
 - The content scripts **overwrite** the docs they manage — don't re-run once
   the restaurant edits in the Studio.
 - Draft mode adds stega markers to strings: clean anything compared or put in

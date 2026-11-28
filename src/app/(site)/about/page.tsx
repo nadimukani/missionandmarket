@@ -6,7 +6,7 @@ import { PageHero } from '@/components/page-hero'
 import { PortableBody } from '@/components/portable-body'
 import { ReserveButton } from '@/components/reserve'
 import { SanityImage } from '@/components/sanity-image'
-import { ButtonLink, Label, Ornament, Placeholder } from '@/components/ui'
+import { ButtonLink, Emphasis, Label, Ornament, Placeholder } from '@/components/ui'
 import { linkPreview } from '@/lib/metadata'
 import { getGallery, getPage, getTeam } from '@/sanity/queries'
 
@@ -32,7 +32,7 @@ export default async function AboutPage() {
 
   return (
     <>
-      <PageHero label="About" title="Flavor + *Fusion*" intro={page?.intro} image={page?.heroImage} tone="cream" />
+      <PageHero label="About" title={page?.heading ?? 'Flavor + *Fusion*'} intro={page?.intro} image={page?.heroImage} tone="cream" />
 
       {page?.body ? (
         <section className="page section-y text-center">
@@ -48,7 +48,7 @@ export default async function AboutPage() {
           <div className="page pb-14 text-center">
             <Label className="text-bronze">The Room</Label>
             <h2 id="room-h" className="mt-6 font-display text-display font-light">
-              Light, trees + <em>teal velvet</em>
+              <Emphasis text={page?.roomHeading ?? 'Light, trees + *teal velvet*'} />
             </h2>
           </div>
           <div className={`grid gap-1 ${room.length === 3 ? 'grid-cols-3' : 'grid-cols-2 lg:grid-cols-4'}`}>
@@ -98,8 +98,8 @@ export default async function AboutPage() {
               </div>
             ) : (
               <p className="mt-7 text-lead font-light text-ink-soft">
-                Modern American cooking with California and Pacific influences, built around locally sourced
-                ingredients.
+                {page?.kitchenText ??
+                  'Modern American cooking with California and Pacific influences, built around locally sourced ingredients.'}
               </p>
             )}
             {chef?.quote ? (
@@ -113,12 +113,14 @@ export default async function AboutPage() {
         </div>
       </section>
 
-      <section className="bg-cream py-20 text-center">
-        <Label className="text-bronze">Recognition</Label>
-        <p className="mt-5 font-display text-title font-light">
-          OpenTable <em>Diners’ Choice</em> 2024
-        </p>
-      </section>
+      {page?.awardLine ? (
+        <section className="bg-cream py-20 text-center">
+          <Label className="text-bronze">Recognition</Label>
+          <p className="mt-5 font-display text-title font-light">
+            <Emphasis text={page.awardLine} />
+          </p>
+        </section>
+      ) : null}
       <BreadcrumbsJsonLd trail={[{ name: 'About', path: '/about' }]} />
     </>
   )

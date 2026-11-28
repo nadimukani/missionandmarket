@@ -280,7 +280,7 @@ export default async function HomePage() {
       {/* ────────────────────────────── Happenings ───────────────────────────── */}
       {weekly.length ? (
         <section className="page section-y">
-          <SectionIntro label="Happenings" title="Every week at Mission + Market" />
+          <SectionIntro label="Happenings" title={home?.happeningsHeading ?? 'Every week at Mission + Market'} />
           <div className="mt-16">
             <HappeningsList items={weekly} schedule={schedule} />
           </div>

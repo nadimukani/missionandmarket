@@ -1,4 +1,5 @@
 import type { Metadata } from 'next'
+import { stegaClean } from 'next-sanity'
 import Link from 'next/link'
 
 import { BreadcrumbsJsonLd } from '@/components/breadcrumbs-json-ld'
@@ -7,16 +8,18 @@ import { ServingNow } from '@/components/serving-now'
 import { Arrow, Emphasis, Label } from '@/components/ui'
 import { servedShort } from '@/lib/menus'
 import { linkPreview } from '@/lib/metadata'
-import { getMenuList, getSchedule } from '@/sanity/queries'
+import { getMenuList, getPage, getSchedule } from '@/sanity/queries'
 
 export async function generateMetadata(): Promise<Metadata> {
-  return {
-    title: 'Menus — Lunch, Dinner, Happy Hour, Drinks + Dessert',
+  const page = await getPage('menus')
+  return stegaClean({
+    title: page?.seo?.title ?? 'Menus — Lunch, Dinner, Happy Hour, Drinks + Dessert',
     description:
+      page?.seo?.description ??
       'Lunch, dinner, happy hour, cocktails, wine and dessert menus at Mission + Market — modern American cooking with California and Pacific influences in Buckhead, Atlanta.',
     alternates: { canonical: '/menus' },
     openGraph: await linkPreview('/menus'),
-  }
+  })
 }
 
 /**
@@ -34,7 +37,7 @@ const ROW: Record<number, string> = {
 }
 
 export default async function MenusPage() {
-  const [menus, schedule] = await Promise.all([getMenuList(), getSchedule()])
+  const [page, menus, schedule] = await Promise.all([getPage('menus'), getMenuList(), getSchedule()])
   const row = ROW[menus.length] ?? 'lg:max-w-none lg:grid-cols-5'
 
   return (
@@ -42,10 +45,10 @@ export default async function MenusPage() {
       <header className="page pt-10 pb-8 text-center sm:pt-16 sm:pb-12">
         <Label className="rise text-bronze">Menus</Label>
         <h1 className="rise rise-1 mt-5 font-display text-display font-light">
-          <Emphasis text="The *Menus*" />
+          <Emphasis text={page?.heading ?? 'The *Menus*'} />
         </h1>
         <p className="rise rise-2 mx-auto mt-5 max-w-xl text-[0.9375rem] leading-relaxed font-light text-ink-soft sm:text-lead">
-          Modern American cooking with California and Pacific influences — at lunch, at the bar and at dinner.
+          {page?.intro ?? 'Modern American cooking with California and Pacific influences — at lunch, at the bar and at dinner.'}
         </p>
       </header>
 

@@ -1,26 +1,27 @@
 import type { Metadata } from 'next'
-import { PortableText } from 'next-sanity'
+import { PortableText, stegaClean } from 'next-sanity'
 
 import { BreadcrumbsJsonLd } from '@/components/breadcrumbs-json-ld'
 import { PortableBody } from '@/components/portable-body'
-import { Label, Ornament, Placeholder } from '@/components/ui'
+import { Emphasis, Label, Ornament, Placeholder } from '@/components/ui'
 import { linkPreview } from '@/lib/metadata'
-import { getJobs } from '@/sanity/queries'
+import { getJobs, getPage } from '@/sanity/queries'
 
 export async function generateMetadata(): Promise<Metadata> {
-  return {
-    title: 'Careers',
-    description: 'Front-of-house and back-of-house positions at Mission + Market in Buckhead, Atlanta.',
+  const page = await getPage('careers')
+  return stegaClean({
+    title: page?.seo?.title ?? 'Careers',
+    description:
+      page?.seo?.description ??
+      'Front-of-house and back-of-house positions at Mission + Market in Buckhead, Atlanta.',
     alternates: { canonical: '/careers' },
     openGraph: await linkPreview('/careers'),
-  }
+  })
 }
 
-/** The positions offered on the restaurant's current application form. */
-const ROLES = ['Host', 'Server', 'Bartender', 'Line Cook + Food Prep', 'Dish', 'Manager']
-
 export default async function CareersPage() {
-  const jobs = await getJobs()
+  const [page, jobs] = await Promise.all([getPage('careers'), getJobs()])
+  const roles = page?.roles?.filter(Boolean) ?? []
 
   return (
     <>
@@ -28,26 +29,28 @@ export default async function CareersPage() {
         <Ornament className="h-10 text-bronze" />
         <Label className="mt-8 text-bronze">Careers</Label>
         <h1 className="mt-6 font-display text-hero font-light">
-          Join the <em>Team</em>
+          <Emphasis text={page?.heading ?? 'Join the *Team*'} />
         </h1>
         <p className="mx-auto mt-8 max-w-xl text-lead font-light text-ink-soft">
-          Mission + Market is always looking for qualified restaurant professionals for front-of-house and
-          back-of-house positions.
+          {page?.intro ??
+            'Mission + Market is always looking for qualified restaurant professionals for front-of-house and back-of-house positions.'}
         </p>
       </section>
 
       <section className="page pb-(--section)">
-        <div className="mx-auto grid max-w-5xl gap-16 lg:grid-cols-2">
-          <div className="text-center lg:text-left">
-            <Label className="text-bronze">We hire for</Label>
-            <ul className="mt-6 border-t border-ink/10">
-              {ROLES.map((r) => (
-                <li key={r} className="border-b border-ink/10 py-5 font-display text-subtitle font-light">
-                  {r}
-                </li>
-              ))}
-            </ul>
-          </div>
+        <div className={`mx-auto grid gap-16 ${roles.length ? 'max-w-5xl lg:grid-cols-2' : 'max-w-xl'}`}>
+          {roles.length ? (
+            <div className="text-center lg:text-left">
+              <Label className="text-bronze">We hire for</Label>
+              <ul className="mt-6 border-t border-ink/10">
+                {roles.map((r, i) => (
+                  <li key={`${r}-${i}`} className="border-b border-ink/10 py-5 font-display text-subtitle font-light">
+                    {r}
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ) : null}
           <div>
             {jobs.length ? (
               <>
@@ -71,6 +74,11 @@ export default async function CareersPage() {
                   ))}
                 </ul>
               </>
+            ) : page?.howToApply ? (
+              <div className="bg-cream px-8 py-14 text-center">
+                <Label className="text-bronze">How to apply</Label>
+                <p className="mt-5 whitespace-pre-line text-lead font-light text-ink-soft">{page.howToApply}</p>
+              </div>
             ) : (
               <Placeholder
                 className="aspect-[5/4]"

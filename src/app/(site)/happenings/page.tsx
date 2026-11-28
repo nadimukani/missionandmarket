@@ -1,24 +1,28 @@
 import type { Metadata } from 'next'
+import { stegaClean } from 'next-sanity'
 
 import { BreadcrumbsJsonLd } from '@/components/breadcrumbs-json-ld'
 import { HappeningRow } from '@/components/happenings'
 import { PageHero } from '@/components/page-hero'
 import { LineLink } from '@/components/ui'
 import { linkPreview } from '@/lib/metadata'
-import { getGallery, getSchedule, getSettings, getSpecials } from '@/sanity/queries'
+import { getGallery, getPage, getSchedule, getSettings, getSpecials } from '@/sanity/queries'
 
 export async function generateMetadata(): Promise<Metadata> {
-  return {
-    title: 'Happenings — Happy Hour, Tasting Menu + More',
+  const page = await getPage('happenings')
+  return stegaClean({
+    title: page?.seo?.title ?? 'Happenings — Happy Hour, Tasting Menu + More',
     description:
+      page?.seo?.description ??
       'Happy hour, the chef’s tasting menu, Beef Wellington nights and holiday parties at Mission + Market in Buckhead, Atlanta.',
     alternates: { canonical: '/happenings' },
     openGraph: await linkPreview('/happenings'),
-  }
+  })
 }
 
 export default async function HappeningsPage() {
-  const [specials, schedule, settings, gallery] = await Promise.all([
+  const [page, specials, schedule, settings, gallery] = await Promise.all([
+    getPage('happenings'),
     getSpecials(),
     getSchedule(),
     getSettings(),
@@ -31,9 +35,9 @@ export default async function HappeningsPage() {
     <>
       <PageHero
         label="Happenings"
-        title="What’s *On*"
-        intro="Every week at Mission + Market — and what’s coming up this season."
-        image={hero}
+        title={page?.heading ?? 'What’s *On*'}
+        intro={page?.intro ?? 'Every week at Mission + Market — and what’s coming up this season.'}
+        image={page?.heroImage?.asset ? page.heroImage : hero}
         tone="teal"
       />
       {specials.length ? (

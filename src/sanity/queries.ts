@@ -150,7 +150,7 @@ export async function getFeaturedDishes(): Promise<FeaturedDish[]> {
 }
 
 const HOME_QUERY = groq`*[_type == "homePage"][0]{
-  heroEyebrow, heroHeading, heroSubheading, ticker,
+  heroEyebrow, heroHeading, heroSubheading, ticker, happeningsHeading,
   heroImage${IMAGE}, heroImageTall${IMAGE},
   storyHeading, storyBody, storyImage${IMAGE},
   kitchenHeading,
@@ -196,8 +196,10 @@ export function getSpaces() {
 }
 
 const PAGE_QUERY = groq`*[_type == "page" && slug.current == $slug][0]{
-  title, "slug": slug.current, intro, body,
+  title, "slug": slug.current, heading, intro, body,
   heroImage${IMAGE},
+  roomHeading, kitchenText, awardLine, eventsText, directions[]{ from, route },
+  roomsHeading, inquiryHeading, inquiryText, roles, howToApply, largeGroupsText,
   seo
 }`
 

@@ -6,7 +6,7 @@ import { PageHero } from '@/components/page-hero'
 import { PortableBody } from '@/components/portable-body'
 import { CapacityTable, RoomRow } from '@/components/rooms'
 import { TripleseatForm } from '@/components/tripleseat-form'
-import { ButtonLink, Label, LineLink, Ornament } from '@/components/ui'
+import { ButtonLink, Emphasis, Label, LineLink, Ornament } from '@/components/ui'
 import { linkPreview } from '@/lib/metadata'
 import { telHref } from '@/lib/site'
 import { getPage, getSettings, getSpaces, getSpecials } from '@/sanity/queries'
@@ -38,7 +38,7 @@ export default async function PrivateEventsPage() {
     <>
       <PageHero
         label="Private Dining + Events"
-        title={page?.title ?? 'Private Dining'}
+        title={page?.heading ?? page?.title ?? 'Private Dining'}
         intro={page?.intro}
         image={page?.heroImage}
         tone="moss"
@@ -88,10 +88,10 @@ export default async function PrivateEventsPage() {
           <div className="text-center lg:col-span-4 lg:text-left">
             <Label className="text-bronze">Inquire</Label>
             <h2 id="inquire-h" className="mt-6 font-display text-display font-light">
-              Tell us about <em>your event</em>
+              <Emphasis text={page?.inquiryHeading ?? 'Tell us about *your event*'} />
             </h2>
             <p className="mt-7 text-lead font-light text-ink-soft">
-              The date, the number of guests and the occasion are all we need to begin.
+              {page?.inquiryText ?? 'The date, the number of guests and the occasion are all we need to begin.'}
             </p>
             {settings?.phone ? (
               <p className="mt-8 text-[0.9375rem] font-light">
