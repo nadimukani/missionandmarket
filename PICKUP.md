@@ -52,9 +52,10 @@ WordPress site. On `master`:
   console, and creating menus or pages. Sanity stays on the free plan, where
   people can only be Administrators or Viewers, so the list, not the role,
   tells them apart.
-- **Order Online** (client direction, Nov 2026): a button beside Reserve,
-  in the phone's bottom bar and in the menu, linking to Restaurant Info →
-  Online ordering (Toast); hidden if that field is empty.
+- **Order Online** (client direction, Nov 2026): a button beside Reserve in
+  the header, on the home opening of phones and tablets, in the phone's
+  bottom bar and in the menu, linking to Restaurant Info → Online ordering
+  (Toast); hidden if that field is empty.
 - **Every live WordPress URL redirects** (`next.config.ts`; an audit of 538
   old paths from the sitemaps and the Wayback Machine).
 - **Web Analytics** (cookieless) and **Speed Insights**; the banner on the

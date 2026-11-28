@@ -5,6 +5,7 @@ import { PortableText, stegaClean } from 'next-sanity'
 import { HappeningsList } from '@/components/happenings'
 import { HeroPhoto } from '@/components/hero-photo'
 import { Lockup } from '@/components/logo'
+import { OrderButton } from '@/components/order-button'
 import { OpenStatus } from '@/components/open-status'
 import { PortableBody } from '@/components/portable-body'
 import { ReserveButton } from '@/components/reserve'
@@ -86,11 +87,17 @@ export default async function HomePage() {
               </span>
             ))}
           </h1>
-          <div className="rise rise-2 mt-12 flex flex-wrap justify-center gap-3">
-            <ReserveButton className="btn btn-light">Reserve a Table</ReserveButton>
-            <ButtonLink href="/menus" tone="outline">
+          {/* Stacked on phones at one width, side by side from 640 px. */}
+          <div className="rise rise-2 mt-8 flex flex-col items-center gap-2.5 sm:mt-12 sm:flex-row sm:flex-wrap sm:justify-center sm:gap-3">
+            <ReserveButton className="btn btn-light w-64 sm:w-auto">Reserve a Table</ReserveButton>
+            <ButtonLink href="/menus" tone="outline" className="w-64 sm:w-auto">
               View Menus
             </ButtonLink>
+            {/* Phones and tablets: the header there has no room for it, and
+                the bottom bar only appears once they scroll. */}
+            {settings?.orderUrl ? (
+              <OrderButton href={settings.orderUrl} className="btn btn-outline w-64 sm:w-auto lg:hidden" />
+            ) : null}
           </div>
         </div>
 
