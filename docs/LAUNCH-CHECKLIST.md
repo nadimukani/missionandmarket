@@ -25,10 +25,9 @@ redirect to `https://missionandmarketatl.com/`), and the code's fallback in
 
 ## A day before
 
-1. **Vercel plan.** The project's team is on Hobby, which Vercel limits to
-   non-commercial personal use (fair-use guidelines); a restaurant's site
-   needs Pro. Upgrade the team, or move the project to a Pro team (the
-   agency's or the client's own) before the domain points at it.
+1. **Vercel account.** The restaurant signs up for its own Vercel account at
+   the switch, on Pro (Vercel limits Hobby to non-commercial use), and the
+   project moves there before the domain points at it.
 2. **Access.** Someone who can sign in to GoDaddy (DNS), the Google Business
    Profile and Search Console — asked for in the client's content request.
 3. **Sign-off** on the content, and the open items in

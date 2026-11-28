@@ -94,10 +94,9 @@ Where each answer goes — in the Studio unless marked **code**:
   (read-only)", Viewer role, created 2026-10-26), then redeploy. Until then
   production still uses the Editor robot token; nothing is broken. Not yet
   changed on 2026-10-28.
-- **Move the project off the Hobby plan before launch:** Vercel limits Hobby
-  to non-commercial personal use; the restaurant's site needs a Pro (or the
-  client's own) team — `docs/LAUNCH-CHECKLIST.md`. Still Hobby on
-  2026-10-28.
+- **The restaurant's own Vercel account:** they sign up when the domain moves
+  over, and the project moves to it (Pro: Vercel limits Hobby to
+  non-commercial use) — `docs/LAUNCH-CHECKLIST.md`.
 - The domain move.
 
 ## Backlog
