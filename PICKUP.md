@@ -1,6 +1,6 @@
 # PICKUP — Mission + Market
 
-_Updated: 2026-11-28_
+_Updated: 2026-12-01_
 
 ## Start here
 1. Read this file, then `docs/LAUNCH-CHECKLIST.md` (the domain move) and,
@@ -15,8 +15,9 @@ From the client call of 23 Nov 2026 (client direction), one step at a time,
 each confirmed before it's built and before it's pushed:
 1. **The photographer's slideshow picks** (and larger exports, 2400 px+) —
    drop them into Home Page → Opening slideshow.
-2. **Closure:** Saturday 12 Dec, all day (a private buyout) — Hours &
-   Closures. The December list is still coming.
+2. **Closures:** Saturday 12 Dec (a private buyout) is entered in Hours &
+   Closures (1 Dec) as "Private event", closed all day; its banner starts
+   5 Dec. Enter the rest of the December list when it arrives.
 3. Then: the phone gallery's first tile (`sizes` asks for half width), the
    restaurant's Studio guide, current menus (the happy-hour drink menu is
    missing; its food is changing), Christmas Eve and New Year's Eve menus.
