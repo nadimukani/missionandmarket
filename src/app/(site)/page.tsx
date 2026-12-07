@@ -203,7 +203,7 @@ export default async function HomePage() {
                 </ButtonLink>
               ) : null}
               {bySlug('drinks') ? (
-                <ButtonLink href="/menus/drinks" tone="outline">
+                <ButtonLink href="/menus/drinks" tone="outline" className="text-white">
                   Drinks Menu
                 </ButtonLink>
               ) : null}
@@ -246,7 +246,7 @@ export default async function HomePage() {
               <ButtonLink href="/private-events#inquire" tone="light">
                 Plan Your Event
               </ButtonLink>
-              <ButtonLink href="/private-events" tone="outline">
+              <ButtonLink href="/private-events" tone="outline" className="text-white">
                 The Spaces
               </ButtonLink>
             </div>

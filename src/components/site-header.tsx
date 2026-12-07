@@ -192,7 +192,7 @@ export function SiteHeader({ banner, phone, addressLines = [], mapsUrl, instagra
             ))}
             <div className="mt-6 flex flex-col items-stretch gap-3">
               <ReserveButton className="btn btn-light">Reserve a Table</ReserveButton>
-              {orderUrl ? <OrderButton href={orderUrl} className="btn btn-outline" /> : null}
+              {orderUrl ? <OrderButton href={orderUrl} className="btn btn-outline text-white" /> : null}
             </div>
           </nav>
 

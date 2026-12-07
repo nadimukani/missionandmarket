@@ -47,7 +47,7 @@ export default async function PrivateEventsPage() {
           Plan Your Event
         </ButtonLink>
         {settings?.phone ? (
-          <ButtonLink href={telHref(settings.phone)!} tone="outline">
+          <ButtonLink href={telHref(settings.phone)!} tone="outline" className="text-white">
             {settings.phone}
           </ButtonLink>
         ) : null}

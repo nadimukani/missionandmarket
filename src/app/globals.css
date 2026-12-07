@@ -199,15 +199,21 @@
   }
 }
 
-/** On black, teal and photographs: white, like the logo above it. */
+/** On black, teal and photographs: white, like the logo above it; gold on
+ *  hover (paper barely showed against the white), only where a pointer can
+ *  hover, so a tapped button on a phone doesn't stay gold. */
 @utility btn-light {
   background: var(--color-white);
   color: var(--color-ink);
-  &:hover {
-    background: var(--color-paper);
+  @media (hover: hover) {
+    &:hover {
+      background: var(--color-gold);
+    }
   }
 }
 
+/** Takes its colour from the text: ink on paper. On black, teal and
+ *  photographs the button adds text-white, to match btn-light beside it. */
 @utility btn-outline {
   border-color: color-mix(in srgb, currentColor 55%, transparent);
   &:hover {

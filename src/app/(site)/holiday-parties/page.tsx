@@ -61,7 +61,7 @@ export default async function HolidayPartiesPage() {
                 {holiday.ctaLabel ?? 'Plan Your Party'}
               </ButtonLink>
               {settings?.phone ? (
-                <ButtonLink href={telHref(settings.phone)!} tone="outline">
+                <ButtonLink href={telHref(settings.phone)!} tone="outline" className="text-white">
                   {settings.phone}
                 </ButtonLink>
               ) : null}
