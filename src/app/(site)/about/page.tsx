@@ -6,7 +6,7 @@ import { PageHero } from '@/components/page-hero'
 import { PortableBody } from '@/components/portable-body'
 import { ReserveButton } from '@/components/reserve'
 import { SanityImage } from '@/components/sanity-image'
-import { ButtonLink, Emphasis, Label, Ornament, Placeholder } from '@/components/ui'
+import { ButtonLink, Emphasis, Label, Ornament } from '@/components/ui'
 import { linkPreview } from '@/lib/metadata'
 import { getGallery, getPage, getTeam } from '@/sanity/queries'
 
@@ -29,6 +29,15 @@ export default async function AboutPage() {
     .filter((g) => g.category === 'Space' && (g.image as { asset?: { _ref?: string } }).asset?._ref !== heroRef)
     .slice(0, 4)
   const chef = team.find((p) => p.featured)
+  const kitchenText =
+    page?.kitchenText ??
+    'Modern American cooking with California and Pacific influences, built around locally sourced ingredients.'
+  const buttons = (
+    <div className="mt-11 flex flex-wrap justify-center gap-3">
+      <ButtonLink href="/menus/dinner">The Dinner Menu</ButtonLink>
+      <ReserveButton className="btn btn-outline">Reserve a Table</ReserveButton>
+    </div>
+  )
 
   return (
     <>
@@ -67,49 +76,49 @@ export default async function AboutPage() {
         </section>
       ) : null}
 
-      <section className="grid lg:min-h-[86svh] lg:grid-cols-2" aria-labelledby="kitchen-h">
-        <div className="relative min-h-[64svh] overflow-hidden lg:min-h-0">
-          {chef?.portrait ? (
+      {/* The chef's portrait fills half the row. Without one, nothing stands in
+          for it: the words take one centred column. */}
+      <section className={`grid ${chef?.portrait ? 'lg:min-h-[86svh] lg:grid-cols-2' : ''}`} aria-labelledby="kitchen-h">
+        {chef?.portrait ? (
+          <div className="relative min-h-[64svh] overflow-hidden lg:min-h-0">
             <SanityImage
               image={chef.portrait}
               width={1400}
               sizes="(min-width: 1024px) 50vw, 100vw"
               className="absolute inset-0 size-full object-cover"
             />
-          ) : (
-            <Placeholder className="absolute inset-0" label="Meet the chef" />
-          )}
-        </div>
-        <div className="flex items-center justify-center px-(--gutter) py-24 text-center sm:py-32">
-          <div className="max-w-md">
-            <Label className="text-bronze">{chef?.role ?? 'The Kitchen'}</Label>
-            <h2 id="kitchen-h" className="mt-6 font-display text-display font-light">
-              {chef ? (
-                (chef.displayName ?? chef.name)
-              ) : (
-                <>
-                  Meet the <em>Chef</em>
-                </>
-              )}
-            </h2>
-            {chef?.bio ? (
-              <div className="mt-7 grid gap-5 text-lead text-ink-soft">
-                <PortableText value={chef.bio} components={PortableBody} />
-              </div>
-            ) : (
-              <p className="mt-7 text-lead text-ink-soft">
-                {page?.kitchenText ??
-                  'Modern American cooking with California and Pacific influences, built around locally sourced ingredients.'}
-              </p>
-            )}
-            {chef?.quote ? (
-              <blockquote className="mt-9 font-display text-subtitle font-light italic">“{chef.quote}”</blockquote>
-            ) : null}
-            <div className="mt-11 flex flex-wrap justify-center gap-3">
-              <ButtonLink href="/menus/dinner">The Dinner Menu</ButtonLink>
-              <ReserveButton className="btn btn-outline">Reserve a Table</ReserveButton>
-            </div>
           </div>
+        ) : null}
+        <div className="flex items-center justify-center px-(--gutter) py-24 text-center sm:py-32">
+          {chef ? (
+            <div className="max-w-md">
+              <Label className="text-bronze">{chef.role ?? 'The Kitchen'}</Label>
+              <h2 id="kitchen-h" className="mt-6 font-display text-display font-light">
+                {chef.displayName ?? chef.name}
+              </h2>
+              {chef.bio ? (
+                <div className="mt-7 grid gap-5 text-lead text-ink-soft">
+                  <PortableText value={chef.bio} components={PortableBody} />
+                </div>
+              ) : (
+                <p className="mt-7 text-lead text-ink-soft">{kitchenText}</p>
+              )}
+              {chef.quote ? (
+                <blockquote className="mt-9 font-display text-subtitle font-light italic">“{chef.quote}”</blockquote>
+              ) : null}
+              {buttons}
+            </div>
+          ) : (
+            // No chef yet: the kitchen text is the section's line, set like the
+            // Recognition line below.
+            <div className="max-w-3xl">
+              <h2 id="kitchen-h" className="label text-bronze">
+                The Kitchen
+              </h2>
+              <p className="mt-6 font-display text-title font-light text-balance">{kitchenText}</p>
+              {buttons}
+            </div>
+          )}
         </div>
       </section>
 

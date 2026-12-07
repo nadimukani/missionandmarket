@@ -10,6 +10,7 @@ import { ButtonLink, Emphasis, Label, LineLink, Ornament } from '@/components/ui
 import { linkPreview } from '@/lib/metadata'
 import { telHref } from '@/lib/site'
 import { getPage, getSettings, getSpaces, getSpecials } from '@/sanity/queries'
+import type { Space } from '@/sanity/types'
 
 export async function generateMetadata(): Promise<Metadata> {
   const page = await getPage('private-events')
@@ -78,9 +79,18 @@ export default async function PrivateEventsPage() {
       </section>
 
       <div aria-label="The spaces">
-        {rooms.map((room, i) => (
-          <RoomRow key={room._id} room={room} flip={i % 2 === 1} />
-        ))}
+        {roomRows(rooms).map(([a, b]) =>
+          b ? (
+            // Two rooms without photographs share one row on laptops, centred
+            // as a group.
+            <div key={a.room._id} className="grid lg:min-h-[86svh] lg:grid-cols-2 lg:content-center">
+              <RoomRow room={a.room} paired="first" ruled={a.i > 0} />
+              <RoomRow room={b.room} paired="second" ruled />
+            </div>
+          ) : (
+            <RoomRow key={a.room._id} room={a.room} flip={a.i % 2 === 1} ruled={a.i > 0} />
+          ),
+        )}
       </div>
 
       <section id="inquire" className="scroll-mt-16 bg-cream section-y" aria-labelledby="inquire-h">
@@ -114,4 +124,18 @@ export default async function PrivateEventsPage() {
       <BreadcrumbsJsonLd trail={[{ name: 'Private Dining', path: '/private-events' }]} />
     </>
   )
+}
+
+/** The rooms as rows, in order. A room with a photograph is a row of its own.
+ *  Rooms without one go two to a row, and an odd one out keeps a row to
+ *  itself. `i` is each room's place in the whole list, so the photo rows keep
+ *  their sides. */
+function roomRows(rooms: Space[]) {
+  const rows: { room: Space; i: number }[][] = []
+  rooms.forEach((room, i) => {
+    const last = rows.at(-1)
+    if (!room.photos?.[0] && last?.length === 1 && !last[0].room.photos?.[0]) last.push({ room, i })
+    else rows.push([{ room, i }])
+  })
+  return rows
 }

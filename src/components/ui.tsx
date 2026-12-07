@@ -145,28 +145,3 @@ export function SectionIntro({
     </div>
   )
 }
-
-/**
- * A designed stand-in for material the restaurant hasn't supplied yet —
- * labelled, so the site is honest about what is pending.
- */
-export function Placeholder({
-  label,
-  note,
-  className = '',
-}: {
-  label: string
-  note?: string
-  className?: string
-}) {
-  return (
-    // Positioning comes from the caller (e.g. "absolute inset-0" to fill a
-    // photo slot) — a built-in `relative` here would override it.
-    <div className={`flex flex-col items-center justify-center gap-5 bg-cream p-10 text-center text-ink ${className}`}>
-      <Ornament className="h-12 text-bronze/50" />
-      <span className="label text-bronze">Coming soon</span>
-      <span className="font-display text-subtitle">{label}</span>
-      {note ? <span className="max-w-[30ch] text-sm text-stone">{note}</span> : null}
-    </div>
-  )
-}

@@ -3,7 +3,7 @@ import { PortableText, stegaClean } from 'next-sanity'
 
 import { BreadcrumbsJsonLd } from '@/components/breadcrumbs-json-ld'
 import { PortableBody } from '@/components/portable-body'
-import { Emphasis, Label, Ornament, Placeholder } from '@/components/ui'
+import { Emphasis, Label, Ornament } from '@/components/ui'
 import { linkPreview } from '@/lib/metadata'
 import { getJobs, getPage } from '@/sanity/queries'
 
@@ -22,6 +22,10 @@ export async function generateMetadata(): Promise<Metadata> {
 export default async function CareersPage() {
   const [page, jobs] = await Promise.all([getPage('careers'), getJobs()])
   const roles = page?.roles?.filter(Boolean) ?? []
+  // Somewhere to apply: the openings, or else the "how to apply" text. With
+  // neither, nothing stands in for it: the roles list is one centred column.
+  const apply = jobs.length > 0 || Boolean(page?.howToApply)
+  const sideBySide = roles.length > 0 && apply
 
   return (
     <>
@@ -38,9 +42,9 @@ export default async function CareersPage() {
       </section>
 
       <section className="page pb-(--section)">
-        <div className={`mx-auto grid gap-16 ${roles.length ? 'max-w-5xl lg:grid-cols-2' : 'max-w-xl'}`}>
+        <div className={`mx-auto grid gap-16 ${sideBySide ? 'max-w-5xl lg:grid-cols-2' : 'max-w-xl'}`}>
           {roles.length ? (
-            <div className="text-center lg:text-left">
+            <div className={sideBySide ? 'text-center lg:text-left' : 'text-center'}>
               <Label className="text-bronze">We hire for</Label>
               <ul className="mt-6 border-t border-ink/10">
                 {roles.map((r, i) => (
@@ -51,42 +55,38 @@ export default async function CareersPage() {
               </ul>
             </div>
           ) : null}
-          <div>
-            {jobs.length ? (
-              <>
-                <Label className="text-bronze">Open now</Label>
-                <ul className="mt-6 grid gap-10">
-                  {jobs.map((j) => (
-                    <li key={j._id} className="border-t border-ink/10 pt-6">
-                      <p className="font-display text-title font-light">{j.title}</p>
-                      <p className="label mt-2 text-stone">{[j.department, j.employmentType].filter(Boolean).join(' · ')}</p>
-                      {j.description ? (
-                        <div className="mt-4 grid gap-4 text-ink-soft">
-                          <PortableText value={j.description} components={PortableBody} />
-                        </div>
-                      ) : null}
-                      {j.applyUrl ? (
-                        <a className="btn btn-solid mt-6" href={j.applyUrl} target="_blank" rel="noopener noreferrer">
-                          Apply
-                        </a>
-                      ) : null}
-                    </li>
-                  ))}
-                </ul>
-              </>
-            ) : page?.howToApply ? (
-              <div className="bg-cream px-8 py-14 text-center">
-                <Label className="text-bronze">How to apply</Label>
-                <p className="mt-5 whitespace-pre-line text-lead text-ink-soft">{page.howToApply}</p>
-              </div>
-            ) : (
-              <Placeholder
-                className="aspect-[5/4]"
-                label="How to apply"
-                note="Application details are coming soon."
-              />
-            )}
-          </div>
+          {apply ? (
+            <div>
+              {jobs.length ? (
+                <>
+                  <Label className="text-bronze">Open now</Label>
+                  <ul className="mt-6 grid gap-10">
+                    {jobs.map((j) => (
+                      <li key={j._id} className="border-t border-ink/10 pt-6">
+                        <p className="font-display text-title font-light">{j.title}</p>
+                        <p className="label mt-2 text-stone">{[j.department, j.employmentType].filter(Boolean).join(' · ')}</p>
+                        {j.description ? (
+                          <div className="mt-4 grid gap-4 text-ink-soft">
+                            <PortableText value={j.description} components={PortableBody} />
+                          </div>
+                        ) : null}
+                        {j.applyUrl ? (
+                          <a className="btn btn-solid mt-6" href={j.applyUrl} target="_blank" rel="noopener noreferrer">
+                            Apply
+                          </a>
+                        ) : null}
+                      </li>
+                    ))}
+                  </ul>
+                </>
+              ) : (
+                <div className="bg-cream px-8 py-14 text-center">
+                  <Label className="text-bronze">How to apply</Label>
+                  <p className="mt-5 whitespace-pre-line text-lead text-ink-soft">{page?.howToApply}</p>
+                </div>
+              )}
+            </div>
+          ) : null}
         </div>
       </section>
       <BreadcrumbsJsonLd trail={[{ name: 'Careers', path: '/careers' }]} />

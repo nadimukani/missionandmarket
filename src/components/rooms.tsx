@@ -1,7 +1,7 @@
 import { stegaClean } from 'next-sanity'
 
 import { SanityImage } from '@/components/sanity-image'
-import { Label, Placeholder } from '@/components/ui'
+import { Label } from '@/components/ui'
 import type { Space } from '@/sanity/types'
 
 export function slugify(name: string) {
@@ -70,24 +70,47 @@ function Figure({ value, label }: { value?: number; label: string }) {
 }
 
 /** One room, full-bleed: photograph on one side, the room on the other.
+ *  Without a photograph, nothing stands in for it: the room is its words
+ *  alone, across a whole row, or across half of one when `paired`.
  *  Each is a section of the private dining page, so its name is an h2. */
-export function RoomRow({ room, flip = false }: { room: Space; flip?: boolean }) {
+export function RoomRow({
+  room,
+  flip = false,
+  paired,
+  ruled = false,
+}: {
+  room: Space
+  flip?: boolean
+  /** Without a photograph: this room's half of a laptop row shared with another
+   *  such room. The pair starts at the top, so labels and names line up. */
+  paired?: 'first' | 'second'
+  /** Without a photograph: another room comes before it. On phones both end in
+   *  words on paper, so a hairline parts them. */
+  ruled?: boolean
+}) {
   const photo = room.photos?.[0]
+  const row = photo ? 'lg:min-h-[86svh] lg:grid-cols-2' : paired ? '' : 'lg:min-h-[86svh]'
+  const words = photo ? '' : `relative ${paired ? 'lg:justify-start' : ''}`
   return (
-    <article id={slugify(room.name)} className="grid scroll-mt-24 lg:min-h-[86svh] lg:grid-cols-2">
-      <div className={`relative min-h-[60svh] overflow-hidden lg:min-h-0 ${flip ? 'lg:order-2' : ''}`}>
-        {photo ? (
+    <article id={slugify(room.name)} className={`grid scroll-mt-24 ${row}`}>
+      {photo ? (
+        <div className={`relative min-h-[60svh] overflow-hidden lg:min-h-0 ${flip ? 'lg:order-2' : ''}`}>
           <SanityImage
             image={photo}
             width={1400}
             sizes="(min-width: 1024px) 50vw, 100vw"
             className="absolute inset-0 size-full object-cover"
           />
-        ) : (
-          <Placeholder className="absolute inset-0" label="Photography to come" />
-        )}
-      </div>
-      <div className="flex flex-col items-center justify-center px-(--gutter) py-20 text-center sm:py-28">
+        </div>
+      ) : null}
+      <div className={`flex flex-col items-center justify-center px-(--gutter) py-20 text-center sm:py-28 ${words}`}>
+        {!photo && ruled ? (
+          <span aria-hidden="true" className="absolute inset-x-(--gutter) top-0 border-t border-ink/10 lg:hidden" />
+        ) : null}
+        {!photo && paired === 'second' ? (
+          // Inset to the padding, so it never touches the rows above or below.
+          <span aria-hidden="true" className="absolute inset-y-28 left-0 hidden border-l border-ink/10 lg:block" />
+        ) : null}
         <div className="max-w-md">
           {room.bestFor ? <Label className="text-bronze">{room.bestFor}</Label> : null}
           <h2 className="mt-6 font-display text-display font-light">{room.name}</h2>
