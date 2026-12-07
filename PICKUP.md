@@ -24,15 +24,10 @@ each confirmed before it's built and before it's pushed:
      light.
 
    Today's crab-cake and cocktail photos sit under the logo on laptops.
-2. **Opening follow-up** (designed, not built):
-   - outline buttons on dark backgrounds (the Bar and seasonal bands, the
-     phone menu) get a white label and hairline, to match the white
-     buttons;
-   - the white button's hover becomes gold.
-3. **Closures:** Saturday 12 Dec (a private buyout) is entered in Hours &
+2. **Closures:** Saturday 12 Dec (a private buyout) is entered in Hours &
    Closures (1 Dec) as "Private event", closed all day; its banner starts
    5 Dec. Enter the rest of the December list when it arrives.
-4. Then: the phone gallery's first tile (`sizes` asks for half width), the
+3. Then: the phone gallery's first tile (`sizes` asks for half width), the
    restaurant's Studio guide, current menus (the happy-hour drink menu is
    missing; its food is changing), Christmas Eve and New Year's Eve menus.
 
@@ -116,6 +111,9 @@ WordPress site. On `master`:
 
     Away from the type, photos keep about 80–90% of their brightness (about
     a third before).
+  - **Outline buttons on dark backgrounds** add `text-white`, to match.
+  - **Hover:** the white button turns gold, only on screens that can hover,
+    so a tapped button doesn't stay gold.
 - **`docs/LAUNCH-CHECKLIST.md`** — moving the domain over, step by step.
 
 ## Waiting on the client
