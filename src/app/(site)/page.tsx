@@ -74,10 +74,10 @@ export default async function HomePage() {
   return (
     <>
       {/* ─────────────────────────────── Opening ─────────────────────────────── */}
-      <HeroSlideshow slides={slides} status={<OpenStatus schedule={schedule} className="text-cream/85" />}>
+      <HeroSlideshow slides={slides} status={<OpenStatus schedule={schedule} className="text-white text-shadow-photo" />}>
         <div className="relative z-10 flex h-full flex-col items-center justify-center px-(--gutter) text-center">
           <Lockup className="rise w-[200px] sm:w-[240px] lg:w-[252px]" title="Mission + Market" />
-          <h1 className="rise rise-1 label mt-10 text-cream">
+          <h1 className="rise rise-1 label mt-10 text-white text-shadow-photo">
             {/* Break at the "·" on phones rather than mid-phrase. */}
             {(home?.heroEyebrow ?? 'Modern American Restaurant · Buckhead, Atlanta').split(' · ').map((part, i) => (
               <span key={i} className="block sm:inline">
@@ -86,16 +86,28 @@ export default async function HomePage() {
               </span>
             ))}
           </h1>
-          {/* Stacked on phones at one width, side by side from 640 px. */}
+          {/* Stacked on phones at one width, side by side from 640 px. Outline
+              buttons over the photographs: a firmer hairline and a little
+              smoke inside, so the labels hold on bright plates. The hairline
+              is plain sRGB white (white/85 mixes in oklab and lands a shade
+              off white), and [&:hover] rather than hover: keeps the smoke on
+              a button tapped on a phone. */}
           <div className="rise rise-2 mt-8 flex flex-col items-center gap-2.5 sm:mt-12 sm:flex-row sm:flex-wrap sm:justify-center sm:gap-3">
             <ReserveButton className="btn btn-light w-64 sm:w-auto">Reserve a Table</ReserveButton>
-            <ButtonLink href="/menus" tone="outline" className="w-64 sm:w-auto">
+            <ButtonLink
+              href="/menus"
+              tone="outline"
+              className="w-64 border-[rgb(255_255_255/0.85)] bg-black/20 text-shadow-photo sm:w-auto [&:hover]:bg-black/30"
+            >
               View Menus
             </ButtonLink>
             {/* Phones and tablets: the header there has no room for it, and
                 the bottom bar only appears once they scroll. */}
             {settings?.orderUrl ? (
-              <OrderButton href={settings.orderUrl} className="btn btn-outline w-64 sm:w-auto lg:hidden" />
+              <OrderButton
+                href={settings.orderUrl}
+                className="btn btn-outline w-64 border-[rgb(255_255_255/0.85)] bg-black/20 text-shadow-photo sm:w-auto lg:hidden [&:hover]:bg-black/30"
+              />
             ) : null}
           </div>
         </div>

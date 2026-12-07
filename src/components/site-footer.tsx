@@ -29,7 +29,7 @@ export function SiteFooter({ settings, schedule }: { settings: SiteSettings | nu
       <div className="page pt-24 pb-28 lg:pt-32 lg:pb-14">
         <div className="text-center">
           <Link href="/" aria-label="Mission + Market — home" className="inline-block">
-            <Lockup className="mx-auto w-44 text-cream sm:w-52" />
+            <Lockup className="mx-auto w-44 text-white sm:w-52" />
           </Link>
           {settings?.tagline ? (
             <p className="mt-7 font-display text-subtitle font-light italic text-cream/85">{settings.tagline}</p>

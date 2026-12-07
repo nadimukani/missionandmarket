@@ -7,6 +7,9 @@
  * brass, on paper and ivory — the colours of the room (walnut, black leather,
  * the gold-lit wine wall, teal velvet). The olive green the old site used is
  * gone; the restaurant's greenery comes through the photographs.
+ * White (Tailwind's own) is the logo and the type on photographs and on
+ * black, as on the restaurant's gift cards; the shade over photographs is
+ * neutral black, which darkens without browning the food.
  *
  * Type: Noto Serif Display — the display face their current site already
  * uses — set light and wide for headings; Jost, a geometric sans that echoes
@@ -56,6 +59,9 @@
   --text-sm--line-height: 1.55;
   --text-label: 0.8125rem;
   --text-label--line-height: 1.4;
+  /* Small type on photographs: a faint shadow keeps its edges crisp on busy
+   * backgrounds (the opening, and the header while it floats over it). */
+  --text-shadow-photo: 0 1px 2px rgb(0 0 0 / 0.4), 0 0 12px rgb(0 0 0 / 0.3);
 
   --container-page: 90rem;
 
@@ -193,8 +199,9 @@
   }
 }
 
+/** On black, teal and photographs: white, like the logo above it. */
 @utility btn-light {
-  background: var(--color-cream);
+  background: var(--color-white);
   color: var(--color-ink);
   &:hover {
     background: var(--color-paper);

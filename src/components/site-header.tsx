@@ -73,6 +73,9 @@ export function SiteHeader({ banner, phone, addressLines = [], mapsUrl, instagra
 
   const clear = overlay && !scrolled
   const active = (href: string) => pathname === href || pathname.startsWith(`${href}/`)
+  // Over the photographs, outline buttons get a firmer hairline and a little
+  // smoke inside, as on the opening (page.tsx says why sRGB and [&:hover]).
+  const outline = clear ? 'border-[rgb(255_255_255/0.85)] bg-black/20 [&:hover]:bg-black/30' : 'text-ink'
 
   const navItem = (l: { href: string; label: string }) => (
     <Link
@@ -90,12 +93,21 @@ export function SiteHeader({ banner, phone, addressLines = [], mapsUrl, instagra
       <header
         className={`${overlay ? 'fixed' : 'sticky'} inset-x-0 top-0 z-50 transition-[background-color,color,border-color] duration-500 ${
           clear
-            ? 'border-b border-transparent bg-transparent text-cream'
+            ? 'border-b border-transparent bg-transparent text-white'
             : 'border-b border-ink/10 bg-paper/95 text-ink backdrop-blur-md supports-[backdrop-filter]:bg-paper/85'
         }`}
       >
         {banner}
-        <div className="page grid h-(--header-h) grid-cols-[1fr_auto_1fr] items-center">
+        {/* Over the opening, a band of shade behind this row, the full width
+            of the screen and fading out below it. It sits on the row rather
+            than on the photograph, so it moves down with the closure notice. */}
+        <div
+          className={`page grid h-(--header-h) grid-cols-[1fr_auto_1fr] items-center ${
+            clear
+              ? 'relative text-shadow-photo before:pointer-events-none before:absolute before:inset-x-[calc(50%-50vw)] before:top-0 before:-bottom-12 before:-z-1 before:bg-linear-to-b before:from-black/66 before:via-black/56 before:via-[56px] before:to-transparent sm:before:-bottom-16'
+              : ''
+          }`}
+        >
           {/* Left: desktop nav · mobile menu button */}
           <div className="flex items-center">
             <button
@@ -128,12 +140,9 @@ export function SiteHeader({ banner, phone, addressLines = [], mapsUrl, instagra
             </nav>
             <div className="hidden items-center gap-2 lg:flex">
               {orderUrl ? (
-                <OrderButton
-                  href={orderUrl}
-                  className={`btn btn-outline min-h-10 px-3 py-2.5 xl:px-5 ${clear ? '' : 'text-ink'}`}
-                />
+                <OrderButton href={orderUrl} className={`btn btn-outline min-h-10 px-3 py-2.5 xl:px-5 ${outline}`} />
               ) : null}
-              <ReserveButton className={`btn btn-outline min-h-10 px-3 py-2.5 xl:px-5 ${clear ? '' : 'text-ink'}`}>
+              <ReserveButton className={`btn btn-outline min-h-10 px-3 py-2.5 xl:px-5 ${outline}`}>
                 Reserve
               </ReserveButton>
             </div>
@@ -165,7 +174,7 @@ export function SiteHeader({ banner, phone, addressLines = [], mapsUrl, instagra
               </svg>
             </button>
             <Link href="/" aria-label="Mission + Market — home">
-              <Monogram className="h-[1.05rem]" />
+              <Monogram className="h-[1.05rem] text-white" />
             </Link>
             <span />
           </div>
@@ -208,7 +217,7 @@ export function SiteHeader({ banner, phone, addressLines = [], mapsUrl, instagra
                 </a>
               ) : null}
             </p>
-            <Lockup className="mx-auto mt-6 w-24 text-cream/40" />
+            <Lockup className="mx-auto mt-6 w-24 text-white/40" />
           </div>
         </div>
       </div>

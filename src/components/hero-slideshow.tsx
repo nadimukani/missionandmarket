@@ -114,7 +114,7 @@ export function HeroSlideshow({
   return (
     <section
       ref={root}
-      className="relative h-svh min-h-[640px] touch-pan-y touch-pinch-zoom overflow-hidden bg-ink text-cream"
+      className="relative h-svh min-h-[640px] touch-pan-y touch-pinch-zoom overflow-hidden bg-ink text-white"
       onPointerOver={(e) => {
         if (e.pointerType === 'mouse') setOverButton(Boolean((e.target as Element).closest('a, button')))
       }}
@@ -159,24 +159,32 @@ export function HeroSlideshow({
             </div>
           ))}
         </div>
-        {/* Scrims that keep the logo, buttons and header legible on any photo. */}
-        <div aria-hidden="true" className="pointer-events-none absolute inset-0 z-0 bg-ink/45" />
+        {/* Shade only where the type sits, so the rest of each photograph
+            keeps its light: a band under the status line and controls, and a
+            soft box behind the logo, eyebrow and buttons (wider on tablets,
+            where Order Online joins the row). Neutral black, not ink, which
+            would brown the food. The header brings its own band, so that it
+            moves down with the closure notice (site-header.tsx). */}
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-0 z-0 bg-[radial-gradient(ellipse_at_center,rgb(29_26_23/0.6),transparent_65%)]"
+          className="pointer-events-none absolute inset-x-0 bottom-0 z-0 h-[190px] bg-linear-to-t from-black/58 via-black/50 via-[100px] to-transparent sm:h-[220px] sm:from-black/62 sm:via-black/52 sm:via-[110px]"
         />
-        <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 top-0 z-0 h-56 bg-linear-to-b from-ink/70 to-transparent" />
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute top-1/2 left-1/2 z-0 h-[420px] w-[300px] -translate-1/2 bg-linear-to-b from-black/45 via-black/58 via-40% to-black/58 blur-[20px] sm:h-[370px] sm:w-[680px] sm:via-black/57 sm:via-55% sm:to-black/55 sm:blur-[40px] lg:w-[540px]"
+        />
 
         <div className="pointer-events-none absolute inset-x-0 bottom-5 z-20 flex flex-col items-center gap-3 px-4">
           {status}
+          {/* Hairlines in plain sRGB white (white/30 mixes in oklab, a shade off). */}
           {n > 1 ? (
-            <div className="pointer-events-auto flex items-center border border-cream/30 bg-ink/55 backdrop-blur-sm">
+            <div className="pointer-events-auto flex items-center border border-[rgb(255_255_255/0.3)] bg-ink/55 backdrop-blur-sm">
               {canRotate ? (
                 <button
                   type="button"
                   onClick={() => setChoice(!playing)}
                   aria-label={playing ? 'Stop slide rotation' : 'Start slide rotation'}
-                  className="grid size-11 place-items-center border-r border-cream/20 hover:bg-cream/10"
+                  className="grid size-11 place-items-center border-r border-[rgb(255_255_255/0.2)] hover:bg-white/10"
                 >
                   {playing ? (
                     <svg viewBox="0 0 12 12" className="size-2.5" aria-hidden="true">
@@ -189,7 +197,7 @@ export function HeroSlideshow({
                   )}
                 </button>
               ) : null}
-              <button type="button" onClick={() => step(-1)} aria-label="Previous photograph" className="grid size-11 place-items-center hover:bg-cream/10">
+              <button type="button" onClick={() => step(-1)} aria-label="Previous photograph" className="grid size-11 place-items-center hover:bg-white/10">
                 <svg viewBox="0 0 12 12" className="size-3" aria-hidden="true">
                   <path d="M7.5 2 3.5 6l4 4" fill="none" stroke="currentColor" strokeWidth="1.2" />
                 </svg>
@@ -197,7 +205,7 @@ export function HeroSlideshow({
               <span aria-hidden="true" className="label tabular min-w-12 text-center">
                 {index + 1} / {n}
               </span>
-              <button type="button" onClick={() => step(1)} aria-label="Next photograph" className="grid size-11 place-items-center hover:bg-cream/10">
+              <button type="button" onClick={() => step(1)} aria-label="Next photograph" className="grid size-11 place-items-center hover:bg-white/10">
                 <svg viewBox="0 0 12 12" className="size-3" aria-hidden="true">
                   <path d="M4.5 2l4 4-4 4" fill="none" stroke="currentColor" strokeWidth="1.2" />
                 </svg>
