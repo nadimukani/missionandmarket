@@ -1,6 +1,6 @@
 # PICKUP — Mission + Market
 
-_Updated: 2026-12-01_
+_Updated: 2026-12-07_
 
 ## Start here
 1. Read this file, then `docs/LAUNCH-CHECKLIST.md` (the domain move) and,
@@ -13,12 +13,26 @@ _Updated: 2026-12-01_
 ## Next up
 From the client call of 23 Nov 2026 (client direction), one step at a time,
 each confirmed before it's built and before it's pushed:
-1. **The photographer's slideshow picks** (and larger exports, 2400 px+) —
-   drop them into Home Page → Opening slideshow.
-2. **Closures:** Saturday 12 Dec (a private buyout) is entered in Hours &
+1. **The photographer's slideshow picks**: drop them into Home Page →
+   Opening slideshow. The logo, its line and the buttons sit centred over
+   each photo, so the middle has to stay quiet.
+   - **Landscape:** at least 3456 px wide. Put the dish or drinks in the left
+     or right third, and keep the middle third mid-to-dark.
+   - **Portrait:** at least 1700 × 2550 px, with the subject in the top
+     quarter.
+   - **Either way:** no white plates or windows behind the type, and evening
+     light.
+
+   Today's crab-cake and cocktail photos sit under the logo on laptops.
+2. **Opening follow-up** (designed, not built):
+   - outline buttons on dark backgrounds (the Bar and seasonal bands, the
+     phone menu) get a white label and hairline, to match the white
+     buttons;
+   - the white button's hover becomes gold.
+3. **Closures:** Saturday 12 Dec (a private buyout) is entered in Hours &
    Closures (1 Dec) as "Private event", closed all day; its banner starts
    5 Dec. Enter the rest of the December list when it arrives.
-3. Then: the phone gallery's first tile (`sizes` asks for half width), the
+4. Then: the phone gallery's first tile (`sizes` asks for half width), the
    restaurant's Studio guide, current menus (the happy-hour drink menu is
    missing; its food is changing), Christmas Eve and New Year's Eve menus.
 
@@ -34,8 +48,10 @@ WordPress site. On `master`:
   — `docs/REDESIGN-FALL-2026.md` → "Menus as text again — Nov 2026". The
   dishes matched the PDFs on 28 Nov (the text keeps corrected spellings);
   the Happy Hour PDF dates from July.
-- **Security updates** (Next 16.4.5 since Nov 2026, Sanity 6.20; the audit
-  is down to 2 moderate, uuid and minimatch, both transitive), fonts served
+- **Security updates** (Next 16.4.5 since Nov 2026, Sanity 6.20). The audit
+  was down to 2 moderate (uuid and minimatch, both transitive). On 7 Dec
+  2026 GitHub reported 15 Dependabot alerts on `master` (10 high, 5
+  moderate); not yet reviewed., fonts served
   from the site, the
   Studio rendered in the browser only.
 - **The Studio:** the restaurant edits nearly everything itself, with Live
@@ -88,6 +104,18 @@ WordPress site. On `master`:
   Research: NN/g, Baymard, WCAG 2.2.2, the WAI-ARIA carousel pattern. (It
   replaced the video reels and, briefly, a single photograph; each slide is
   drawn by `src/components/hero-photo.tsx`.)
+  **Since 7 Dec 2026:**
+  - **White:** the logo, its line and the header over the photos are white,
+    as on the restaurant's gift cards. So is the light button
+    (`btn-light`) wherever it sits on black, teal or a photograph.
+  - **Shade only where type sits,** in neutral black (ink browned the food):
+    - a band behind the header row, which moves down with a closure
+      notice;
+    - a soft box behind the logo and buttons;
+    - a band under the status line.
+
+    Away from the type, photos keep about 80–90% of their brightness (about
+    a third before).
 - **`docs/LAUNCH-CHECKLIST.md`** — moving the domain over, step by step.
 
 ## Waiting on the client
