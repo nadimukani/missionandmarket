@@ -192,7 +192,7 @@ export const page = defineType({
       title: 'How to apply',
       type: 'text',
       rows: 3,
-      description: 'Shown while there are no job openings. Leave empty to show “coming soon”.',
+      description: 'Shown while there are no job openings. Leave empty to show nothing; the roles list then stands alone.',
       hidden: only('careers'),
     }),
 
