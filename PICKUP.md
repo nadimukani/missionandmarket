@@ -114,6 +114,16 @@ WordPress site. On `master`:
   - **Outline buttons on dark backgrounds** add `text-white`, to match.
   - **Hover:** the white button turns gold, only on screens that can hover,
     so a tapped button doesn't stay gold.
+- **No "Coming soon" boxes** (Dec 2026). A missing photo or text shows
+  nothing in its place.
+  - A room without a photo is its words alone, and two such rooms share a
+    laptop row.
+  - About's kitchen section is one centred column until a chef is
+    *featured* in the Studio; then the portrait-and-bio layout returns.
+  - Careers shows its "How to apply" panel once that field (or an opening)
+    exists.
+  - The Private Dining Room has its own photo since 7 Dec. Semi-Private has
+    none yet.
 - **`docs/LAUNCH-CHECKLIST.md`** — moving the domain over, step by step.
 
 ## Waiting on the client
