@@ -1,10 +1,13 @@
 import { defineField, defineType } from 'sanity'
 
 /**
- * Singleton. The one-line banner across the top of every page — closures,
- * holiday hours, a buyout night. Its own Studio item rather than a field
- * buried in Restaurant Info, because "we're closed Thursday" is the edit a
- * manager makes in a hurry.
+ * Singleton. The one-line banner across the top of every page, for news or
+ * an offer. Its own Studio item rather than a field buried in Restaurant
+ * Info, so a manager finds it in a hurry.
+ *
+ * Closures and special hours don't go here: Hours & Closures puts its own
+ * notice in the same bar. When both are due, the closure shows first and this
+ * message beside it, each line its own link (components/announcement-bar.tsx).
  *
  * The optional window means a notice can be scheduled ahead and comes down on
  * its own; nobody has to remember to switch it off the next morning.
@@ -23,8 +26,7 @@ export const announcement = defineType({
     defineField({
       name: 'message',
       type: 'string',
-      description:
-        'One short line, e.g. "Closed Thursday, November 26 for Thanksgiving."',
+      description: `News or an offer in one short line, e.g. "Buy $100 in gift cards, get a free $20 gift card" — about 45 characters keeps it to one line on a phone. Closures come from Hours & Closures, which shows them alongside this message, so don't add them here.`,
       validation: (r) =>
         r.max(140).custom((value, context) => {
           const enabled = (context.document as { enabled?: boolean })?.enabled
@@ -35,7 +37,7 @@ export const announcement = defineType({
       name: 'linkLabel',
       title: 'Link text (optional)',
       type: 'string',
-      description: 'e.g. "See holiday hours"',
+      description: 'e.g. "Gift cards". While a closure notice is also showing, the message itself becomes the link.',
     }),
     defineField({
       name: 'linkUrl',

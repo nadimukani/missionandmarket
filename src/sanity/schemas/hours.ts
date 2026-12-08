@@ -173,7 +173,8 @@ export const hours = defineType({
               name: 'message',
               title: 'Banner wording (optional)',
               type: 'string',
-              description: 'Leave blank and the site writes it, e.g. "Closed Thursday, November 26 — Thanksgiving".',
+              description:
+                'Leave blank and the site writes it, e.g. "Closed Thursday, November 26 — Thanksgiving". It also replaces that line on the Visit and Reservations pages and shows alongside any Announcement Banner, so keep it to about 45 characters.',
               hidden: ({ parent }) => parent?.showBanner === false,
             }),
           ],
