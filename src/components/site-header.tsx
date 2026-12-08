@@ -27,9 +27,10 @@ type Props = {
   mapsUrl?: string
   instagramUrl?: string
   orderUrl?: string
+  giftCardUrl?: string
 }
 
-export function SiteHeader({ banner, phone, addressLines = [], mapsUrl, instagramUrl, orderUrl }: Props) {
+export function SiteHeader({ banner, phone, addressLines = [], mapsUrl, instagramUrl, orderUrl, giftCardUrl }: Props) {
   const pathname = usePathname()
   // The home page, from the router tree rather than the address: on Vercel the
   // prerendered home page read a different pathname on the server, so the
@@ -193,6 +194,18 @@ export function SiteHeader({ banner, phone, addressLines = [], mapsUrl, instagra
             <div className="mt-6 flex flex-col items-stretch gap-3">
               <ReserveButton className="btn btn-light">Reserve a Table</ReserveButton>
               {orderUrl ? <OrderButton href={orderUrl} className="btn btn-outline text-white" /> : null}
+              {/* Toast's gift-card page (Restaurant Info → Gift cards): a quieter
+                  third line under the buttons, so they stay where they are. */}
+              {giftCardUrl ? (
+                <a
+                  href={giftCardUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="label link-line mt-3 self-center text-white"
+                >
+                  Gift Cards<span className="sr-only"> (opens in a new tab)</span>
+                </a>
+              ) : null}
             </div>
           </nav>
 

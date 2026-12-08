@@ -43,6 +43,7 @@ export default async function SiteLayout({ children }: { children: React.ReactNo
         mapsUrl={settings?.mapsUrl}
         instagramUrl={instagram}
         orderUrl={settings?.orderUrl}
+        giftCardUrl={settings?.giftCardUrl}
       />
 
       <main id="main" tabIndex={-1} className="flex-1 outline-none">
