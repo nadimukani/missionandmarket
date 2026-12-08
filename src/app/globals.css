@@ -82,10 +82,20 @@
 }
 
 @layer base {
+  /* A focused link or a #section stops clear of the header, the closure or
+   * announcement bar above it (--bar-h, set by announcement-bar.tsx while it
+   * shows) and, on phones, the action bar along the bottom. */
   html {
     -webkit-text-size-adjust: 100%;
     text-rendering: optimizeLegibility;
-    scroll-padding-top: calc(var(--header-h) + 1.5rem);
+    scroll-padding-top: calc(var(--header-h) + var(--bar-h, 0px) + 1.5rem);
+    scroll-padding-bottom: calc(5.5rem + env(safe-area-inset-bottom));
+  }
+
+  @media (min-width: 64rem) {
+    html {
+      scroll-padding-bottom: 1.5rem;
+    }
   }
 
   @media (prefers-reduced-motion: no-preference) {
@@ -111,8 +121,10 @@
     color: var(--color-ink);
   }
 
+  /* Keyboard focus: a 2px square ring in the element's own colour, 4px clear
+   * of it. Filled buttons and the home menu cards set their own below. */
   :focus-visible {
-    outline: 1px solid currentColor;
+    outline: 2px solid currentColor;
     outline-offset: 4px;
   }
 
@@ -191,11 +203,16 @@
     border-color 300ms var(--ease-lux);
 }
 
+/** The focus ring takes the fill colour: the label's cream would vanish on
+ *  the paper around the button. */
 @utility btn-solid {
   background: var(--color-ink);
   color: var(--color-cream);
   &:hover {
     background: var(--color-teal);
+  }
+  &:focus-visible {
+    outline-color: var(--color-ink);
   }
 }
 
@@ -209,6 +226,10 @@
     &:hover {
       background: var(--color-gold);
     }
+  }
+  /* White like the fill: an ink ring would vanish on the black around it. */
+  &:focus-visible {
+    outline-color: var(--color-white);
   }
 }
 
@@ -269,6 +290,26 @@
   text-decoration-color: color-mix(in srgb, currentColor 40%, transparent);
   &:hover {
     text-decoration-color: currentColor;
+  }
+}
+
+/** Photo cards that meet each other and the screen's edges (the home menu
+ *  cards), where a ring outside would be lost: a white frame inside the card,
+ *  over the photograph, with a faint dark edge for white plates. The card
+ *  needs position: relative. */
+@utility focus-inset {
+  &:focus-visible {
+    outline: none;
+  }
+  &:focus-visible::after {
+    content: '';
+    position: absolute;
+    inset: 14px;
+    pointer-events: none;
+    border: 2px solid var(--color-white);
+    box-shadow:
+      0 0 0 1px rgb(0 0 0 / 0.35),
+      inset 0 0 0 1px rgb(0 0 0 / 0.35);
   }
 }
 
@@ -446,6 +487,13 @@
 .ts-form #tripleseat_embed_form input[type='submit']:hover,
 .ts-form #tripleseat_embed_form button:hover {
   background: var(--color-ink);
+}
+
+/* An ink ring, like btn-solid: the cream label would vanish on paper. */
+.ts-form #tripleseat_embed_form input[type='submit']:focus-visible,
+.ts-form #tripleseat_embed_form button:focus-visible {
+  outline: 2px solid var(--color-ink);
+  outline-offset: 4px;
 }
 
 .ts-form #tripleseat_embed_form #lead_form_submit a,

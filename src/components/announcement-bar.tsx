@@ -21,6 +21,19 @@ function srSuffix(line: string, where: string) {
   return `${/[.!?]\s*$/.test(line) ? ' ' : '. '}${where}`
 }
 
+/** While the bar shows, its height goes in --bar-h on <html>, so a focused
+ *  link or a #section stops below it as well as the header (globals.css). */
+function measureBar(el: HTMLDivElement | null) {
+  if (!el) return
+  const root = document.documentElement
+  const ro = new ResizeObserver(() => root.style.setProperty('--bar-h', `${el.getBoundingClientRect().height}px`))
+  ro.observe(el)
+  return () => {
+    ro.disconnect()
+    root.style.removeProperty('--bar-h')
+  }
+}
+
 /**
  * The thin line across the top of every page. Two sources, each checked on
  * its own:
@@ -56,7 +69,7 @@ export function AnnouncementBar({
   if (closure && news?.message) {
     const line = closureLine(closure)
     return (
-      <div role="region" aria-label="Announcement" className="bg-ink text-cream">
+      <div ref={measureBar} role="region" aria-label="Announcement" className="bg-ink text-cream">
         <p className="page flex min-h-9 flex-wrap items-center justify-center gap-x-12 gap-y-1 py-2 text-center text-[0.9375rem] tracking-wide">
           <a href="/visit#hours" className="link">
             {line}
@@ -96,7 +109,7 @@ export function AnnouncementBar({
   if (!message) return null
 
   return (
-    <div role="region" aria-label="Announcement" className="bg-ink text-cream">
+    <div ref={measureBar} role="region" aria-label="Announcement" className="bg-ink text-cream">
       <p className="page flex min-h-9 flex-wrap items-center justify-center gap-x-5 gap-y-1 py-2 text-center text-[0.9375rem] tracking-wide">
         <span>{message}</span>
         {link ? (

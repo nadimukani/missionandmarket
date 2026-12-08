@@ -147,7 +147,7 @@ export default async function MenuPage({ params }: Props) {
           <h2 id="closer-look" className="label page text-center text-bronze">
             A closer look
           </h2>
-          <ul className="mt-6 flex snap-x snap-mandatory gap-4 overflow-x-auto scroll-px-(--gutter) px-(--gutter) [scrollbar-width:none] lg:mx-auto lg:grid lg:max-w-[calc(var(--container-page)_+_2*var(--gutter))] lg:grid-cols-4 lg:gap-6 lg:overflow-visible [&::-webkit-scrollbar]:hidden">
+          <ul className="mt-4 -mb-2 flex snap-x snap-mandatory gap-4 overflow-x-auto scroll-px-(--gutter) px-(--gutter) py-2 [scrollbar-width:none] focus-visible:-outline-offset-2 lg:mx-auto lg:grid lg:max-w-[calc(var(--container-page)_+_2*var(--gutter))] lg:grid-cols-4 lg:gap-6 lg:overflow-visible [&::-webkit-scrollbar]:hidden">
             {pictured.map((item, i) => (
               <li key={`${item.name}-${i}`} className="w-[62vw] max-w-[17rem] shrink-0 snap-start lg:w-auto lg:max-w-none">
                 <div className="relative aspect-[4/5] overflow-hidden bg-ink lg:aspect-square">

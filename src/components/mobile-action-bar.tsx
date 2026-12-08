@@ -28,8 +28,9 @@ export function MobileActionBar({ phone, mapsUrl, orderUrl }: { phone?: string; 
       aria-hidden={!shown}
       inert={!shown}
     >
+      {/* Focus rings 2px out rather than 4: the buttons sit 4px apart. */}
       <div
-        className={`grid items-center gap-1 py-2.5 ${orderUrl ? 'grid-cols-[1fr_1fr_auto_auto] px-2' : 'grid-cols-[1fr_auto_auto] px-3'}`}
+        className={`grid items-center gap-1 py-2.5 *:focus-visible:outline-offset-2 ${orderUrl ? 'grid-cols-[1fr_1fr_auto_auto] px-2' : 'grid-cols-[1fr_auto_auto] px-3'}`}
       >
         <ReserveButton className={`btn btn-solid min-h-11 w-full ${orderUrl ? 'px-1 tracking-[0.16em]' : ''}`}>
           {orderUrl ? 'Reserve' : 'Reserve a Table'}

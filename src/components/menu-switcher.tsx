@@ -54,7 +54,7 @@ export function MenuSwitcher({ menus, schedule }: { menus: MenuLink[]; schedule:
               <Link
                 href={`/menus/${m.slug}`}
                 aria-current={current ? 'page' : undefined}
-                className={`relative flex h-12 items-center gap-1.5 px-2 text-[0.9375rem] whitespace-nowrap transition-colors duration-300 sm:h-14 sm:px-5 sm:text-[1.125rem] ${
+                className={`relative flex h-12 items-center gap-1.5 px-2 text-[0.9375rem] whitespace-nowrap transition-colors duration-300 focus-visible:-outline-offset-4 sm:h-14 sm:px-5 sm:text-[1.125rem] ${
                   current ? 'text-ink' : 'text-stone hover:text-ink'
                 }`}
               >

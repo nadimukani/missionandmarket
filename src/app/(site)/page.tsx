@@ -144,7 +144,7 @@ export default async function HomePage() {
             <Link
               key={m._id}
               href={`/menus/${m.slug}`}
-              className="group relative block h-[72svh] min-h-[460px] overflow-hidden bg-ink lg:h-[88svh]"
+              className="group focus-inset relative block h-[72svh] min-h-[460px] overflow-hidden bg-ink lg:h-[88svh]"
             >
               {m.image ? (
                 <SanityImage

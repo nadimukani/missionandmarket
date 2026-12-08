@@ -24,7 +24,7 @@ export function Signatures({ dishes }: { dishes: FeaturedDish[] }) {
     <div className="relative">
       <ul
         ref={track}
-        className="flex snap-x snap-mandatory scroll-px-(--gutter) gap-5 overflow-x-auto px-(--gutter) pb-4 [scrollbar-width:none] sm:gap-8 [&::-webkit-scrollbar]:hidden"
+        className="-mt-2 flex snap-x snap-mandatory scroll-px-(--gutter) gap-5 overflow-x-auto px-(--gutter) pt-2 pb-4 [scrollbar-width:none] focus-visible:-outline-offset-2 sm:gap-8 [&::-webkit-scrollbar]:hidden"
       >
         {dishes.map((d) => (
           <li key={`${d.menuSlug ?? 'menus'}-${d.name}`} className="w-[78vw] shrink-0 snap-center sm:w-[44vw] lg:w-[30vw] lg:snap-start xl:w-[26vw]">

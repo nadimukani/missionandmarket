@@ -184,7 +184,7 @@ export function HeroSlideshow({
                   type="button"
                   onClick={() => setChoice(!playing)}
                   aria-label={playing ? 'Stop slide rotation' : 'Start slide rotation'}
-                  className="grid size-11 place-items-center border-r border-[rgb(255_255_255/0.2)] hover:bg-white/10"
+                  className="grid size-11 place-items-center border-r border-[rgb(255_255_255/0.2)] hover:bg-white/10 focus-visible:-outline-offset-5"
                 >
                   {playing ? (
                     <svg viewBox="0 0 12 12" className="size-2.5" aria-hidden="true">
@@ -197,7 +197,7 @@ export function HeroSlideshow({
                   )}
                 </button>
               ) : null}
-              <button type="button" onClick={() => step(-1)} aria-label="Previous photograph" className="grid size-11 place-items-center hover:bg-white/10">
+              <button type="button" onClick={() => step(-1)} aria-label="Previous photograph" className="grid size-11 place-items-center hover:bg-white/10 focus-visible:-outline-offset-5">
                 <svg viewBox="0 0 12 12" className="size-3" aria-hidden="true">
                   <path d="M7.5 2 3.5 6l4 4" fill="none" stroke="currentColor" strokeWidth="1.2" />
                 </svg>
@@ -205,7 +205,7 @@ export function HeroSlideshow({
               <span aria-hidden="true" className="label tabular min-w-12 text-center">
                 {index + 1} / {n}
               </span>
-              <button type="button" onClick={() => step(1)} aria-label="Next photograph" className="grid size-11 place-items-center hover:bg-white/10">
+              <button type="button" onClick={() => step(1)} aria-label="Next photograph" className="grid size-11 place-items-center hover:bg-white/10 focus-visible:-outline-offset-5">
                 <svg viewBox="0 0 12 12" className="size-3" aria-hidden="true">
                   <path d="M4.5 2l4 4-4 4" fill="none" stroke="currentColor" strokeWidth="1.2" />
                 </svg>
