@@ -22,7 +22,8 @@ function srSuffix(line: string, where: string) {
 }
 
 /** While the bar shows, its height goes in --bar-h on <html>, so a focused
- *  link or a #section stops below it as well as the header (globals.css). */
+ *  link or a #section stops below it as well as the header (globals.css),
+ *  and the menu tabs stick below it (menu-switcher.tsx). */
 function measureBar(el: HTMLDivElement | null) {
   if (!el) return
   const root = document.documentElement

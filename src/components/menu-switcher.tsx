@@ -10,7 +10,8 @@ import { servingNow, type Schedule } from '@/lib/schedule'
 type MenuLink = { slug: string; title: string; services?: string[] }
 
 /**
- * The menus as one row of links, pinned under the header on every menu page.
+ * The menus as one row of links, pinned under the header (and the top bar,
+ * while it shows) on every menu page.
  * Each menu is a real page (its own URL, title and search listing); the
  * shared layout and prefetching make switching feel like changing tabs.
  * Sentence-case labels so all five fit a 360px phone — if the owner adds
@@ -42,7 +43,7 @@ export function MenuSwitcher({ menus, schedule }: { menus: MenuLink[]; schedule:
   const live = now ? servingNow(menus, schedule, now)?.slug : undefined
 
   return (
-    <nav aria-label="Menus" className="no-print sticky top-(--header-h) z-30 border-b border-ink/10 bg-paper">
+    <nav aria-label="Menus" className="no-print sticky top-[calc(var(--header-h)+var(--bar-h,0px))] z-30 border-b border-ink/10 bg-paper">
       <ul
         ref={row}
         className="mx-auto flex max-w-(--container-page) justify-center-safe overflow-x-auto px-3 [scrollbar-width:none] data-[overflow=true]:[mask-image:linear-gradient(to_right,#000_calc(100%_-_2.5rem),transparent)] sm:px-6 [&::-webkit-scrollbar]:hidden"
