@@ -140,6 +140,8 @@ WordPress site. On `master`:
   - The Studio help says the banner is for news or an offer, that about
     45 characters fits one phone row, and that closures belong in Hours &
     Closures.
+- **Home menu cards follow the Studio's Menus order** (Dec 2026): Dinner,
+  Lunch, Happy Hour today. Reorder them in Studio → Menus.
 - **`docs/LAUNCH-CHECKLIST.md`** — moving the domain over, step by step.
 
 ## Waiting on the client
