@@ -130,9 +130,16 @@ WordPress site. On `master`:
     leads the home page and /happenings and hides itself after 31 Dec,
     and a top-bar message scheduled for 13–24 Dec. The home heading reads
     "What's on at Mission + Market".
-  - **The bar shows one line:** while a scheduled message is in its
-    window, it replaces any closure notice. Until the bar can show both,
-    a closure entered for 13–24 Dec won't appear there.
+- **The top bar holds two messages** (Dec 2026). A closure notice from
+  Hours & Closures and the Announcement Banner are worked out separately
+  (`src/components/announcement-bar.tsx`). With one due, the bar is as
+  before. With both, the closure comes first and each line is itself the
+  link; screen readers hear where each goes.
+  - Closure lines the site writes keep month and day together, never
+    start a row with a dash, and never split a time range (`closureLine`).
+  - The Studio help says the banner is for news or an offer, that about
+    45 characters fits one phone row, and that closures belong in Hours &
+    Closures.
 - **`docs/LAUNCH-CHECKLIST.md`** — moving the domain over, step by step.
 
 ## Waiting on the client
