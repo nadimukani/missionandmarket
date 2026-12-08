@@ -57,7 +57,9 @@ export default async function HomePage() {
   ])
 
   const bySlug = (slug: string) => menus.find((m) => m.slug === slug)
-  const gateway = ['lunch', 'dinner', 'happy-hour'].map(bySlug).filter((m): m is NonNullable<typeof m> => Boolean(m))
+  // The three big menu cards, in the Studio's Menus order (Dinner first), so
+  // the restaurant can reorder them there.
+  const gateway = menus.filter((m) => ['dinner', 'lunch', 'happy-hour'].includes(m.slug))
   const happyHour = findService(schedule, 'Happy Hour')
   const seasonal = specials.find((s) => s.kind === 'seasonal' && s.ctaUrl)
   const weekly = specials.filter((s) => s.kind !== 'seasonal').slice(0, 4)
