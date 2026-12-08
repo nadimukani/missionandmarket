@@ -49,6 +49,11 @@ export function Arrow({ className = 'size-3' }: { className?: string }) {
   )
 }
 
+/** After the text of a link that opens a new tab: screen readers say so. */
+export function NewTabNote() {
+  return <span className="sr-only"> (opens in a new tab)</span>
+}
+
 type Tone = 'solid' | 'light' | 'outline'
 const TONE: Record<Tone, string> = {
   solid: 'btn btn-solid',
@@ -78,6 +83,7 @@ export function ButtonLink({
         {...(href.startsWith('http') ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
       >
         {children}
+        {href.startsWith('http') ? <NewTabNote /> : null}
       </a>
     )
   }
@@ -102,6 +108,7 @@ export function LineLink({
   return external(href) ? (
     <a href={href} className={cls} {...(href.startsWith('http') ? { target: '_blank', rel: 'noopener noreferrer' } : {})}>
       {children}
+      {href.startsWith('http') ? <NewTabNote /> : null}
     </a>
   ) : (
     <Link href={href} className={cls}>

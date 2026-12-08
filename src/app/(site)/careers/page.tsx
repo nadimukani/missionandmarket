@@ -3,7 +3,7 @@ import { PortableText, stegaClean } from 'next-sanity'
 
 import { BreadcrumbsJsonLd } from '@/components/breadcrumbs-json-ld'
 import { PortableBody } from '@/components/portable-body'
-import { Emphasis, Label, Ornament } from '@/components/ui'
+import { Emphasis, Label, NewTabNote, Ornament } from '@/components/ui'
 import { linkPreview } from '@/lib/metadata'
 import { getJobs, getPage } from '@/sanity/queries'
 
@@ -73,6 +73,7 @@ export default async function CareersPage() {
                         {j.applyUrl ? (
                           <a className="btn btn-solid mt-6" href={j.applyUrl} target="_blank" rel="noopener noreferrer">
                             Apply
+                            <NewTabNote />
                           </a>
                         ) : null}
                       </li>

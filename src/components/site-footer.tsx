@@ -3,6 +3,7 @@ import Link from 'next/link'
 import { HoursList } from '@/components/hours'
 import { Lockup } from '@/components/logo'
 import { ReserveButton } from '@/components/reserve'
+import { NewTabNote } from '@/components/ui'
 import { telHref } from '@/lib/site'
 import type { Schedule } from '@/lib/schedule'
 import type { SiteSettings } from '@/sanity/types'
@@ -53,6 +54,7 @@ export function SiteFooter({ settings, schedule }: { settings: SiteSettings | nu
               {settings?.mapsUrl ? (
                 <a className="link" href={settings.mapsUrl} target="_blank" rel="noopener noreferrer">
                   Directions
+                  <NewTabNote />
                 </a>
               ) : null}
               {settings?.phone ? (
@@ -95,6 +97,7 @@ export function SiteFooter({ settings, schedule }: { settings: SiteSettings | nu
                 <li key={s.url}>
                   <a className="link" href={s.url} target="_blank" rel="noopener noreferrer">
                     {s.platform}
+                    <NewTabNote />
                   </a>
                 </li>
               ))}
@@ -102,6 +105,7 @@ export function SiteFooter({ settings, schedule }: { settings: SiteSettings | nu
                 <li>
                   <a className="link" href={settings.orderUrl} target="_blank" rel="noopener noreferrer">
                     Order online
+                    <NewTabNote />
                   </a>
                 </li>
               ) : null}
@@ -109,6 +113,7 @@ export function SiteFooter({ settings, schedule }: { settings: SiteSettings | nu
                 <li>
                   <a className="link" href={settings.giftCardUrl} target="_blank" rel="noopener noreferrer">
                     Gift cards
+                    <NewTabNote />
                   </a>
                 </li>
               ) : null}
@@ -126,6 +131,7 @@ export function SiteFooter({ settings, schedule }: { settings: SiteSettings | nu
               {sisters.map((s) => (
                 <a key={s.url} className="link" href={s.url} target="_blank" rel="noopener noreferrer">
                   {s.label}
+                  <NewTabNote />
                 </a>
               ))}
             </p>

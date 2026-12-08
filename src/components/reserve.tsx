@@ -196,13 +196,15 @@ export function ReserveForm({
             type="submit"
             className={`btn h-12 w-full cursor-pointer px-1 tracking-[0.12em] ${tone === 'dark' ? 'btn-light' : 'btn-solid'}`}
             disabled={!rid || !time}
+            aria-describedby={`${id}-note`}
           >
             Find a table
           </button>
         )}
       </div>
 
-      <p className={`col-span-2 text-sm sm:col-span-4 ${label}`}>
+      {/* Also the submit button's description: screen readers hear that it opens a new tab. */}
+      <p id={`${id}-note`} className={`col-span-2 text-sm sm:col-span-4 ${label}`}>
         {large ? (
           <>
             For a larger group, send a private dining inquiry

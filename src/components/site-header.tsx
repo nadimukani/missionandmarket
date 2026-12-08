@@ -7,6 +7,7 @@ import { useEffect, useRef, useState, type ReactNode } from 'react'
 import { Lockup, Monogram } from '@/components/logo'
 import { OrderButton } from '@/components/order-button'
 import { ReserveButton } from '@/components/reserve'
+import { NewTabNote } from '@/components/ui'
 import { telHref } from '@/lib/site'
 
 const LEFT = [
@@ -217,6 +218,7 @@ export function SiteHeader({ banner, phone, addressLines = [], mapsUrl, instagra
               {mapsUrl ? (
                 <a className="link" href={mapsUrl} target="_blank" rel="noopener noreferrer">
                   Directions
+                  <NewTabNote />
                 </a>
               ) : null}
               {phone ? (
@@ -227,6 +229,7 @@ export function SiteHeader({ banner, phone, addressLines = [], mapsUrl, instagra
               {instagramUrl ? (
                 <a className="link" href={instagramUrl} target="_blank" rel="noopener noreferrer">
                   Instagram
+                  <NewTabNote />
                 </a>
               ) : null}
             </p>

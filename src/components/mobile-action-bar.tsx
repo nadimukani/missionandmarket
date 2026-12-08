@@ -4,6 +4,7 @@ import { useEffect, useState } from 'react'
 
 import { OrderButton } from '@/components/order-button'
 import { ReserveButton } from '@/components/reserve'
+import { NewTabNote } from '@/components/ui'
 import { telHref } from '@/lib/site'
 
 /**
@@ -55,6 +56,7 @@ export function MobileActionBar({ phone, mapsUrl, orderUrl }: { phone?: string; 
             className={`nav-link grid min-h-11 place-items-center ${orderUrl ? 'px-2' : 'px-4'}`}
           >
             Map
+            <NewTabNote />
           </a>
         ) : null}
       </div>

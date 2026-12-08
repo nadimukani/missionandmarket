@@ -1,6 +1,7 @@
 import type { PortableTextComponents } from 'next-sanity'
 
 import { SanityImage } from './sanity-image'
+import { NewTabNote } from './ui'
 
 /** Maps CMS rich text onto the design system so client edits can't drift
  *  outside it — there is no way to author an off-palette heading. */
@@ -33,6 +34,7 @@ export const PortableBody: PortableTextComponents = {
           {...(/^https?:/.test(value.href) ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
         >
           {children}
+          {/^https?:/.test(value.href) ? <NewTabNote /> : null}
         </a>
       ) : (
         <span>{children}</span>

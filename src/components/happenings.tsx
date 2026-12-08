@@ -1,7 +1,7 @@
 import Link from 'next/link'
 
 import { SanityImage } from '@/components/sanity-image'
-import { Label } from '@/components/ui'
+import { Label, NewTabNote } from '@/components/ui'
 import { findService, formatDate, serviceSummary, type Schedule } from '@/lib/schedule'
 import type { Special } from '@/sanity/types'
 
@@ -23,6 +23,7 @@ function CtaLink({ item, className = '' }: { item: Special; className?: string }
   return ext ? (
     <a href={item.ctaUrl} className={cls} target="_blank" rel="noopener noreferrer">
       {item.ctaLabel}
+      <NewTabNote />
     </a>
   ) : (
     <Link href={item.ctaUrl} className={cls}>
