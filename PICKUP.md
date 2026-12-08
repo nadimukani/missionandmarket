@@ -1,6 +1,6 @@
 # PICKUP — Mission + Market
 
-_Updated: 2026-12-07_
+_Updated: 2026-12-08_
 
 ## Start here
 1. Read this file, then `docs/LAUNCH-CHECKLIST.md` (the domain move) and,
@@ -142,6 +142,17 @@ WordPress site. On `master`:
     Closures.
 - **Home menu cards follow the Studio's Menus order** (Dec 2026): Dinner,
   Lunch, Happy Hour today. Reorder them in Studio → Menus.
+- **Keyboard focus shows everywhere** (Dec 2026). A 2px outline in the
+  element's own colour, 4px clear: white on the white buttons, ink on the
+  dark ones, and a white frame inside the home page's menu photos. A click
+  or tap shows none. Fields get a 2px line when selected, for everyone.
+  - The header, the top bar and the phone's bottom bar never cover what's
+    focused (`scroll-padding` in `globals.css`). The top bar's height is
+    `--bar-h`, set by `announcement-bar.tsx` while it shows; the /menus
+    tabs stick below it too.
+  - Links that open a new tab say so to screen readers (`NewTabNote` in
+    `ui.tsx`). The inquiry form's date hint and placeholders read at
+    4.5:1 or better.
 - **`docs/LAUNCH-CHECKLIST.md`** — moving the domain over, step by step.
 
 ## Waiting on the client
@@ -181,6 +192,18 @@ Where each answer goes — in the Studio unless marked **code**:
 - The domain move.
 
 ## Backlog
+- **Inquiry calendar on phones** (seen 8 Dec 2026, before and after the
+  focus work): the date picker opens as one tall column of days, mostly
+  above the screen. Likely cause: the form's
+  `.ts-form #tripleseat_embed_form table td { display: block }` also
+  reaches the calendar's table.
+- **Keyboard leftovers** (low, Dec 2026): on /menus pages, tabbing
+  backwards can stop "Reserve a Table" partly behind the menu tabs
+  (`scroll-padding-top` counts the header and the bar, not the tab row);
+  the skip link's outline is faint on the light header (its dark box
+  shows); a signature dish in the home strip doesn't scroll into view
+  when tabbed to; on a 360px phone the inquiry message box's lower part
+  stays under the bottom bar while typing.
 - **Careers email:** the Apply link's help text says "Leave blank to use the
   careers email", but there is no careers email field, and a posting
   without a link shows no Apply button. Fix when the client says how to
