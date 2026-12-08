@@ -330,15 +330,30 @@ export function formatDate(iso: string, opts: Intl.DateTimeFormatOptions = { wee
   return new Intl.DateTimeFormat('en-US', { timeZone: 'UTC', ...opts }).format(new Date(Date.UTC(y, m - 1, d)))
 }
 
-/** Human line for a closure: "Closed Thursday, November 26 — Thanksgiving". */
+/** No-break space: the words on either side stay on one row. */
+const NBSP = '\u00A0'
+/** Word joiner: no break here either. Browsers allow a break after an en dash
+ *  even when a no-break space follows it. */
+const WJ = '\u2060'
+
+/**
+ * Human line for a closure: "Closed Thursday, November 26 — Thanksgiving".
+ * Custom "Banner wording" comes back exactly as typed. A written line breaks
+ * cleanly in a narrow bar: month and day stay together, no row starts with a
+ * dash, and a time range never splits ("5pm – 9pm").
+ */
 export function closureLine(c: Closure): string {
   if (c.message) return c.message
+  const date = (iso: string) => formatDate(iso).replace(/ (\d{1,2})$/, `${NBSP}$1`)
   const when =
     c.endDate && c.endDate !== c.date
-      ? `${formatDate(c.date)} – ${formatDate(c.endDate)}`
-      : formatDate(c.date)
-  const what = c.kind === 'special' ? `Special hours ${when}: ${formatRange(c.opens, c.closes)}` : `Closed ${when}`
-  return c.label ? `${what} — ${c.label}` : what
+      ? `${date(c.date)}${NBSP}– ${date(c.endDate)}`
+      : date(c.date)
+  const what =
+    c.kind === 'special'
+      ? `Special hours ${when}: ${formatRange(c.opens, c.closes).replace(' – ', `${NBSP}–${WJ}${NBSP}`)}`
+      : `Closed ${when}`
+  return c.label ? `${what}${NBSP}— ${c.label}` : what
 }
 
 /** Closures from today on, soonest first. */
