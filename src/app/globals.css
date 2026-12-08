@@ -384,6 +384,9 @@
  * Tripleseat's embed injects its own table-based form (with reCAPTCHA) and a
  * stylesheet keyed on #tripleseat_embed_form. We keep their markup so leads
  * land in the restaurant's Tripleseat account, and restyle it here.
+ * The date picker's calendar (.ui-datepicker) opens inside the date row, so
+ * the row, field and button rules below leave it out: it keeps Tripleseat's
+ * own month grid.
  */
 .ts-form #tripleseat_embed_form {
   font-family: var(--font-sans);
@@ -395,7 +398,7 @@
   border-collapse: collapse;
 }
 
-.ts-form #tripleseat_embed_form table td {
+.ts-form #tripleseat_embed_form table td:not(.ui-datepicker td) {
   display: block;
   padding: 0 0 1.4rem;
 }
@@ -416,7 +419,7 @@
 .ts-form #tripleseat_embed_form input[type='email'],
 .ts-form #tripleseat_embed_form input[type='tel'],
 .ts-form #tripleseat_embed_form input:not([type]),
-.ts-form #tripleseat_embed_form select,
+.ts-form #tripleseat_embed_form select:not(.ui-datepicker select),
 .ts-form #tripleseat_embed_form textarea {
   width: 100% !important;
   min-height: 3.25rem;
@@ -432,7 +435,7 @@
   appearance: none;
 }
 
-.ts-form #tripleseat_embed_form select {
+.ts-form #tripleseat_embed_form select:not(.ui-datepicker select) {
   background-image: linear-gradient(45deg, transparent 50%, var(--color-ink) 50%),
     linear-gradient(135deg, var(--color-ink) 50%, transparent 50%);
   background-position:
@@ -452,7 +455,7 @@
 /* Focus, by mouse or keyboard: the field's own line doubles to 2px ink (the
  * shadow adds the second pixel, so nothing moves), and no ring around it. */
 .ts-form #tripleseat_embed_form input:focus,
-.ts-form #tripleseat_embed_form select:focus,
+.ts-form #tripleseat_embed_form select:not(.ui-datepicker select):focus,
 .ts-form #tripleseat_embed_form textarea:focus {
   outline: none;
   border-color: var(--color-ink);
@@ -482,7 +485,7 @@
 }
 
 .ts-form #tripleseat_embed_form input[type='submit'],
-.ts-form #tripleseat_embed_form button,
+.ts-form #tripleseat_embed_form button:not(.ui-datepicker button),
 .ts-form #tripleseat_embed_form .button {
   float: none;
   display: inline-flex;
@@ -503,7 +506,7 @@
 }
 
 .ts-form #tripleseat_embed_form input[type='submit']:hover,
-.ts-form #tripleseat_embed_form button:hover {
+.ts-form #tripleseat_embed_form button:not(.ui-datepicker button):hover {
   background: var(--color-ink);
 }
 
