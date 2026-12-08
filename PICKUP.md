@@ -124,6 +124,15 @@ WordPress site. On `master`:
     exists.
   - The Private Dining Room has its own photo since 7 Dec. Semi-Private has
     none yet.
+- **Gift cards** (Dec 2026). The phone menu has a "Gift Cards" link under
+  Order Online, from Site Settings' gift card link.
+  - The holiday offer is content, not code: a Happenings listing that
+    leads the home page and /happenings and hides itself after 31 Dec,
+    and a top-bar message scheduled for 13–24 Dec. The home heading reads
+    "What's on at Mission + Market".
+  - **The bar shows one line:** while a scheduled message is in its
+    window, it replaces any closure notice. Until the bar can show both,
+    a closure entered for 13–24 Dec won't appear there.
 - **`docs/LAUNCH-CHECKLIST.md`** — moving the domain over, step by step.
 
 ## Waiting on the client
