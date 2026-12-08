@@ -153,6 +153,11 @@ WordPress site. On `master`:
   - Links that open a new tab say so to screen readers (`NewTabNote` in
     `ui.tsx`). The inquiry form's date hint and placeholders read at
     4.5:1 or better.
+- **The inquiry form's calendar is a month grid again** (Dec 2026).
+  Tripleseat opens its date picker inside the form's date row, so the
+  form's row, field and button rules in `globals.css` leave
+  `.ui-datepicker` out. It keeps Tripleseat's own look; restyling it to
+  match the site would be a separate change.
 - **`docs/LAUNCH-CHECKLIST.md`** — moving the domain over, step by step.
 
 ## Waiting on the client
@@ -192,11 +197,6 @@ Where each answer goes — in the Studio unless marked **code**:
 - The domain move.
 
 ## Backlog
-- **Inquiry calendar on phones** (seen 8 Dec 2026, before and after the
-  focus work): the date picker opens as one tall column of days, mostly
-  above the screen. Likely cause: the form's
-  `.ts-form #tripleseat_embed_form table td { display: block }` also
-  reaches the calendar's table.
 - **Keyboard leftovers** (low, Dec 2026): on /menus pages, tabbing
   backwards can stop "Reserve a Table" partly behind the menu tabs
   (`scroll-padding-top` counts the header and the bar, not the tab row);
