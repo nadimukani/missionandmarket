@@ -84,12 +84,24 @@
 @layer base {
   /* A focused link or a #section stops clear of the header, the closure or
    * announcement bar above it (--bar-h, set by announcement-bar.tsx while it
-   * shows) and, on phones, the action bar along the bottom. */
+   * shows), the menu tabs on a menu page (--tabs-h) and, on phones, the action
+   * bar along the bottom. */
   html {
     -webkit-text-size-adjust: 100%;
     text-rendering: optimizeLegibility;
-    scroll-padding-top: calc(var(--header-h) + var(--bar-h, 0px) + 1.5rem);
+    scroll-padding-top: calc(var(--header-h) + var(--bar-h, 0px) + var(--tabs-h, 0px) + 1.5rem);
     scroll-padding-bottom: calc(5.5rem + env(safe-area-inset-bottom));
+  }
+
+  /* The menu tabs' height (menu-switcher.tsx: h-12, sm:h-14, and a 1px line). */
+  html:has(nav[aria-label='Menus']) {
+    --tabs-h: calc(3rem + 1px);
+  }
+
+  @media (min-width: 40rem) {
+    html:has(nav[aria-label='Menus']) {
+      --tabs-h: calc(3.5rem + 1px);
+    }
   }
 
   @media (min-width: 64rem) {

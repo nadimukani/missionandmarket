@@ -11,7 +11,8 @@ type MenuLink = { slug: string; title: string; services?: string[] }
 
 /**
  * The menus as one row of links, pinned under the header (and the top bar,
- * while it shows) on every menu page.
+ * while it shows) on every menu page. Its height is mirrored as --tabs-h in
+ * globals.css, so a focused link or a #section stops below it.
  * Each menu is a real page (its own URL, title and search listing); the
  * shared layout and prefetching make switching feel like changing tabs.
  * Sentence-case labels so all five fit a 360px phone — if the owner adds

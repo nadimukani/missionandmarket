@@ -93,7 +93,7 @@ function Item({ item }: { item: MenuItem }) {
 function Feature({ section }: { section: MenuSection }) {
   const id = sectionId(section.title)
   return (
-    <section id={id} aria-labelledby={`${id}-h`} className="mx-auto w-full max-w-2xl scroll-mt-14 border border-bronze/40 p-2">
+    <section id={id} aria-labelledby={`${id}-h`} className="mx-auto w-full max-w-2xl border border-bronze/40 p-2">
       <div className="border border-bronze/20 px-6 py-12 text-center sm:px-14">
         <h2 id={`${id}-h`} className="label text-bronze">
           {section.title}
@@ -139,7 +139,7 @@ export function MenuView({ menu, columns = 2 }: { menu: Menu; columns?: 1 | 2 })
             key={s.title}
             id={sectionId(s.title)}
             aria-labelledby={`${sectionId(s.title)}-h`}
-            className="mx-auto w-full max-w-5xl scroll-mt-14"
+            className="mx-auto w-full max-w-5xl"
           >
             <div className="flex items-center justify-center gap-4 sm:gap-10">
               <span className="h-px w-8 shrink-0 bg-ink/15 sm:w-auto sm:flex-1" aria-hidden="true" />
