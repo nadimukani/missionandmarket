@@ -108,7 +108,9 @@ export function ReserveForm({
     window.open(url, '_blank', 'noopener,noreferrer')
   }
 
-  const select = `h-12 w-full appearance-none border-0 border-b px-0 pr-8 font-display text-[1.25rem] font-light focus:outline-none focus-visible:border-current ${field}`
+  // Focus, by mouse or keyboard: the line doubles to 2px in the text colour
+  // (the shadow adds the second pixel, so nothing moves), with no ring.
+  const select = `h-12 w-full appearance-none border-0 border-b px-0 pr-8 font-display text-[1.25rem] font-light focus:border-current focus:shadow-[inset_0_-1px_0_currentColor] focus:outline-none ${field}`
   const chevron = (
     <svg
       viewBox="0 0 10 6"

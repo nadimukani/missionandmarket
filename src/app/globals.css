@@ -128,6 +128,12 @@
     outline-offset: 4px;
   }
 
+  /* Tailwind's default (the text colour at 50%) is 3.3:1 on paper; stone is
+   * 5.4:1, and stays lighter than the text typed in. */
+  ::placeholder {
+    color: var(--color-stone);
+  }
+
   h1,
   h2,
   h3 {
@@ -443,11 +449,23 @@
   padding: 0.85rem;
 }
 
+/* Focus, by mouse or keyboard: the field's own line doubles to 2px ink (the
+ * shadow adds the second pixel, so nothing moves), and no ring around it. */
 .ts-form #tripleseat_embed_form input:focus,
 .ts-form #tripleseat_embed_form select:focus,
 .ts-form #tripleseat_embed_form textarea:focus {
   outline: none;
-  border-color: var(--color-teal);
+  border-color: var(--color-ink);
+  box-shadow: inset 0 -1px 0 var(--color-ink);
+}
+
+.ts-form #tripleseat_embed_form textarea:focus {
+  box-shadow: inset 0 0 0 1px var(--color-ink);
+}
+
+/* "Enter date in MM/DD/YYYY format…": Tripleseat's grey is 4.4:1 on paper. */
+.ts-form #tripleseat_embed_form .ts-format-hint {
+  color: var(--color-ink-soft);
 }
 
 .ts-form #tripleseat_embed_form input.error,
