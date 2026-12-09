@@ -18,6 +18,12 @@ import { telHref } from '@/lib/site'
  * and jQuery UI (~250 KB), which nobody should pay for unless they are about
  * to fill the form in.
  */
+/** Google's line, in place of its badge (see `tidy` below). */
+const RECAPTCHA_NOTE =
+  'This site is protected by reCAPTCHA and the Google ' +
+  '<a class="link" href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">Privacy Policy<span class="sr-only"> (opens in a new tab)</span></a> and ' +
+  '<a class="link" href="https://policies.google.com/terms" target="_blank" rel="noopener noreferrer">Terms of Service<span class="sr-only"> (opens in a new tab)</span></a> apply.'
+
 export function TripleseatForm({
   leadFormId,
   publicKey,
@@ -35,6 +41,7 @@ export function TripleseatForm({
     if (!el || !leadFormId || !publicKey) return
 
     let cancelled = false
+    let watch: MutationObserver | undefined
     const load = () => {
       if (cancelled || el.dataset.loaded) return
       el.dataset.loaded = '1'
@@ -58,6 +65,26 @@ export function TripleseatForm({
           r.dataset.recaptcha = '1'
           document.head.appendChild(r)
         }
+        // Google's badge would float in the corner of the whole page (on
+        // phones, poking out above the bottom bar). It is hidden instead
+        // (globals.css), as Google's reCAPTCHA FAQ allows while its line shows
+        // in the form: the line goes under Submit, after Tripleseat's spinner
+        // and before its credit. The hidden badge also leaves the Tab order,
+        // or one Tab would land on nothing. Kept so if Tripleseat redraws the
+        // submit cell.
+        const tidy = () => {
+          const after = el.querySelector('#submit_spinner') ?? el.querySelector('#lead_submit')
+          if (after && !el.querySelector('.ts-recaptcha')) {
+            const note = document.createElement('p')
+            note.className = 'ts-recaptcha text-xs text-ink-soft'
+            note.innerHTML = RECAPTCHA_NOTE // a constant: no visitor data
+            after.after(note)
+          }
+          el.querySelectorAll('.grecaptcha-badge iframe:not([tabindex="-1"])').forEach((f) => f.setAttribute('tabindex', '-1'))
+        }
+        tidy()
+        watch = new MutationObserver(tidy)
+        watch.observe(el, { childList: true, subtree: true })
         setState('ready')
       }
       s.onerror = () => !cancelled && setState('failed')
@@ -80,6 +107,7 @@ export function TripleseatForm({
     return () => {
       cancelled = true
       io.disconnect()
+      watch?.disconnect()
     }
   }, [leadFormId, publicKey])
 
