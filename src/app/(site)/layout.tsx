@@ -31,7 +31,7 @@ export default async function SiteLayout({ children }: { children: React.ReactNo
     <div className="flex min-h-dvh flex-col bg-paper text-ink">
       <a
         href="#main"
-        className="sr-only z-[70] bg-ink px-4 py-2 text-cream focus:not-sr-only focus:fixed focus:top-3 focus:left-3"
+        className="sr-only z-[70] bg-ink text-cream focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:px-4 focus:py-2 focus-visible:-outline-offset-4"
       >
         Skip to content
       </a>
