@@ -193,7 +193,7 @@ export default async function MenuPage({ params }: Props) {
           <p className="text-center">{download}</p>
         )}
 
-        <MenuNotices notices={[settings?.allergenNotice, rawNotice]} className="mt-20" />
+        <MenuNotices allergen={settings?.allergenNotice} raw={rawNotice} className="mt-20" />
 
         <div className="mt-20 text-center">
           <Ornament className="h-10 text-bronze" />
