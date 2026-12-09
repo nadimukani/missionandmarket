@@ -9,7 +9,7 @@ import { ReserveButton } from '@/components/reserve'
 import { ButtonLink, Label } from '@/components/ui'
 import { linkPreview } from '@/lib/metadata'
 import { formatAddress, telHref } from '@/lib/site'
-import { keepPlus } from '@/lib/text'
+import { keepDash } from '@/lib/text'
 import { getGallery, getPage, getSchedule, getSettings } from '@/sanity/queries'
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -110,7 +110,7 @@ export default async function VisitPage() {
             <ul className="mt-10 grid gap-10">
               {directions.map((d, i) => (
                 <li key={`${d.from}-${i}`} className="border-t border-ink/10 pt-8 text-center">
-                  <p className="font-display text-subtitle">{keepPlus(d.from)}</p>
+                  <p className="font-display text-subtitle">{keepDash(d.from)}</p>
                   <p className="mx-auto mt-3 max-w-xl text-[1.125rem] text-ink-soft">{d.route}</p>
                 </li>
               ))}

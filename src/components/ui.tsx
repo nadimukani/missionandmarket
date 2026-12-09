@@ -1,11 +1,11 @@
 import Link from 'next/link'
 import { Fragment, type ReactNode } from 'react'
 
-import { COMPOUND, NBSP, keepPlus } from '@/lib/text'
+import { COMPOUND, NBSP, keepDash } from '@/lib/text'
 
-/** From 375px a display heading has room for "West Coast–inspired" on one
- *  line; below that the dash may end a line, but "West Coast" still holds. */
-const HOLD = 'min-[375px]:whitespace-nowrap'
+/** Holds "West Coast–inspired" on one line. At the display size it fits the
+ *  column at every phone width (globals.css shrinks it a little under 375px). */
+const HOLD = 'whitespace-nowrap'
 
 /**
  * Renders `*word*` as italic. CMS headlines carry their emphasis this way, so
@@ -18,7 +18,7 @@ const HOLD = 'min-[375px]:whitespace-nowrap'
  */
 export function Emphasis({ text }: { text?: string | null }) {
   if (!text) return null
-  const parts = keepPlus(text).split(/\*([^*]+)\*/g)
+  const parts = keepDash(text).split(/\*([^*]+)\*/g)
   const out: ReactNode[] = []
   for (let i = 0; i < parts.length; i++) {
     const part = parts[i]

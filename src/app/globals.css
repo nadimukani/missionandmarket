@@ -82,6 +82,15 @@
   }
 }
 
+/* Phones under 375px: display headings shrink with the screen, so a phrase
+ * kept on one line ("West Coast–inspired", 9.2em wide; ui.tsx) fits the column
+ * down to 280px. From 375px up, the size above applies. */
+@media (width < 375px) {
+  :root {
+    --text-display: min(2.125rem, 9.2vw);
+  }
+}
+
 @layer base {
   /* A focused link or a #section stops clear of the header, the closure or
    * announcement bar above it (--bar-h, set by announcement-bar.tsx while it

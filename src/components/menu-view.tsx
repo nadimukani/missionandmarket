@@ -1,3 +1,5 @@
+import { Fragment, type ReactNode } from 'react'
+
 import { keepDash } from '@/lib/text'
 import type { Menu, MenuItem, MenuSection } from '@/sanity/types'
 
@@ -21,20 +23,42 @@ const isRaw = (item: MenuItem) => Boolean(item.tags?.includes('raw'))
 
 export const hasRawDish = (menu: Menu) => Boolean(menu.sections?.some((s) => s.items?.some(isRaw)))
 
-/** A name in the display face: as keepDash, and a hyphenated word ("Bone-In")
- *  never splits across two lines. */
-function Title({ text }: { text: string }) {
-  return keepDash(text)
-    .split(/([^ \u00a0]+-[^ \u00a0]+)/)
-    .map((part, i) =>
-      i % 2 ? (
-        <span key={i} className="whitespace-nowrap">
-          {part}
-        </span>
-      ) : (
-        part
-      ),
+/** Words as keepDash sets them, with a hyphenated word ("Bone-In") never split
+ *  across two lines. */
+const words = (text: string) =>
+  text.split(/([^ \u00a0]+-[^ \u00a0]+)/).map((part, i) =>
+    i % 2 ? (
+      <span key={i} className="whitespace-nowrap">
+        {part}
+      </span>
+    ) : (
+      part
+    ),
+  )
+
+/** A name in the display face. A name made of parts joined by "+" breaks only
+ *  between its parts, the "+" leading the next ("Warm Artichoke / + Black
+ *  Truffle Fondue", never "+ Black / Truffle"), unless a part is too long for
+ *  a line of its own. `after` (the asterisk, the price) stays with the last
+ *  part. */
+function Title({ text, after }: { text: string; after?: ReactNode }) {
+  const parts = keepDash(text).split(/ (?=\+\u00a0)/)
+  if (parts.length === 1)
+    return (
+      <>
+        {words(parts[0])}
+        {after}
+      </>
     )
+  return parts.map((part, i) => (
+    <Fragment key={i}>
+      {i ? ' ' : null}
+      <span className="inline-block">
+        {words(part)}
+        {i === parts.length - 1 ? after : null}
+      </span>
+    </Fragment>
+  ))
 }
 
 export const sectionId = (title: string) =>
@@ -64,13 +88,19 @@ function Item({ item }: { item: MenuItem }) {
   return (
     <li className="text-center">
       <h3 className={`font-display text-[1.25rem] leading-snug text-balance sm:text-[1.375rem] ${item.soldOut ? 'text-stone' : ''}`}>
-        <Title text={item.name} />
-        <Asterisk item={item} />
-        {item.price ? (
-          <span className="ml-2.5 font-sans text-[1.125rem] font-normal whitespace-nowrap text-bronze tabular">
-            {item.price}
-          </span>
-        ) : null}
+        <Title
+          text={item.name}
+          after={
+            <>
+              <Asterisk item={item} />
+              {item.price ? (
+                <span className="ml-2.5 font-sans text-[1.125rem] font-normal whitespace-nowrap text-bronze tabular">
+                  {item.price}
+                </span>
+              ) : null}
+            </>
+          }
+        />
       </h3>
       {item.description ? (
         <p className="mx-auto mt-1.5 max-w-[46ch] text-[1.125rem] leading-relaxed text-pretty text-ink-soft">
@@ -102,8 +132,7 @@ function Feature({ section }: { section: MenuSection }) {
           {(section.items ?? []).map((item, i) => (
             <li key={i}>
               <h3 className={`font-display text-title font-light text-balance ${item.soldOut ? 'text-stone' : ''}`}>
-                <Title text={item.name} />
-                <Asterisk item={item} />
+                <Title text={item.name} after={<Asterisk item={item} />} />
               </h3>
               {item.description ? (
                 <p className="mx-auto mt-3 max-w-md text-[1.125rem] leading-relaxed text-ink-soft">
