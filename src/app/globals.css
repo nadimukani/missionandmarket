@@ -104,6 +104,15 @@
     }
   }
 
+  /* While stuck, the tabs sit inside that cleared strip themselves, so the
+   * browser would scroll the page to "reveal" a focused tab. Each tab's scroll
+   * box is moved down by the tabs' height plus the gap, so a stuck tab counts
+   * as already in view. */
+  nav[aria-label='Menus'] a {
+    scroll-margin-top: calc(-1 * (var(--tabs-h) + 1.5rem));
+    scroll-margin-bottom: calc(var(--tabs-h) + 1.5rem);
+  }
+
   @media (min-width: 64rem) {
     html {
       scroll-padding-bottom: 1.5rem;
