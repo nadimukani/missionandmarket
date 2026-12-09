@@ -23,7 +23,7 @@ export function MobileActionBar({ phone, mapsUrl, orderUrl }: { phone?: string; 
 
   return (
     <div
-      className={`no-print fixed inset-x-0 bottom-0 z-40 border-t border-ink/10 bg-paper/95 pb-[env(safe-area-inset-bottom)] backdrop-blur-md transition-transform duration-500 lg:hidden ${
+      className={`no-print fixed inset-x-0 bottom-0 z-40 border-t border-ink/10 bg-paper pb-[env(safe-area-inset-bottom)] transition-transform duration-500 lg:hidden ${
         shown ? 'translate-y-0' : 'translate-y-full'
       }`}
       aria-hidden={!shown}
