@@ -96,7 +96,7 @@ export function SiteHeader({ banner, phone, addressLines = [], mapsUrl, instagra
         className={`${overlay ? 'fixed' : 'sticky'} inset-x-0 top-0 z-50 transition-[background-color,color,border-color] duration-500 ${
           clear
             ? 'border-b border-transparent bg-transparent text-white'
-            : 'border-b border-ink/10 bg-paper/95 text-ink backdrop-blur-md supports-[backdrop-filter]:bg-paper/85'
+            : 'border-b border-ink/10 bg-paper text-ink'
         }`}
       >
         {banner}
