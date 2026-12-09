@@ -179,6 +179,24 @@ WordPress site. On `master`:
     - A menu name breaks only between its parts: after a dash first, then
       before a "+" (`Title` in `menu-view.tsx`).
     - About's Recognition line has side margins.
+- **Small fixes** (Dec 2026):
+  - **The inquiry forms:** Google's reCAPTCHA badge is hidden.
+    - Its line sits under Submit instead, as Google's FAQ allows: "This
+      site is protected by reCAPTCHA and the Google Privacy Policy and
+      Terms of Service apply." (`tripleseat-form.tsx`, `globals.css`).
+    - The line is put back if Tripleseat redraws its submit cell.
+    - The hidden badge is out of the Tab order.
+  - **The menu notices:** the allergen line reads as ordinary text (16px).
+    The raw-or-undercooked warning stays in capitals, which Georgia
+    requires (Ga. Comp. R. & Regs. R. 511-6-1-.04(7)(e)1; the rule sets
+    no form for the allergen notice).
+  - **The skip link:** it has padding when focused, and its ring sits
+    inside the box.
+  - **Home page signature dishes:** a dish reached by keyboard slides into
+    view.
+  - **Careers:** no empty section when there's nothing to list.
+  - **Smaller finishes:** the cards' focus frame has darker edges, and the
+    phone's bottom bar is solid paper.
 - **`docs/LAUNCH-CHECKLIST.md`** — moving the domain over, step by step.
 
 ## Waiting on the client
@@ -218,11 +236,12 @@ Where each answer goes — in the Studio unless marked **code**:
 - The domain move.
 
 ## Backlog
-- **Keyboard leftovers** (low, Dec 2026): the skip link's outline is faint
-  on the light header (its dark box shows); a signature dish in the home
-  strip doesn't scroll into view when tabbed to; on a 360px phone the
-  inquiry message box's lower part stays under the bottom bar while
-  typing.
+- **Keyboard leftovers** (low, Dec 2026):
+  - On a 360px phone, the lower part of the inquiry message box stays
+    under the bottom bar while typing.
+  - The focus ring on a link inside a sentence (2px, 4px out) touches the
+    words beside it: the reCAPTCHA line's links, and Visit's "Send an
+    inquiry".
 - **Menu-page leftovers** (low, Dec 2026; all three were on the live site
   before the keyboard fixes):
   - A /menus section address opened directly (a shared link, a new tab)
@@ -239,20 +258,16 @@ Where each answer goes — in the Studio unless marked **code**:
   - On a 360px phone, a top bar of four rows (only a long custom closure
     message makes one) lets the header's shade dim the top of the logo on
     the opening.
-  - The keyboard focus frame on the home menu cards is a little faint over
-    Lunch's white plate at some widths (it was before; slightly more at
-    430, 768 and 1728px since the cards' new shade). Darker frame edges
-    (35% → 50% black) fix it; the frame is used site-wide.
   - Tabbing back into the header on inner pages scrolls the page up in
     jumps.
-  - The phone's bottom action bar is still see-through (frosted).
   - Menu descriptions don't get the "+" rule: two end a line with "+".
     At 280px one dish name now ends a line with "&" ("Creamy Orzo /
     + Parmesan & / Crispy Ham").
 - **Careers email:** the Apply link's help text says "Leave blank to use the
   careers email", but there is no careers email field, and a posting
   without a link shows no Apply button. Fix when the client says how to
-  apply.
+  apply. Today /careers lists six roles with no way to apply (no openings,
+  no "How to apply" text).
 - **After the DNS switch:** run `local/url-audit/check-legacy.py` against
   the domain (`local/README.md`).
 - **Dependency majors:** `redesign/fall-2026-site` (`c0ac01b`, local) has a
