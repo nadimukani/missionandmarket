@@ -154,13 +154,22 @@ export default async function HomePage() {
                   className="absolute inset-0 size-full object-cover transition-transform duration-[1600ms] ease-(--ease-lux) group-hover:scale-[1.045]"
                 />
               ) : null}
-              <div aria-hidden="true" className="absolute inset-0 bg-linear-to-t from-ink/85 via-ink/25 to-ink/5" />
+              {/* Shade only behind the words, as behind the logo on the opening:
+                  neutral black (ink would brown the food), so the rest of each
+                  photograph keeps its light. A band the card's width on phones,
+                  where the words cover most of it; a soft box on tablets and
+                  laptops. A sibling of the photograph, so it holds still while
+                  the photograph zooms. */}
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute -bottom-10 left-1/2 h-[300px] w-full -translate-x-1/2 bg-linear-to-b from-black/50 via-black/63 via-20% to-black/63 blur-[20px] sm:-bottom-15 sm:h-[360px] sm:w-[560px] sm:from-black/45 sm:via-black/62 sm:via-15% sm:to-black/62 sm:blur-[36px] lg:h-[380px] lg:w-[480px] lg:blur-[32px]"
+              />
               <div className="absolute inset-x-0 bottom-0 px-8 pb-14 text-center text-cream">
-                <p className="label text-cream/75">
+                <p className="label text-shadow-photo">
                   <HoursText text={servedShort(m, schedule)} />
                 </p>
                 <h3 className="mt-5 font-display text-display font-light">{m.title}</h3>
-                <span className="label link-line mt-7">View Menu</span>
+                <span className="label link-line mt-7 text-shadow-photo">View Menu</span>
               </div>
             </Link>
           ))}

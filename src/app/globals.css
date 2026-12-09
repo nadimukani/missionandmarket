@@ -60,7 +60,8 @@
   --text-label: 0.8125rem;
   --text-label--line-height: 1.4;
   /* Small type on photographs: a faint shadow keeps its edges crisp on busy
-   * backgrounds (the opening, and the header while it floats over it). */
+   * backgrounds (the opening, the header while it floats over it, and the
+   * home page's menu cards). */
   --text-shadow-photo: 0 1px 2px rgb(0 0 0 / 0.4), 0 0 12px rgb(0 0 0 / 0.3);
 
   --container-page: 90rem;
