@@ -41,55 +41,58 @@ export default async function CareersPage() {
         </p>
       </section>
 
-      <section className="page pb-(--section)">
-        <div className={`mx-auto grid gap-16 ${sideBySide ? 'max-w-5xl lg:grid-cols-2' : 'max-w-xl'}`}>
-          {roles.length ? (
-            <div className={sideBySide ? 'text-center lg:text-left' : 'text-center'}>
-              <Label className="text-bronze">We hire for</Label>
-              <ul className="mt-6 border-t border-ink/10">
-                {roles.map((r, i) => (
-                  <li key={`${r}-${i}`} className="border-b border-ink/10 py-5 font-display text-subtitle">
-                    {r}
-                  </li>
-                ))}
-              </ul>
-            </div>
-          ) : null}
-          {apply ? (
-            <div>
-              {jobs.length ? (
-                <>
-                  <Label className="text-bronze">Open now</Label>
-                  <ul className="mt-6 grid gap-10">
-                    {jobs.map((j) => (
-                      <li key={j._id} className="border-t border-ink/10 pt-6">
-                        <p className="font-display text-title font-light">{j.title}</p>
-                        <p className="label mt-2 text-stone">{[j.department, j.employmentType].filter(Boolean).join(' · ')}</p>
-                        {j.description ? (
-                          <div className="mt-4 grid gap-4 text-ink-soft">
-                            <PortableText value={j.description} components={PortableBody} />
-                          </div>
-                        ) : null}
-                        {j.applyUrl ? (
-                          <a className="btn btn-solid mt-6" href={j.applyUrl} target="_blank" rel="noopener noreferrer">
-                            Apply
-                            <NewTabNote />
-                          </a>
-                        ) : null}
-                      </li>
-                    ))}
-                  </ul>
-                </>
-              ) : (
-                <div className="bg-cream px-8 py-14 text-center">
-                  <Label className="text-bronze">How to apply</Label>
-                  <p className="mt-5 whitespace-pre-line text-lead text-ink-soft">{page?.howToApply}</p>
-                </div>
-              )}
-            </div>
-          ) : null}
-        </div>
-      </section>
+      {/* With no roles and nowhere to apply, the section would be empty space. */}
+      {roles.length > 0 || apply ? (
+        <section className="page pb-(--section)">
+          <div className={`mx-auto grid gap-16 ${sideBySide ? 'max-w-5xl lg:grid-cols-2' : 'max-w-xl'}`}>
+            {roles.length ? (
+              <div className={sideBySide ? 'text-center lg:text-left' : 'text-center'}>
+                <Label className="text-bronze">We hire for</Label>
+                <ul className="mt-6 border-t border-ink/10">
+                  {roles.map((r, i) => (
+                    <li key={`${r}-${i}`} className="border-b border-ink/10 py-5 font-display text-subtitle">
+                      {r}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ) : null}
+            {apply ? (
+              <div>
+                {jobs.length ? (
+                  <>
+                    <Label className="text-bronze">Open now</Label>
+                    <ul className="mt-6 grid gap-10">
+                      {jobs.map((j) => (
+                        <li key={j._id} className="border-t border-ink/10 pt-6">
+                          <p className="font-display text-title font-light">{j.title}</p>
+                          <p className="label mt-2 text-stone">{[j.department, j.employmentType].filter(Boolean).join(' · ')}</p>
+                          {j.description ? (
+                            <div className="mt-4 grid gap-4 text-ink-soft">
+                              <PortableText value={j.description} components={PortableBody} />
+                            </div>
+                          ) : null}
+                          {j.applyUrl ? (
+                            <a className="btn btn-solid mt-6" href={j.applyUrl} target="_blank" rel="noopener noreferrer">
+                              Apply
+                              <NewTabNote />
+                            </a>
+                          ) : null}
+                        </li>
+                      ))}
+                    </ul>
+                  </>
+                ) : (
+                  <div className="bg-cream px-8 py-14 text-center">
+                    <Label className="text-bronze">How to apply</Label>
+                    <p className="mt-5 whitespace-pre-line text-lead text-ink-soft">{page?.howToApply}</p>
+                  </div>
+                )}
+              </div>
+            ) : null}
+          </div>
+        </section>
+      ) : null}
       <BreadcrumbsJsonLd trail={[{ name: 'Careers', path: '/careers' }]} />
     </>
   )
