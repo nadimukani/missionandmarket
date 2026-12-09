@@ -36,29 +36,51 @@ const words = (text: string) =>
     ),
   )
 
-/** A name in the display face. A name made of parts joined by "+" breaks only
- *  between its parts, the "+" leading the next ("Warm Artichoke / + Black
- *  Truffle Fondue", never "+ Black / Truffle"), unless a part is too long for
- *  a line of its own. `after` (the asterisk, the price) stays with the last
- *  part. */
-function Title({ text, after }: { text: string; after?: ReactNode }) {
-  const parts = keepDash(text).split(/ (?=\+\u00a0)/)
-  if (parts.length === 1)
-    return (
-      <>
-        {words(parts[0])}
-        {after}
-      </>
-    )
-  return parts.map((part, i) => (
+/** Parts that break only between one another, each kept whole unless it is
+ *  too long for a line of its own; `after` goes into the last. */
+const Parts = ({ parts, after }: { parts: ReactNode[]; after?: ReactNode }) =>
+  parts.map((part, i) => (
     <Fragment key={i}>
       {i ? ' ' : null}
       <span className="inline-block">
-        {words(part)}
+        {part}
         {i === parts.length - 1 ? after : null}
       </span>
     </Fragment>
   ))
+
+/** A name in the display face, broken where its own parts meet: after a
+ *  spaced dash first ("Beer \u2014 / Bottles + Cans"), then before a "+", which
+ *  leads the next part ("Warm Artichoke / + Black Truffle Fondue", never
+ *  "+ Black / Truffle"). `after` (the asterisk, the price) stays with the last
+ *  part. */
+function Title({ text, after }: { text: string; after?: ReactNode }) {
+  const groups = keepDash(text)
+    .split(/(?<=[\u2014\u2013]) /)
+    .map((group) => group.split(/ (?=\+\u00a0)/))
+  if (groups.length === 1 && groups[0].length === 1)
+    return (
+      <>
+        {words(groups[0][0])}
+        {after}
+      </>
+    )
+  if (groups.length === 1) return <Parts parts={groups[0].map(words)} after={after} />
+  const last = groups.length - 1
+  return (
+    <Parts
+      parts={groups.map((plus, g) =>
+        plus.length === 1 ? (
+          <Fragment key={g}>
+            {words(plus[0])}
+            {g === last ? after : null}
+          </Fragment>
+        ) : (
+          <Parts key={g} parts={plus.map(words)} after={g === last ? after : null} />
+        ),
+      )}
+    />
+  )
 }
 
 export const sectionId = (title: string) =>
