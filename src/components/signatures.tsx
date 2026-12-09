@@ -1,7 +1,7 @@
 'use client'
 
 import Link from 'next/link'
-import { useRef } from 'react'
+import { type FocusEvent, useRef } from 'react'
 
 import { SanityImage } from '@/components/sanity-image'
 import { Arrow } from '@/components/ui'
@@ -19,11 +19,29 @@ export function Signatures({ dishes }: { dishes: FeaturedDish[] }) {
     if (!el) return
     el.scrollBy({ left: dir * el.clientWidth * 0.6, behavior: 'smooth' })
   }
+  // A dish reached by keyboard and cut off by the edge slides fully into
+  // view. The browser's own scroll to a focused link only nudges the track,
+  // and the snap then pulls it back to the previous dish; aligning the dish
+  // where it snaps holds.
+  const reveal = (e: FocusEvent<HTMLUListElement>) => {
+    const li = (e.target as HTMLElement).closest('li')
+    if (!li || !(e.target as HTMLElement).matches(':focus-visible')) return
+    const dish = li.getBoundingClientRect()
+    const strip = e.currentTarget.getBoundingClientRect()
+    if (dish.left >= strip.left && dish.right <= strip.right) return
+    const align = getComputedStyle(li).scrollSnapAlign.split(' ').pop()
+    li.scrollIntoView({
+      block: 'nearest',
+      inline: align === 'start' ? 'start' : 'center',
+      behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth',
+    })
+  }
 
   return (
     <div className="relative">
       <ul
         ref={track}
+        onFocus={reveal}
         className="-mt-2 flex snap-x snap-mandatory scroll-px-(--gutter) gap-5 overflow-x-auto px-(--gutter) pt-2 pb-4 [scrollbar-width:none] focus-visible:-outline-offset-2 sm:gap-8 [&::-webkit-scrollbar]:hidden"
       >
         {dishes.map((d) => (
