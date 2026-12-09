@@ -1,21 +1,57 @@
 import Link from 'next/link'
 import { Fragment, type ReactNode } from 'react'
 
+import { COMPOUND, NBSP, keepPlus } from '@/lib/text'
+
+/** From 375px a display heading has room for "West Coast–inspired" on one
+ *  line; below that the dash may end a line, but "West Coast" still holds. */
+const HOLD = 'min-[375px]:whitespace-nowrap'
+
 /**
  * Renders `*word*` as italic. CMS headlines carry their emphasis this way, so
  * the client can move the accent without touching code; a stray asterisk
  * degrades to plain text rather than breaking the layout.
+ *
+ * Line breaks: a two-word italic phrase ("*Diners’ Choice*") stays on one
+ * line, a word joined to a name by an en dash ("*West Coast*–inspired") stays
+ * with it, and a "+" goes down with the word after it.
  */
 export function Emphasis({ text }: { text?: string | null }) {
   if (!text) return null
-  const parts = text.split(/\*([^*]+)\*/g)
-  return (
-    <>
-      {parts.map((part, i) =>
-        i % 2 === 1 ? <em key={i}>{part}</em> : <Fragment key={i}>{part}</Fragment>,
-      )}
-    </>
-  )
+  const parts = keepPlus(text).split(/\*([^*]+)\*/g)
+  const out: ReactNode[] = []
+  for (let i = 0; i < parts.length; i++) {
+    const part = parts[i]
+    if (i % 2 === 1) {
+      const em = <em>{/^\S+ \S+$/.test(part) && part.length <= 16 ? part.replace(' ', NBSP) : part}</em>
+      const tail = parts[i + 1]?.match(/^–[A-Za-zÀ-ÿ]+/)?.[0]
+      if (tail) parts[i + 1] = parts[i + 1].slice(tail.length)
+      out.push(
+        tail ? (
+          <span key={i} className={HOLD}>
+            {em}
+            {tail}
+          </span>
+        ) : (
+          <Fragment key={i}>{em}</Fragment>
+        ),
+      )
+      continue
+    }
+    part.split(COMPOUND).forEach((bit, j) => {
+      if (!bit) return
+      out.push(
+        j % 2 ? (
+          <span key={`${i}-${j}`} className={HOLD}>
+            {bit.replace(' ', NBSP)}
+          </span>
+        ) : (
+          <Fragment key={`${i}-${j}`}>{bit}</Fragment>
+        ),
+      )
+    })
+  }
+  return <>{out}</>
 }
 
 export function Label({

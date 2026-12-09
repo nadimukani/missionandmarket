@@ -123,9 +123,9 @@ export default async function AboutPage() {
       </section>
 
       {page?.awardLine ? (
-        <section className="bg-cream py-20 text-center">
+        <section className="bg-cream px-(--gutter) py-20 text-center">
           <Label className="text-bronze">Recognition</Label>
-          <p className="mt-5 font-display text-title font-light">
+          <p className="mt-5 font-display text-title font-light text-balance">
             <Emphasis text={page.awardLine} />
           </p>
         </section>
