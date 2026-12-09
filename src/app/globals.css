@@ -332,7 +332,7 @@
 
 /** Photo cards that meet each other and the screen's edges (the home menu
  *  cards), where a ring outside would be lost: a white frame inside the card,
- *  over the photograph, with a faint dark edge for white plates. The card
+ *  over the photograph, with a dark edge either side for white plates. The card
  *  needs position: relative. */
 @utility focus-inset {
   &:focus-visible {
@@ -345,8 +345,8 @@
     pointer-events: none;
     border: 2px solid var(--color-white);
     box-shadow:
-      0 0 0 1px rgb(0 0 0 / 0.35),
-      inset 0 0 0 1px rgb(0 0 0 / 0.35);
+      0 0 0 1px rgb(0 0 0 / 0.5),
+      inset 0 0 0 1px rgb(0 0 0 / 0.5);
   }
 }
 
