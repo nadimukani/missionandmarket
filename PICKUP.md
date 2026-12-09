@@ -161,6 +161,24 @@ WordPress site. On `master`:
   form's row, field and button rules in `globals.css` leave
   `.ui-datepicker` out. It keeps Tripleseat's own look; restyling it to
   match the site would be a separate change.
+- **Visible polish** (Dec 2026):
+  - **Home page menu cards:** a soft shade of neutral black sits behind the
+    words only, built like the one behind the logo on the opening; the
+    hours are full cream with the photo text shadow. The hours pass 4.5:1
+    on every card at every width, and the photos keep their light above
+    the words.
+  - **The header once scrolled** is solid paper with its hairline, no
+    frosted blur, so it no longer turns grey over dark sections.
+  - **Line breaks:**
+    - "West Coast–inspired" never splits (`Emphasis` in `ui.tsx`; under
+      375px the display headings shrink, `--text-display` in
+      `globals.css`, so it fits).
+    - A two-word italic phrase stays whole.
+    - A "+" goes down with the word after it everywhere (`keepDash` in
+      `lib/text.ts`).
+    - A menu name breaks only between its parts: after a dash first, then
+      before a "+" (`Title` in `menu-view.tsx`).
+    - About's Recognition line has side margins.
 - **`docs/LAUNCH-CHECKLIST.md`** — moving the domain over, step by step.
 
 ## Waiting on the client
@@ -217,6 +235,20 @@ Where each answer goes — in the Studio unless marked **code**:
     section but keeps showing the other page until Back is pressed
     again. The section's history entry is the browser's own (it carries
     no router state), and the Next.js router ignores those on Back.
+- **Polish leftovers** (low, Dec 2026):
+  - On a 360px phone, a top bar of four rows (only a long custom closure
+    message makes one) lets the header's shade dim the top of the logo on
+    the opening.
+  - The keyboard focus frame on the home menu cards is a little faint over
+    Lunch's white plate at some widths (it was before; slightly more at
+    430, 768 and 1728px since the cards' new shade). Darker frame edges
+    (35% → 50% black) fix it; the frame is used site-wide.
+  - Tabbing back into the header on inner pages scrolls the page up in
+    jumps.
+  - The phone's bottom action bar is still see-through (frosted).
+  - Menu descriptions don't get the "+" rule: two end a line with "+".
+    At 280px one dish name now ends a line with "&" ("Creamy Orzo /
+    + Parmesan & / Crispy Ham").
 - **Careers email:** the Apply link's help text says "Leave blank to use the
   careers email", but there is no careers email field, and a posting
   without a link shows no Apply button. Fix when the client says how to
