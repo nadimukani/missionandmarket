@@ -1,6 +1,6 @@
 # PICKUP — Mission + Market
 
-_Updated: 2026-12-08_
+_Updated: 2026-12-09_
 
 ## Start here
 1. Read this file, then `docs/LAUNCH-CHECKLIST.md` (the domain move) and,
@@ -146,10 +146,13 @@ WordPress site. On `master`:
   element's own colour, 4px clear: white on the white buttons, ink on the
   dark ones, and a white frame inside the home page's menu photos. A click
   or tap shows none. Fields get a 2px line when selected, for everyone.
-  - The header, the top bar and the phone's bottom bar never cover what's
-    focused (`scroll-padding` in `globals.css`). The top bar's height is
-    `--bar-h`, set by `announcement-bar.tsx` while it shows; the /menus
-    tabs stick below it too.
+  - The header, the top bar, the /menus tabs and the phone's bottom bar
+    never cover what's focused or a linked #section (`scroll-padding` in
+    `globals.css`). The top bar's height is `--bar-h`, set by
+    `announcement-bar.tsx` while it shows; the /menus tabs stick below
+    it, and their height is `--tabs-h` in `globals.css` (keep it in step
+    with `menu-switcher.tsx`). A stuck tab counts as already in view, so
+    moving along the tabs by keyboard doesn't scroll the page.
   - Links that open a new tab say so to screen readers (`NewTabNote` in
     `ui.tsx`). The inquiry form's date hint and placeholders read at
     4.5:1 or better.
@@ -197,13 +200,23 @@ Where each answer goes — in the Studio unless marked **code**:
 - The domain move.
 
 ## Backlog
-- **Keyboard leftovers** (low, Dec 2026): on /menus pages, tabbing
-  backwards can stop "Reserve a Table" partly behind the menu tabs
-  (`scroll-padding-top` counts the header and the bar, not the tab row);
-  the skip link's outline is faint on the light header (its dark box
-  shows); a signature dish in the home strip doesn't scroll into view
-  when tabbed to; on a 360px phone the inquiry message box's lower part
-  stays under the bottom bar while typing.
+- **Keyboard leftovers** (low, Dec 2026): the skip link's outline is faint
+  on the light header (its dark box shows); a signature dish in the home
+  strip doesn't scroll into view when tabbed to; on a 360px phone the
+  inquiry message box's lower part stays under the bottom bar while
+  typing.
+- **Menu-page leftovers** (low, Dec 2026; all three were on the live site
+  before the keyboard fixes):
+  - A /menus section address opened directly (a shared link, a new tab)
+    can land up to the top bar's height under the menu tabs: the browser
+    jumps to the section before `announcement-bar.tsx` sets `--bar-h`.
+  - Tabbing back from the first menu tab into the header scrolls the
+    page up about half a screen.
+  - After a section link (say Lunch → Pizza) and then another page
+    reached through the site's links, Back changes the address to the
+    section but keeps showing the other page until Back is pressed
+    again. The section's history entry is the browser's own (it carries
+    no router state), and the Next.js router ignores those on Back.
 - **Careers email:** the Apply link's help text says "Leave blank to use the
   careers email", but there is no careers email field, and a posting
   without a link shows no Apply button. Fix when the client says how to
