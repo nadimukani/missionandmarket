@@ -1,6 +1,6 @@
 # PICKUP — Mission + Market
 
-_Updated: 2026-12-11_
+_Updated: 2026-12-11 (#6)_
 
 ## Start here
 1. Read this file, then `docs/LAUNCH-CHECKLIST.md` (the domain move) and,
@@ -27,9 +27,9 @@ each confirmed before it's built and before it's pushed:
 2. **Closures:** Saturday 12 Dec (a private buyout) is entered in Hours &
    Closures (1 Dec) as "Private event", closed all day; its banner starts
    5 Dec. Enter the rest of the December list when it arrives.
-3. Then: the phone gallery's first tile (`sizes` asks for half width), the
-   restaurant's Studio guide, current menus (the happy-hour drink menu is
-   missing; its food is changing), Christmas Eve and New Year's Eve menus.
+3. Then: the restaurant's Studio guide, current menus (the happy-hour drink
+   menu is missing; its food is changing), Christmas Eve and New Year's Eve
+   menus.
 
 ## Where we left off
 The fall 2026 redesign is **live** on production
@@ -211,10 +211,26 @@ WordPress site. On `master`:
   - To change one: Pages → the page → "Photograph at the top".
     - The photo is always centred, so the crop decides what shows; the
       hotspot doesn't apply here.
-    - Use tall files. The page asks for the box's width, so a wide photo
-      comes too small for a tall phone box.
+    - Tall files suit these boxes best (see the next entry for how sizes
+      are asked for).
   - About's "The Room" strip now shows four room photos. It leaves out only
     the opening photo's.
+- **Photos ask for the width they're drawn at** (Dec 2026).
+  - **The problem:** a photo that covers a box taller in shape than itself
+    is drawn wider than the box. `sizes` used to name only the box's width,
+    so phones got files too small.
+  - **The fix:** `coverSizes()` (`src/lib/cover-sizes.ts`) works out
+    `sizes` from the photo's shape, after any Studio crop, and the box's.
+    It writes the result as media queries, because Safari ignores `max()`
+    in `sizes` before 26.4.
+  - **Where it's used:** the Holiday Parties opening, the home holiday
+    band, gallery and slideshow, the inner-page openings and Reservations.
+  - **Phones:** each of those now gets the best file the photo allows.
+    Holiday Parties went from 2.6 screen pixels per photo pixel to 1.5, and
+    the gallery's first tile from 1.8 to 1.1.
+  - **Laptops:** they get the same files as before.
+  - **The cost:** on slow 4G the Holiday Parties photo arrives about 0.5 s
+    later, about 0.1 s on normal 4G. The home page loads about 26 KB more.
 - **`docs/LAUNCH-CHECKLIST.md`** — moving the domain over, step by step.
 
 ## Waiting on the client
@@ -254,6 +270,16 @@ Where each answer goes — in the Studio unless marked **code**:
 - The domain move.
 
 ## Backlog
+- **Image sizes, the rest** (low, Dec 2026; none is soft today):
+  - **The home menu cards:** they ask for less than they're drawn at, 1.20
+    screen pixels per photo pixel at 1024 wide and 1.09 at 1728.
+  - **The gallery on laptops:** the quarter-width tiles ask for about twice
+    their drawn width.
+  - **Five boxes still use plain `sizes`:** home Bar, home Private Dining,
+    the Happenings rows, the room cards and the About chef photo.
+    - They're fine with today's tall photos.
+    - Each is a one-line `coverSizes()` change, needed if a wide photo
+      ever goes there.
 - **Photo leftovers** (low, Dec 2026). Evening photos of the room, the bar
   and the private room would end most of these:
   - **Repeats:**
