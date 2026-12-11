@@ -8,9 +8,11 @@ import { Lockup, Monogram } from '@/components/logo'
 import { OrderButton } from '@/components/order-button'
 import { ReserveButton } from '@/components/reserve'
 import { NewTabNote } from '@/components/ui'
-import { telHref } from '@/lib/site'
+import { type NavLink, telHref, withSeasonal } from '@/lib/site'
 
-const LEFT = [
+type NavItem = NavLink & { className?: string }
+
+const LEFT: NavItem[] = [
   { href: '/menus', label: 'Menus' },
   { href: '/private-events', label: 'Private Dining' },
   { href: '/happenings', label: 'Happenings' },
@@ -29,9 +31,20 @@ type Props = {
   instagramUrl?: string
   orderUrl?: string
   giftCardUrl?: string
+  /** The seasonal page's link while its happening is live; null otherwise. */
+  seasonalLink?: NavLink | null
 }
 
-export function SiteHeader({ banner, phone, addressLines = [], mapsUrl, instagramUrl, orderUrl, giftCardUrl }: Props) {
+export function SiteHeader({
+  banner,
+  phone,
+  addressLines = [],
+  mapsUrl,
+  instagramUrl,
+  orderUrl,
+  giftCardUrl,
+  seasonalLink = null,
+}: Props) {
   const pathname = usePathname()
   // The home page, from the router tree rather than the address: on Vercel the
   // prerendered home page read a different pathname on the server, so the
@@ -79,12 +92,24 @@ export function SiteHeader({ banner, phone, addressLines = [], mapsUrl, instagra
   // smoke inside, as on the opening (page.tsx says why sRGB and [&:hover]).
   const outline = clear ? 'border-[rgb(255_255_255/0.85)] bg-black/20 [&:hover]:bg-black/30' : 'text-ink'
 
-  const navItem = (l: { href: string; label: string }) => (
+  // The seasonal link goes in after Private Dining. On laptops under 1440px
+  // only three links fit beside the centred logo, so Happenings steps out of
+  // the header there while the seasonal link is in (it stays in the footer
+  // and on the home page). Keep the class one whole string, so Tailwind
+  // generates it.
+  const left = seasonalLink
+    ? withSeasonal(LEFT, seasonalLink).map((l) =>
+        l.href === '/happenings' ? { ...l, className: 'max-[90rem]:hidden' } : l,
+      )
+    : LEFT
+  const all = withSeasonal(ALL, seasonalLink)
+
+  const navItem = (l: NavItem) => (
     <Link
       key={l.href}
       href={l.href}
       aria-current={active(l.href) ? 'page' : undefined}
-      className="nav-link link-hover py-1"
+      className={l.className ? `nav-link link-hover py-1 ${l.className}` : 'nav-link link-hover py-1'}
     >
       {l.label}
     </Link>
@@ -126,7 +151,7 @@ export function SiteHeader({ banner, phone, addressLines = [], mapsUrl, instagra
               </span>
             </button>
             <nav aria-label="Main" className="hidden items-center gap-6 lg:flex xl:gap-10">
-              {LEFT.map(navItem)}
+              {left.map(navItem)}
             </nav>
           </div>
 
@@ -182,7 +207,7 @@ export function SiteHeader({ banner, phone, addressLines = [], mapsUrl, instagra
           </div>
 
           <nav aria-label="Site" className="flex flex-1 flex-col items-center justify-center gap-7 py-12 text-center">
-            {ALL.map((l) => (
+            {all.map((l) => (
               <Link
                 key={l.href}
                 href={l.href}

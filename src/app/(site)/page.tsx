@@ -63,6 +63,10 @@ export default async function HomePage() {
   const gateway = menus.filter((m) => ['dinner', 'lunch', 'happy-hour'].includes(m.slug))
   const happyHour = findService(schedule, 'Happy Hour')
   const seasonal = specials.find((s) => s.kind === 'seasonal' && s.ctaUrl)
+  // The seasonal band's condition (it sits between the welcome and the menus).
+  // Under its photograph's edge, the menus' label takes the space the
+  // welcome's bottom padding gives it otherwise.
+  const band = Boolean(seasonal && home?.bandImage)
   const weekly = specials.filter((s) => s.kind !== 'seasonal').slice(0, 4)
   const mosaic = gallery.slice(0, 5)
   const instagram = settings?.social?.find((s) => s.platform === 'Instagram')?.url
@@ -132,9 +136,32 @@ export default async function HomePage() {
         </LineLink>
       </section>
 
+      {/* ───────────────────────────── Seasonal band ─────────────────────────── */}
+      {seasonal && home?.bandImage ? (
+        <section className="relative isolate overflow-hidden text-cream" aria-label={seasonal.title}>
+          <SanityImage
+            image={home.bandImage}
+            width={2048}
+            // Full width, and at least 80% of the screen tall (more when the
+            // words need it): sized as if a full screen.
+            sizes={coverSizes(home.bandImage, [{ vw: 100, vh: 100 }])}
+            className="absolute inset-0 -z-10 size-full object-cover"
+          />
+          <div aria-hidden="true" className="absolute inset-0 -z-10 bg-ink/60" />
+          <div className="page flex min-h-[80svh] flex-col items-center justify-center py-28 text-center">
+            <Label className="text-cream/80">{seasonal.title}</Label>
+            <h2 className="mt-7 max-w-3xl font-display text-display font-light">{seasonHeadline}</h2>
+            {seasonText ? <p className="mx-auto mt-7 max-w-xl text-lead text-cream/85">{seasonText}</p> : null}
+            <ButtonLink href={seasonal.ctaUrl!} tone="light" className="mt-12">
+              {seasonal.ctaLabel ?? 'Find out more'}
+            </ButtonLink>
+          </div>
+        </section>
+      ) : null}
+
       {/* ──────────────────────────────── Menus ──────────────────────────────── */}
       <section aria-labelledby="menus-h">
-        <div className="page pb-14 text-center">
+        <div className={band ? 'page pt-(--section) pb-14 text-center' : 'page pb-14 text-center'}>
           <Label className="text-bronze">The Menus</Label>
           <h2 id="menus-h" className="sr-only">
             Menus
@@ -275,29 +302,6 @@ export default async function HomePage() {
           ) : null}
         </div>
       </section>
-
-      {/* ───────────────────────────── Seasonal band ─────────────────────────── */}
-      {seasonal && home?.bandImage ? (
-        <section className="relative isolate overflow-hidden text-cream" aria-label={seasonal.title}>
-          <SanityImage
-            image={home.bandImage}
-            width={2048}
-            // Full width, and at least 80% of the screen tall (more when the
-            // words need it): sized as if a full screen.
-            sizes={coverSizes(home.bandImage, [{ vw: 100, vh: 100 }])}
-            className="absolute inset-0 -z-10 size-full object-cover"
-          />
-          <div aria-hidden="true" className="absolute inset-0 -z-10 bg-ink/60" />
-          <div className="page flex min-h-[80svh] flex-col items-center justify-center py-28 text-center">
-            <Label className="text-cream/80">{seasonal.title}</Label>
-            <h2 className="mt-7 max-w-3xl font-display text-display font-light">{seasonHeadline}</h2>
-            {seasonText ? <p className="mx-auto mt-7 max-w-xl text-lead text-cream/85">{seasonText}</p> : null}
-            <ButtonLink href={seasonal.ctaUrl!} tone="light" className="mt-12">
-              {seasonal.ctaLabel ?? 'Find out more'}
-            </ButtonLink>
-          </div>
-        </section>
-      ) : null}
 
       {/* ────────────────────────────── Happenings ───────────────────────────── */}
       {weekly.length ? (
