@@ -6,6 +6,7 @@ import { HoursList } from '@/components/hours'
 import { ReserveForm } from '@/components/reserve'
 import { SanityImage } from '@/components/sanity-image'
 import { Emphasis, Label, LineLink, Ornament } from '@/components/ui'
+import { coverSizes } from '@/lib/cover-sizes'
 import { linkPreview } from '@/lib/metadata'
 import { telHref } from '@/lib/site'
 import { getGallery, getPage, getSchedule, getSettings } from '@/sanity/queries'
@@ -49,7 +50,12 @@ export default async function ReservationsPage() {
               image={photo.image}
               alt={photo.alt}
               width={1400}
-              sizes="(min-width: 1024px) 50vw, 100vw"
+              // Beside the form: half the width, at least 92% of the screen
+              // tall. Under it: full width, 60% tall.
+              sizes={coverSizes(photo.image, [
+                { media: '(min-width: 1024px)', vw: 50, vh: 92 },
+                { vw: 100, vh: 60 },
+              ])}
               className="absolute inset-0 size-full object-cover"
               priority
             />

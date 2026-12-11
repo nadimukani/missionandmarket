@@ -1,10 +1,16 @@
 import type { CSSProperties } from 'react'
 
+import { coverSizes } from '@/lib/cover-sizes'
 import { urlForImage } from '@/sanity/image'
 import type { SanityImage } from '@/sanity/types'
 
 /** Widths offered to the browser; each photograph stops at its own size. */
 const WIDTHS = [640, 960, 1280, 1600, 2048, 2560, 3200]
+
+/** The opening fills the screen. A phone's screen is taller in shape than
+ *  even the tall photograph, which is then drawn at the screen's height × its
+ *  own width / height: wider than the screen. */
+const SCREEN = [{ vw: 100, vh: 100 }]
 
 /** Pixel size from the asset id (`image-<hash>-2048x1367-jpg`), as in sanity-image.tsx. */
 function pixelWidth(image: SanityImage): number | null {
@@ -62,12 +68,16 @@ export function HeroPhoto({ wide, tall, first = true }: { wide?: SanityImage | n
 
   return (
     <picture>
-      {phone !== main ? <source media="(orientation: portrait)" srcSet={srcSet(phone)} sizes="100vw" /> : null}
+      {phone !== main ? <source media="(orientation: portrait)" srcSet={srcSet(phone)} sizes={coverSizes(phone, SCREEN)} /> : null}
       {/* A plain <img>: art direction needs <picture>, and Sanity's CDN already sizes and encodes each candidate. */}
       <img
         src={urlForImage(main).width(1600).url()}
         srcSet={srcSet(main)}
-        sizes="100vw"
+        // With a tall photograph, portrait screens show that one (the
+        // <source>), never this. Safari still fetches a file of this one as a
+        // slide mounts, before the <source> applies, so in portrait it asks
+        // for the screen's width only.
+        sizes={phone === main ? coverSizes(main, SCREEN) : `(orientation: portrait) 100vw, ${coverSizes(main, SCREEN)}`}
         alt={main.alt ?? ''}
         fetchPriority={first ? 'high' : 'auto'}
         decoding={first ? undefined : 'async'}

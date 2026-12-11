@@ -14,6 +14,7 @@ import { CapacityTable } from '@/components/rooms'
 import { SanityImage } from '@/components/sanity-image'
 import { Signatures } from '@/components/signatures'
 import { ButtonLink, Emphasis, Label, LineLink, Ornament, SectionIntro } from '@/components/ui'
+import { coverSizes } from '@/lib/cover-sizes'
 import { servedShort } from '@/lib/menus'
 import { linkPreview } from '@/lib/metadata'
 import { findService, serviceSummary } from '@/lib/schedule'
@@ -281,7 +282,9 @@ export default async function HomePage() {
           <SanityImage
             image={home.bandImage}
             width={2048}
-            sizes="100vw"
+            // Full width, and at least 80% of the screen tall (more when the
+            // words need it): sized as if a full screen.
+            sizes={coverSizes(home.bandImage, [{ vw: 100, vh: 100 }])}
             className="absolute inset-0 -z-10 size-full object-cover"
           />
           <div aria-hidden="true" className="absolute inset-0 -z-10 bg-ink/60" />
@@ -329,7 +332,14 @@ export default async function HomePage() {
                   image={g.image}
                   alt={g.alt}
                   width={1100}
-                  sizes="(min-width: 1024px) 50vw, 50vw"
+                  sizes={coverSizes(g.image, [
+                    // Four columns, two rows, 92% of the screen tall; the first
+                    // tile takes both rows. Every tile asks for at least half
+                    // the screen's width (generous for the quarter-wide ones).
+                    { media: '(min-width: 1024px)', vw: 50, vh: i === 0 ? 92 : 46 },
+                    // Two columns of squares under a full-width 4:3 first tile.
+                    i === 0 ? { vw: 100, aspect: 4 / 3 } : { vw: 50, aspect: 1 },
+                  ])}
                   className="absolute inset-0 size-full object-cover"
                 />
               </div>

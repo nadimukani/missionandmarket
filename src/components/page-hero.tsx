@@ -2,6 +2,7 @@ import type { ReactNode } from 'react'
 
 import { SanityImage } from '@/components/sanity-image'
 import { Emphasis, Label, Ornament } from '@/components/ui'
+import { coverSizes } from '@/lib/cover-sizes'
 import { keepDash } from '@/lib/text'
 import type { SanityImage as SanityImageType } from '@/sanity/types'
 
@@ -63,7 +64,12 @@ export function PageHero({
           <SanityImage
             image={image}
             width={1400}
-            sizes="(min-width: 1024px) 50vw, 100vw"
+            // Beside the panel: half the width, at least 88% of the screen
+            // tall. Under it: full width, 62% tall.
+            sizes={coverSizes(image, [
+              { media: '(min-width: 1024px)', vw: 50, vh: 88 },
+              { vw: 100, vh: 62 },
+            ])}
             className="absolute inset-0 size-full object-cover"
             priority
           />

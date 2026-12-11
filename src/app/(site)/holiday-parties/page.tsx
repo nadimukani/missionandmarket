@@ -7,6 +7,7 @@ import { CapacityTable } from '@/components/rooms'
 import { SanityImage } from '@/components/sanity-image'
 import { TripleseatForm } from '@/components/tripleseat-form'
 import { ButtonLink, Emphasis, Label, LineLink, Ornament } from '@/components/ui'
+import { coverSizes } from '@/lib/cover-sizes'
 import { linkPreview } from '@/lib/metadata'
 import { telHref } from '@/lib/site'
 import { getHomePage, getPage, getSettings, getSpaces, getSpecials } from '@/sanity/queries'
@@ -46,7 +47,15 @@ export default async function HolidayPartiesPage() {
     <>
       <section className="relative isolate overflow-hidden text-cream">
         {image ? (
-          <SanityImage image={image} width={2048} sizes="100vw" className="absolute inset-0 -z-10 size-full object-cover" priority />
+          <SanityImage
+            image={image}
+            width={2048}
+            // Full width, and at least 86% of the screen tall (more on a small
+            // phone, where the words need it): sized as if a full screen.
+            sizes={coverSizes(image, [{ vw: 100, vh: 100 }])}
+            className="absolute inset-0 -z-10 size-full object-cover"
+            priority
+          />
         ) : null}
         <div aria-hidden="true" className="absolute inset-0 -z-10 bg-ink/60" />
         <div className="page flex min-h-[calc(86svh-var(--header-h))] flex-col items-center justify-center py-28 text-center">
