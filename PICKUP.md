@@ -1,6 +1,6 @@
 # PICKUP — Mission + Market
 
-_Updated: 2026-12-09_
+_Updated: 2026-12-11_
 
 ## Start here
 1. Read this file, then `docs/LAUNCH-CHECKLIST.md` (the domain move) and,
@@ -197,6 +197,24 @@ WordPress site. On `master`:
   - **Careers:** no empty section when there's nothing to list.
   - **Smaller finishes:** the cards' focus frame has darker edges, and the
     phone's bottom bar is solid paper.
+- **Inner-page opening photos** (Dec 2026; a Studio change, no code):
+  - Private Dining, About, Visit and Reservations open with the
+    photographer's stills instead of the old video-reel frames, which were
+    daytime, soft and full of lunch crowds:
+    - Private Dining: the private dining room's lit wine wall, cropped;
+    - About: a dinner spread at the teal banquette;
+    - Visit: a marigold coupe on the bar ledge;
+    - Reservations: crème brûlée with red wine.
+  - Each photo has alt text.
+  - They're sharper on laptops: each photo pixel spans about 1.3 screen
+    pixels, against 1.6 before. They're also 13–51% smaller.
+  - To change one: Pages → the page → "Photograph at the top".
+    - The photo is always centred, so the crop decides what shows; the
+      hotspot doesn't apply here.
+    - Use tall files. The page asks for the box's width, so a wide photo
+      comes too small for a tall phone box.
+  - About's "The Room" strip now shows four room photos. It leaves out only
+    the opening photo's.
 - **`docs/LAUNCH-CHECKLIST.md`** — moving the domain over, step by step.
 
 ## Waiting on the client
@@ -236,6 +254,22 @@ Where each answer goes — in the Studio unless marked **code**:
 - The domain move.
 
 ## Backlog
+- **Photo leftovers** (low, Dec 2026). Evening photos of the room, the bar
+  and the private room would end most of these:
+  - **Repeats:**
+    - The crème brûlée photo now opens Reservations and the dessert menu.
+      It is also the Menus page's dessert card and a Happenings card.
+    - The marigold coupe also fills the home page's bar panel.
+    - The private dining room photo is also that room's card on Private
+      Dining and home slide 1.
+  - **About's "The Room" strip:**
+    - It shows four daytime reel frames, about a screen tall on phones.
+    - Its `sizes` says 33vw, but four across the tiles are 25vw, so it
+      downloads more than it needs.
+  - **Loading blur:** a cropped photo's loading blur is the whole uncropped
+    photo, so Private Dining shows a pale top for a moment.
+  - **Gallery alt text:** the two crème brûlée photos say "tart" and
+    "tuile". It is a ramekin with shortbread.
 - **Keyboard leftovers** (low, Dec 2026):
   - On a 360px phone, the lower part of the inquiry message box stays
     under the bottom bar while typing.
