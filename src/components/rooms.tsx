@@ -2,6 +2,7 @@ import { stegaClean } from 'next-sanity'
 
 import { SanityImage } from '@/components/sanity-image'
 import { Label } from '@/components/ui'
+import { coverSizes } from '@/lib/cover-sizes'
 import type { Space } from '@/sanity/types'
 
 export function slugify(name: string) {
@@ -98,7 +99,13 @@ export function RoomRow({
           <SanityImage
             image={photo}
             width={1400}
-            sizes="(min-width: 1024px) 50vw, 100vw"
+            // Beside the words: half the width, and the row is at least 86% of
+            // the screen tall, more on shorter laptops where the words need it,
+            // so count the full height. Above them: full width, 60% tall.
+            sizes={coverSizes(photo, [
+              { media: '(min-width: 1024px)', vw: 50, vh: 100 },
+              { vw: 100, vh: 60 },
+            ])}
             className="absolute inset-0 size-full object-cover"
           />
         </div>
