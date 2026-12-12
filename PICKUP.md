@@ -246,6 +246,31 @@ WordPress site. On `master`:
     away within a minute.
   - **The label:** the happening's title, if it is 16 characters or fewer;
     otherwise "Holiday Parties".
+- **November photos in six more spots** (Dec 2026; a Studio change plus one
+  line of code). The photographer's November evening photos replace the
+  last daytime video-reel frames in these spots, and one repeat:
+  - **Home, "Private Dining & Events":** a dinner in the private dining room.
+  - **Private Dining room cards:**
+    - Private Dining Room: its table by lamplight, so the card no longer
+      repeats the page's opening photo;
+    - Bar Salon: the bar at night;
+    - Full Buyout: a cook plating at the counter, with the room behind.
+  - **Happenings, Holiday Parties:** a party table by lamplight.
+  - **About's opening photo:** the chef at work under the heat lamp.
+  - **Alt text:** every photo has it, and it names no one.
+  - **Sharpness and weight:** sharper on laptops, at about 1.3 screen pixels
+    per photo pixel against 1.6 before. The six files weigh about 27% less.
+  - **Room cards' `sizes`:** `rooms.tsx` now uses `coverSizes()`.
+    - Beside the words, the box counts as half the width and the full screen
+      height. The row is at least 86% tall and grows on short laptops.
+    - Above the words, it counts as full width and 60% tall.
+    - Tall photos get the same files as before.
+  - **To change one:**
+    - Private Dining Rooms → the room → Photos (the card shows the first);
+    - Home Page → Private dining → "Private dining photograph";
+    - Happenings → the happening → Image;
+    - Pages → About → "Photograph at the top".
+    - Each is centred, so the crop decides what shows.
 - **`docs/LAUNCH-CHECKLIST.md`** — moving the domain over, step by step.
 
 ## Waiting on the client
@@ -297,27 +322,42 @@ Where each answer goes — in the Studio unless marked **code**:
     screen pixels per photo pixel at 1024 wide and 1.09 at 1728.
   - **The gallery on laptops:** the quarter-width tiles ask for about twice
     their drawn width.
-  - **Five boxes still use plain `sizes`:** home Bar, home Private Dining,
-    the Happenings rows, the room cards and the About chef photo.
-    - They're fine with today's tall photos.
+  - **Four boxes still use plain `sizes`:** home Bar, home Private Dining,
+    the Happenings rows and the About chef photo.
+    - They're fine with today's tall photos. Home Private Dining is the
+      softest, at 1.37 at 1024 wide, where the panel is 1105px tall.
     - Each is a one-line `coverSizes()` change, needed if a wide photo
       ever goes there.
+  - **Cropped photos get capped:** `SanityImage` sets the URL's `h` from the
+    uncropped photo's shape. With `fit=max`, a crop narrower than the
+    original is then served narrower than asked: the Bar Salon card asks
+    for 1920 and gets 1110. The fix belongs in `sanity-image.tsx`, using the
+    crop's shape.
 - **Photo leftovers** (low, Dec 2026). Evening photos of the room, the bar
   and the private room would end most of these:
   - **Repeats:**
     - The crème brûlée photo now opens Reservations and the dessert menu.
       It is also the Menus page's dessert card and a Happenings card.
     - The marigold coupe also fills the home page's bar panel.
-    - The private dining room photo is also that room's card on Private
-      Dining and home slide 1.
+    - The private dining room's opening photo is also home slide 1.
   - **About's "The Room" strip:**
     - It shows four daytime reel frames, about a screen tall on phones.
+      The November set has no photo of the main dining room. The strip
+      and the home gallery mosaic are the last spots that read as daytime.
     - Its `sizes` says 33vw, but four across the tiles are 25vw, so it
       downloads more than it needs.
   - **Loading blur:** a cropped photo's loading blur is the whole uncropped
     photo, so Private Dining shows a pale top for a moment.
   - **Gallery alt text:** the two crème brûlée photos say "tart" and
     "tuile". It is a ramekin with shortbread.
+  - **Bar Salon card:** the set's only bar photo is landscape. At 1728
+    wide it draws at 1.54 screen pixels per photo pixel, the most a
+    2048px export allows. Larger originals would fix it.
+  - **About on short phones:** at 360×780 the first screen cuts at the
+    chef's eyes. With the browser's bars showing, it cuts at his crown.
+    Only placing the photo above the words on phones would fix that.
+  - **Semi-Private:** still no photo. A November photo may show the room;
+    waiting on the client.
 - **Keyboard leftovers** (low, Dec 2026):
   - On a 360px phone, the lower part of the inquiry message box stays
     under the bottom bar while typing.
