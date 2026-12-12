@@ -1,6 +1,6 @@
 # PICKUP — Mission + Market
 
-_Updated: 2026-12-11 (#6)_
+_Updated: 2026-12-12 (#12)_
 
 ## Start here
 1. Read this file, then `docs/LAUNCH-CHECKLIST.md` (the domain move) and,
@@ -231,6 +231,21 @@ WordPress site. On `master`:
   - **Laptops:** they get the same files as before.
   - **The cost:** on slow 4G the Holiday Parties photo arrives about 0.5 s
     later, about 0.1 s on normal 4G. The home page loads about 26 KB more.
+- **The seasonal page up front** (Dec 2026). These show only while a
+  Seasonal happening is live, which is the holiday page's own condition:
+  - **Laptop header:** a link to it after Private Dining. Below 1440px,
+    Happenings steps out of the header (`max-[90rem]:hidden`) so three
+    links sit beside the centred logo.
+  - **Full-screen menu:** the same link.
+  - **Home page:** the seasonal band moves up, right after the welcome.
+  - **Where it's built:** the site layout passes the link
+    (`seasonalLink()`), `withSeasonal()` in `src/lib/site.ts` places it,
+    and the home page's `band` flag gives the menus' label its spacing.
+  - **After the season:** with no Seasonal happening, the header, menu and
+    home page render exactly as before. The happening's end date takes them
+    away within a minute.
+  - **The label:** the happening's title, if it is 16 characters or fewer;
+    otherwise "Holiday Parties".
 - **`docs/LAUNCH-CHECKLIST.md`** — moving the domain over, step by step.
 
 ## Waiting on the client
@@ -270,6 +285,13 @@ Where each answer goes — in the Studio unless marked **code**:
 - The domain move.
 
 ## Backlog
+- **While the seasonal link is up** (low, until 31 Dec):
+  - **Happenings on 1024–1439px screens:** it is out of the header, so it
+    is reached only from the footer and the home page.
+  - **Header balance:** at 1440–1512px it reads a little heavy on the left.
+  - **360px phones:** in the open full-screen menu, "Gift Cards" starts
+    just below the screen. When tabbed to, its focus ring is cut by a few
+    pixels.
 - **Image sizes, the rest** (low, Dec 2026; none is soft today):
   - **The home menu cards:** they ask for less than they're drawn at, 1.20
     screen pixels per photo pixel at 1024 wide and 1.09 at 1728.
