@@ -61,14 +61,18 @@ export function GoogleRating({
   return (
     <div className={`${s.block} ${className}`}>
       <Stars rating={value.rating} size={size} />
-      {/* The "·" is for the eye; a screen reader hears a comma instead. Its
-          space is a no-break one: a plain space at the end of the hidden box
-          is dropped, and the comma would run into the next word. */}
+      {/* The "·" is for the eye; a screen reader hears a comma instead. The
+          comma sits inside the first half, so it stays with it when the
+          halves stack. Its space is a no-break one: a plain space at the end
+          of the hidden box is dropped, and the comma would run into the next
+          word. */}
       <p className={s.line}>
-        <span className={s.part}>{score}</span>
+        <span className={s.part}>
+          {score}
+          {reviews ? <span className="sr-only">{`,${NBSP}`}</span> : null}
+        </span>
         {reviews ? (
           <>
-            <span className="sr-only">{`,${NBSP}`}</span>
             <span aria-hidden="true" className={s.dot}>
               {' · '}
             </span>
