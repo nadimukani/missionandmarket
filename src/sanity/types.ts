@@ -20,6 +20,10 @@ export type MachineHours = { day: string; opens?: string; closes?: string }
 
 export type SocialLink = { platform?: string; url?: string }
 
+/** Restaurant Info → Social → Google rating: typed in from the Google
+ *  listing, not fetched. Null until it is filled in. */
+export type GoogleRating = { rating?: number | null; reviewCount?: number | null }
+
 export type SiteSettings = {
   name: string
   tagline?: string
@@ -52,6 +56,7 @@ export type SiteSettings = {
   allergenNotice?: string
   rawFoodNotice?: string
   relatedAccounts?: { label?: string; url?: string }[]
+  googleRating?: GoogleRating | null
 }
 
 export type Announcement = {

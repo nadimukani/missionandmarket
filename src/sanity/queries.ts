@@ -50,7 +50,7 @@ const SETTINGS_QUERY = groq`*[_type == "siteSettings"][0]{
   name, tagline, shortDescription, phone, email, neighborhood, mapsUrl,
   parkingNote, address, hours, machineHours,
   openTableRid, openTableUrl, orderUrl, giftCardUrl,
-  privateEventsEmail, social, ogImage, relatedAccounts,
+  privateEventsEmail, social, ogImage, relatedAccounts, googleRating{ rating, reviewCount },
   tripleseatLeadFormId, tripleseatPublicKey,
   allergenNotice, rawFoodNotice
 }`

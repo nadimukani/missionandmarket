@@ -2,13 +2,15 @@ import type { Metadata } from 'next'
 import { PortableText, stegaClean } from 'next-sanity'
 
 import { BreadcrumbsJsonLd } from '@/components/breadcrumbs-json-ld'
+import { GoogleRating } from '@/components/google-rating'
 import { PageHero } from '@/components/page-hero'
 import { PortableBody } from '@/components/portable-body'
 import { ReserveButton } from '@/components/reserve'
 import { SanityImage } from '@/components/sanity-image'
 import { ButtonLink, Emphasis, Label, Ornament } from '@/components/ui'
 import { linkPreview } from '@/lib/metadata'
-import { getGallery, getPage, getTeam } from '@/sanity/queries'
+import { hasRating } from '@/lib/rating'
+import { getGallery, getPage, getSettings, getTeam } from '@/sanity/queries'
 
 export async function generateMetadata(): Promise<Metadata> {
   const page = await getPage('about')
@@ -22,7 +24,7 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 export default async function AboutPage() {
-  const [page, team, gallery] = await Promise.all([getPage('about'), getTeam(), getGallery()])
+  const [page, team, gallery, settings] = await Promise.all([getPage('about'), getTeam(), getGallery(), getSettings()])
   // The room, without repeating the photograph already used at the top.
   const heroRef = (page?.heroImage as { asset?: { _ref?: string } } | undefined)?.asset?._ref
   const room = gallery
@@ -122,12 +124,22 @@ export default async function AboutPage() {
         </div>
       </section>
 
-      {page?.awardLine ? (
+      {/* The award and the Google rating, either or both. Without the award
+          line, the rating sits under the label at the award line's distance. */}
+      {page?.awardLine || hasRating(settings?.googleRating) ? (
         <section className="bg-cream px-(--gutter) py-20 text-center">
           <Label className="text-bronze">Recognition</Label>
-          <p className="mt-5 font-display text-title font-light text-balance">
-            <Emphasis text={page.awardLine} />
-          </p>
+          {page?.awardLine ? (
+            <p className="mt-5 font-display text-title font-light text-balance">
+              <Emphasis text={page.awardLine} />
+            </p>
+          ) : null}
+          <GoogleRating
+            value={settings?.googleRating}
+            size="display"
+            reviewsHref={settings?.mapsUrl}
+            className={`items-center ${page?.awardLine ? 'mt-12' : 'mt-5'}`}
+          />
         </section>
       ) : null}
       <BreadcrumbsJsonLd trail={[{ name: 'About', path: '/about' }]} />

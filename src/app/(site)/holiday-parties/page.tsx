@@ -3,6 +3,7 @@ import { stegaClean } from 'next-sanity'
 import { redirect } from 'next/navigation'
 
 import { BreadcrumbsJsonLd } from '@/components/breadcrumbs-json-ld'
+import { GoogleRating } from '@/components/google-rating'
 import { CapacityTable } from '@/components/rooms'
 import { SanityImage } from '@/components/sanity-image'
 import { TripleseatForm } from '@/components/tripleseat-form'
@@ -104,6 +105,10 @@ export default async function HolidayPartiesPage() {
             <p className="mt-7 text-lead text-ink-soft">
               {page?.inquiryText ?? 'Send the date, the number of guests and the occasion, and we’ll be in touch.'}
             </p>
+            <GoogleRating
+              value={settings?.googleRating}
+              className="mt-10 items-center border-t border-ink/12 pt-9 lg:items-start"
+            />
           </div>
           <div className="bg-paper px-6 py-10 sm:px-12 lg:col-span-7 lg:col-start-6">
             <TripleseatForm

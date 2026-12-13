@@ -2,6 +2,7 @@ import type { Metadata } from 'next'
 import { PortableText, stegaClean } from 'next-sanity'
 
 import { BreadcrumbsJsonLd } from '@/components/breadcrumbs-json-ld'
+import { GoogleRating } from '@/components/google-rating'
 import { PageHero } from '@/components/page-hero'
 import { PortableBody } from '@/components/portable-body'
 import { CapacityTable, RoomRow } from '@/components/rooms'
@@ -111,6 +112,10 @@ export default async function PrivateEventsPage() {
                 </a>
               </p>
             ) : null}
+            <GoogleRating
+              value={settings?.googleRating}
+              className="mt-10 items-center border-t border-ink/12 pt-9 lg:items-start"
+            />
           </div>
           <div className="bg-paper px-6 py-10 sm:px-12 lg:col-span-7 lg:col-start-6">
             <TripleseatForm

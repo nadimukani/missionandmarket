@@ -278,6 +278,37 @@ export const siteSettings = defineType({
       ],
     }),
 
+    // Typed in by hand from the Google listing; the site never fetches it.
+    defineField({
+      name: 'googleRating',
+      title: 'Google rating',
+      type: 'object',
+      group: 'social',
+      description:
+        'Shown with stars beside the inquiry forms on Private Dining and Holiday Parties, and on About under Recognition. The site writes it as “4.7 on Google · over 1,600 reviews”, with the number of reviews rounded down. Leave the rating empty to hide it everywhere.',
+      fields: [
+        defineField({
+          name: 'rating',
+          title: 'Rating',
+          type: 'number',
+          description: 'Copy it as Google shows it, e.g. 4.7.',
+          validation: (r) => r.min(1).max(5).precision(1),
+        }),
+        defineField({
+          name: 'reviewCount',
+          title: 'Number of reviews',
+          type: 'number',
+          validation: (r) => r.integer().min(0),
+        }),
+        defineField({
+          name: 'checkedOn',
+          title: 'Checked on',
+          type: 'date',
+          description: 'When these were last copied from Google. Shown only here in the Studio.',
+        }),
+      ],
+    }),
+
     defineField({
       name: 'ogImage',
       hidden: developerOnly,
