@@ -1,6 +1,6 @@
 # PICKUP — Mission + Market
 
-_Updated: 2026-12-14 (#14)_
+_Updated: 2026-12-14 (#13, #14)_
 
 ## Start here
 1. Read this file, then `docs/LAUNCH-CHECKLIST.md` (the domain move) and,
@@ -292,6 +292,16 @@ WordPress site. On `master`:
   - **Google Maps link** (Restaurant Info → Contact): it now adds the
     listing's place ID after the address. Directions, Map and "Read the
     reviews" open the exact listing; the address is the fallback.
+- **Menu spellings** (Dec 2026, Studio only). Clear misspellings in the
+  website menus are corrected, e.g. Shortbread, Couscous, Ice Cream, Add-ons,
+  and producers' names (Chateau Ste. Michelle, Tattersall, SweetWater).
+  - **Not ours to change:** typos printed inside the PDFs, and wording
+    choices. Those go to the restaurant.
+  - **The three menu PDFs** now carry proper document titles ("Mission +
+    Market — Dinner Menu" etc.). The title was added as an incremental
+    update, so the artwork is untouched.
+  - **When the restaurant uploads a new PDF,** its title is whatever their
+    export sets.
 - **`docs/LAUNCH-CHECKLIST.md`** — moving the domain over, step by step.
 
 ## Waiting on the client
