@@ -1,6 +1,6 @@
 # PICKUP — Mission + Market
 
-_Updated: 2026-12-12 (#12)_
+_Updated: 2026-12-14 (#14)_
 
 ## Start here
 1. Read this file, then `docs/LAUNCH-CHECKLIST.md` (the domain move) and,
@@ -271,6 +271,27 @@ WordPress site. On `master`:
     - Happenings → the happening → Image;
     - Pages → About → "Photograph at the top".
     - Each is centred, so the crop decides what shows.
+- **The Google rating** (Dec 2026; code plus a Studio entry). Restaurant
+  Info → Social → "Google rating" holds the rating, the number of reviews
+  and a "checked on" date that only the Studio shows. The restaurant copies
+  them from its Google listing; the site never fetches them.
+  - **Where it shows:** five bronze stars and "4.7 on Google · over 1,600
+    reviews" under the inquiry text on Private Dining and Holiday Parties.
+    On About it sits under the award line, in the same type, with "Read the
+    reviews" opening the Google Maps link in a new tab.
+  - **The words:** "over", then the count rounded down to a hundred at
+    least 50 below it, so the line stays true as reviews come and go. Under
+    150 the exact count shows. The stars round down to the half.
+  - **An empty rating** hides it everywhere.
+  - **Where it's built:** `src/components/google-rating.tsx`, with the words
+    and the stars in `src/lib/rating.ts`.
+  - **No rating markup** in the structured data: Google doesn't allow it
+    for ratings collected elsewhere.
+  - **Upkeep:** look at the listing about once a month and update the two
+    numbers and the date.
+  - **Google Maps link** (Restaurant Info → Contact): it now adds the
+    listing's place ID after the address. Directions, Map and "Read the
+    reviews" open the exact listing; the address is the fallback.
 - **`docs/LAUNCH-CHECKLIST.md`** — moving the domain over, step by step.
 
 ## Waiting on the client
