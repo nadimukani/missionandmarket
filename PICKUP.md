@@ -43,12 +43,19 @@ WordPress site. On `master`:
   — `docs/REDESIGN-FALL-2026.md` → "Menus as text again — Nov 2026". The
   dishes matched the PDFs on 28 Nov (the text keeps corrected spellings);
   the Happy Hour PDF dates from July.
-- **Security updates** (Next 16.4.5 since Nov 2026, Sanity 6.20). The audit
-  was down to 2 moderate (uuid and minimatch, both transitive). On 7 Dec
-  2026 GitHub reported 15 Dependabot alerts on `master` (10 high, 5
-  moderate); not yet reviewed., fonts served
-  from the site, the
-  Studio rendered in the browser only.
+- **Security updates** (Next 16.4.5 since Nov 2026; Sanity 6.28.2 since
+  14 Dec 2026). Fonts are served from the site, and the Studio renders in
+  the browser only.
+  - **The Dependabot alerts of Dec 2026** were fixed by updating Sanity
+    within version 6 and pinning patched packages in `pnpm-workspace.yaml`
+    (overrides). The public site was checked unchanged: the same HTML, CSS
+    and pixels.
+  - **Still open:** `pnpm audit` is clean except tar 7 inside the Sanity
+    CLI's "skills" helper. Its fix, skills 1.11, came out on 14 Dec 2026 and
+    is within pnpm's one-day release-age wait.
+  - **Once that passes** (after 15 Dec 05:33 UTC), add
+    `'skills@>=1 <1.11.0': ^1.11.0` to the overrides, `pnpm install`, and
+    check `pnpm audit`.
 - **The Studio:** the restaurant edits nearly everything itself, with Live
   preview; the developers listed by Sanity user ID in `src/sanity/access.ts`
   (the developer signs in with GitHub) also get web addresses, search and
